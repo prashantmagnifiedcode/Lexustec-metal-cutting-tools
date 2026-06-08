@@ -19,7 +19,6 @@ export const navLinks: NavLink[] = [
   { name: "HSS Tap", href: "#", hasDropdown: true, dropdownId: "hssTap" },
   { name: "Dealership", href: "#" },
   { name: "About", href: "#" },
-  { name: "Contact", href: "#" },
 ];
 
 export const insertsItems: DropdownItem[] = [
@@ -32,20 +31,21 @@ export const insertsItems: DropdownItem[] = [
 ];
 
 export const solidCarbideItems: DropdownItem[] = [
-  { name: "Endmill", description: "Solid carbide endmills", href: "#" },
-  { name: "Ballnose", description: "Ballnose profiling endmills", href: "#" },
-  { name: "Cutter", description: "Indexable face & shoulder cutters", href: "#" },
+  { name: "Endmill", description: "High-performance solid endmills", href: "#" },
+  { name: "Ball Nose", description: "Ball nose profiling tools", href: "#" },
+  { name: "Reamer", description: "Precision hole sizing reamers", href: "#" },
+  { name: "Hole Mill", description: "Industrial bore sizing hole mills", href: "#" },
+  { name: "Drill", description: "Solid carbide drilling tools", href: "#" },
 ];
 
 export const toolHolderItems: DropdownItem[] = [
   { name: "Adaptor", description: "Precision tool holder adaptors", href: "#" },
-  { name: "Collets", description: "Premium collets & clamping systems", href: "#" },
+  { name: "Tool Accessories", description: "Premium machinery tool accessories", href: "#" },
 ];
 
 export const hssTapItems: DropdownItem[] = [
-  { name: "Spiral Flute Taps", description: "HSS taps for blind hole threading", href: "#" },
-  { name: "Spiral Point Taps", description: "HSS taps for through hole threading", href: "#" },
-  { name: "Straight Flute Taps", description: "General purpose hand & machine taps", href: "#" },
-  { name: "Forming Taps", description: "High-speed thread rolling without chips", href: "#" },
+  { name: "Roll Tap", description: "High-speed thread rolling taps", href: "#" },
+  { name: "Hand Tap", description: "General purpose manual thread taps", href: "#" },
+  { name: "Machine Tap", description: "High-efficiency machine threading taps", href: "#" },
+  { name: "Pipe Tap", description: "SLA-compliant pipe thread taps", href: "#" },
 ];
-
