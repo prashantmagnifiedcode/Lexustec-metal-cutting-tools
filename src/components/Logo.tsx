@@ -11,22 +11,41 @@ export default function Logo({
   className = "",
   size = "md",
 }: LogoProps) {
-  // Sized larger to compensate for transparent padding inside the image asset,
-  // while using negative margins to keep the navigation bar compact.
-  const heightClass = {
-    sm: "h-14 -my-4",
-    md: "h-20 -my-6.5",
-    lg: "h-26 -my-9",
+  // Sized to fit perfectly inside the navigation bar and mobile drawer
+  // with consistent padding, preventing boundary clipping.
+  const lightHeightClass = {
+    sm: "h-5 md:h-6",
+    md: "h-6 md:h-8",
+    lg: "h-8 md:h-10",
+  }[size];
+
+  // The dark mode logo asset (Lexustec_without_Logo.png) has built-in transparent
+  // padding within the image itself. We restore the previous larger sizing values
+  // and negative margins to keep it visually balanced and prevent layout shifts.
+  const darkHeightClass = {
+    sm: "h-10 md:h-14 -my-2 md:-my-4",
+    md: "h-14 md:h-20 -my-3 md:-my-6.5",
+    lg: "h-18 md:h-26 -my-4.5 md:-my-9",
   }[size];
 
   return (
     <Link href="/" className={`flex items-center group ${className}`}>
+      {/* Light Mode Logo */}
+      <Image
+        src="/Lexustec_Logo.png"
+        alt="LexusTec Logo"
+        width={240}
+        height={80}
+        className={`${lightHeightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] block dark:hidden`}
+        priority
+      />
+      {/* Dark Mode Logo */}
       <Image
         src="/Lexustec_without_Logo.png"
         alt="LexusTec Logo"
         width={240}
         height={80}
-        className={`${heightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] rounded-md`}
+        className={`${darkHeightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] hidden dark:block`}
         priority
       />
     </Link>

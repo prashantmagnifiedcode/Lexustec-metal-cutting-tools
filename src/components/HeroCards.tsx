@@ -70,17 +70,17 @@ export default function HeroCards() {
           <Link
             key={idx}
             href={option.href}
-            className={`group flex items-center justify-between bg-zinc-900/95 backdrop-blur-xl rounded-xl border border-zinc-800/80 py-3.5 px-4.5 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${option.hoverBorderClass}`}
+            className={`group flex items-center justify-between bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 py-3.5 px-4.5 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${option.hoverBorderClass}`}
           >
             <div className="flex items-center gap-3">
               <div className={`w-8 h-8 rounded-lg ${option.iconBgClass} ${option.iconTextClass} flex items-center justify-center transition-all duration-300 group-hover:text-white ${option.iconHoverBgClass}`}>
                 {option.icon}
               </div>
-              <span className={`text-xs font-extrabold text-zinc-100 ${option.hoverTextClass} transition-colors duration-300`}>
+              <span className={`text-xs font-extrabold text-zinc-850 dark:text-zinc-100 ${option.hoverTextClass} transition-colors duration-300`}>
                 {option.title}
               </span>
             </div>
-            <div className={`text-zinc-400 ${option.hoverTextClass} transition-colors duration-300`}>
+            <div className={`text-zinc-400 dark:text-zinc-500 ${option.hoverTextClass} transition-colors duration-300`}>
               <svg className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
               </svg>
