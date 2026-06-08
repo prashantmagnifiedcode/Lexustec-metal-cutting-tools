@@ -6,9 +6,17 @@ interface TopBarProps {
   isScrolled: boolean;
 }
 
+const announcements = [
+  "🟢 Dispatch SLA < 24 Hours // Gurugram Region",
+  "🔧 ISO 9001:2015 Quality Certified Machining",
+  "📦 Free Shipping on Bulk Tooling Contracts",
+  "⚡ Explore Our New Solid Carbide Endmill Range",
+];
+
 export default function TopBar({ isScrolled }: TopBarProps) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [mounted, setMounted] = useState(false);
+  const [currentAnnouncementIndex, setCurrentAnnouncementIndex] = useState(0);
 
   useEffect(() => {
     setMounted(true);
@@ -24,6 +32,14 @@ export default function TopBar({ isScrolled }: TopBarProps) {
       document.documentElement.classList.add("light");
       document.documentElement.classList.remove("dark");
     }
+  }, []);
+
+  // Cycle through announcements
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentAnnouncementIndex((prev) => (prev + 1) % announcements.length);
+    }, 4000);
+    return () => clearInterval(timer);
   }, []);
 
   const toggleTheme = () => {
@@ -42,13 +58,13 @@ export default function TopBar({ isScrolled }: TopBarProps) {
 
   return (
     <div
-      className={`fixed top-0 left-0 right-0 z-50 h-10 bg-charcoal text-zinc-300 dark:bg-zinc-950/90 dark:text-zinc-400 border-b border-zinc-200/10 dark:border-zinc-800/10 transition-transform duration-300 flex items-center ${
+      className={`fixed top-0 left-0 right-0 z-50 h-10 bg-charcoal text-zinc-300 dark:bg-zinc-950/90 dark:text-zinc-400 transition-transform duration-300 flex items-center ${
         isScrolled ? "-translate-y-full" : "translate-y-0"
       }`}
     >
       <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 flex items-center justify-between text-[11px] font-bold tracking-wide">
         {/* Contact info (phone, location) */}
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-5 flex-shrink-0">
           <a href="tel:+919217669145" className="flex items-center gap-1.5 hover:text-primary transition-colors">
             <svg className="w-3.5 h-3.5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -64,8 +80,33 @@ export default function TopBar({ isScrolled }: TopBarProps) {
           </span>
         </div>
 
+        {/* Auto-rotating Announcement Ticker (fills the empty center space) */}
+        {/* <div className="hidden md:flex items-center justify-center flex-1 mx-8 relative h-5 overflow-hidden">
+          {announcements.map((announcement, index) => {
+            const isActive = index === currentAnnouncementIndex;
+            return (
+              <div
+                key={announcement}
+                className={`absolute inset-0 flex items-center justify-center gap-2 transition-all duration-500 ease-in-out ${
+                  isActive
+                    ? "opacity-100 translate-y-0 scale-100"
+                    : "opacity-0 translate-y-3 scale-95 pointer-events-none"
+                }`}
+              >
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary"></span>
+                </span>
+                <span className="text-zinc-300 dark:text-zinc-400 font-bold uppercase tracking-wider text-[10px]">
+                  {announcement}
+                </span>
+              </div>
+            );
+          })}
+        </div> */}
+
         {/* Social Media Links & Theme Toggle */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 flex-shrink-0">
           <div className="flex items-center gap-3.5 border-r border-zinc-700/50 dark:border-zinc-800/50 pr-4">
             <a href="#" className="hover:text-primary transition-colors" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
               <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">

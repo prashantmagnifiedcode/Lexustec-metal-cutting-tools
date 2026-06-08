@@ -40,12 +40,34 @@ export default function Header() {
       {/* Decoupled Full-Width Top Bar */}
       <TopBar isScrolled={isScrolled} />
 
+      {/* Decorative High-Tech Grid & Ambient Glow Backdrop (fills the padding space behind the header capsule) */}
+      <div
+        className={`absolute top-0 left-0 right-0 h-[136px] overflow-hidden pointer-events-none -z-10 transition-opacity duration-500 ${
+          isScrolled ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        {/* Soft Ambient Radial Glows */}
+        <div className="absolute inset-0 bg-gradient-to-b from-zinc-50 via-zinc-50 to-transparent dark:from-zinc-950 dark:via-zinc-950 dark:to-transparent" />
+        
+        {/* Glow Blob 1 - Cyan/Blue */}
+        <div className="absolute -top-20 left-1/4 w-[350px] h-[200px] bg-primary/15 dark:bg-primary/20 rounded-full blur-[80px]" />
+        
+        {/* Glow Blob 2 - Indigo/Purple */}
+        <div className="absolute -top-20 right-1/4 w-[350px] h-[200px] bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-[80px]" />
+
+        {/* Tech Grid Pattern overlay */}
+        <div 
+          className="absolute inset-0 opacity-[0.06] dark:opacity-[0.12] bg-[radial-gradient(#1294D2_1px,transparent_1px)] [background-size:16px_16px]"
+          style={{ maskImage: "linear-gradient(to bottom, black 50%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 50%, transparent 100%)" }}
+        />
+      </div>
+
       {/* Main Floating Capsule Navigation */}
       <div
         className={`fixed left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl z-50 flex flex-col py-3 px-6 transition-all duration-300 ${
           isScrolled
-            ? "top-4 bg-white/90 dark:bg-zinc-800/90 backdrop-blur-xl shadow-2xl dark:shadow-black/40 border border-zinc-200/80 dark:border-zinc-700/90 rounded-xl"
-            : "top-14 bg-white/70 dark:bg-zinc-800/70 backdrop-blur-lg border border-zinc-200/30 dark:border-zinc-800/30 rounded-2xl shadow-lg"
+            ? "top-4 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-xl"
+            : "top-14 bg-white/90 dark:bg-zinc-900/85 backdrop-blur-lg rounded-2xl"
         }`}
       >
         <div className="flex items-center justify-between">
