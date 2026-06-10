@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { navLinks, insertsItems, solidCarbideItems, toolHolderItems, hssTapItems } from "./navData";
+import { navLinks, insertsItems, solidCarbideItems, toolHolderItems, hssTapItems, DropdownItem } from "./navData";
 
 interface DesktopNavProps {
   pathname: string;
@@ -19,7 +19,7 @@ export default function DesktopNav({
         if (link.hasDropdown) {
           const isCurrentDropdownOpen = activeDropdown === link.dropdownId;
 
-          let dropdownItems = [];
+          let dropdownItems: DropdownItem[] = [];
           if (link.dropdownId === "inserts") dropdownItems = insertsItems;
           else if (link.dropdownId === "solidCarbide") dropdownItems = solidCarbideItems;
           else if (link.dropdownId === "toolHolder") dropdownItems = toolHolderItems;
