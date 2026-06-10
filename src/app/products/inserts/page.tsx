@@ -3137,7 +3137,6 @@ function InsertsCatalogContent() {
   const [selectedMaterial, setSelectedMaterial] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedStandard, setSelectedStandard] = useState<"all" | "iso" | "ansi">("all");
-  const [selectedCarbideProcess, setSelectedCarbideProcess] = useState<string>("all");
   
   const [cardCalculators, setCardCalculators] = useState<Record<string, "P" | "M" | "K" | "N" | "S" | "H">>({});
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -3162,8 +3161,6 @@ function InsertsCatalogContent() {
 
   const handleCategorySelect = (category: string) => {
     setActiveCategory(category);
-    // Reset process filter when moving away or onto carbide
-    setSelectedCarbideProcess("all");
     const params = new URLSearchParams(searchParams.toString());
     if (category === "all") {
       params.delete("category");
@@ -3175,14 +3172,13 @@ function InsertsCatalogContent() {
 
   const filteredProducts = insertsProducts.filter((product) => {
     const matchesCategory = activeCategory === "all" || product.category === activeCategory;
-    const matchesCarbideProcess = activeCategory !== "carbide" || selectedCarbideProcess === "all" || product.processType === selectedCarbideProcess;
     const matchesShape = selectedShape === "all" || product.shape === selectedShape;
     const matchesMaterial = selectedMaterial === "all" || product.materials.includes(selectedMaterial as any);
     const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                           product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           product.grade.toLowerCase().includes(searchQuery.toLowerCase());
     
-    return matchesCategory && matchesCarbideProcess && matchesShape && matchesMaterial && matchesSearch;
+    return matchesCategory && matchesShape && matchesMaterial && matchesSearch;
   });
 
   const categoryHeaders: Record<string, { title: string; subtitle: string; icon: React.ReactNode }> = {
@@ -3468,33 +3464,6 @@ function InsertsCatalogContent() {
             );
           })}
         </div>
-
-        {/* Carbide Sub-Filters */}
-        {activeCategory === "carbide" && (
-          <div className="flex items-center justify-center gap-2.5 flex-wrap -mt-3 mb-1 relative z-20">
-            {[
-              { id: "all", label: "All Processes" },
-              { id: "turning", label: "Turning" },
-              { id: "milling", label: "Milling" },
-              { id: "drilling", label: "Drilling" }
-            ].map((proc) => {
-              const isSelected = selectedCarbideProcess === proc.id;
-              return (
-                <button
-                  key={proc.id}
-                  onClick={() => setSelectedCarbideProcess(proc.id)}
-                  className={`px-4 py-2 rounded-full text-[10px] uppercase tracking-wider font-extrabold border transition-all duration-200 cursor-pointer shadow-sm ${
-                    isSelected
-                      ? "bg-cyan-500 hover:bg-cyan-600 text-white border-cyan-500 shadow-cyan-500/10 scale-102"
-                      : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
-                  }`}
-                >
-                  {proc.label}
-                </button>
-              );
-            })}
-          </div>
-        )}
 
         {/* MakeMyTrip-Style Booking Control Deck Card */}
         <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 pt-10 shadow-2xl dark:shadow-black/60 flex flex-col gap-6 select-none w-full relative z-20">
