@@ -64,10 +64,10 @@ export default function Header() {
 
       {/* Main Floating Capsule Navigation */}
       <div
-        className={`fixed left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl z-50 flex flex-col py-3 px-6 transition-all duration-300 ${
+        className={`fixed left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl z-50 flex flex-col py-3 px-6 border transition-all duration-300 ${
           isScrolled
-            ? "top-4 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-xl"
-            : "top-14 bg-white/90 dark:bg-zinc-900/85 backdrop-blur-lg rounded-2xl"
+            ? "top-4 bg-stone-100/95 dark:bg-zinc-900/95 border-stone-200/80 dark:border-zinc-800/80 backdrop-blur-xl rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.02)]"
+            : "top-14 bg-stone-100/90 dark:bg-zinc-900/85 border-stone-200/70 dark:border-zinc-800/60 backdrop-blur-lg rounded-2xl shadow-[0_12px_40px_rgb(0,0,0,0.03)]"
         }`}
       >
         <div className="flex items-center justify-between">
@@ -86,7 +86,7 @@ export default function Header() {
           {/* Right Action Button - Minimal size */}
           <div className="hidden md:flex items-center">
             <Link
-              href="#contact"
+              href="/contact"
               className="bg-primary hover:bg-primary/90 text-white font-bold text-xs px-4 py-2.5 rounded-full transition-all duration-300 active:scale-95 flex items-center gap-1.5"
             >
               Contact us

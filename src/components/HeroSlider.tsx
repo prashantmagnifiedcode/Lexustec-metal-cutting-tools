@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface Slide {
   image: string;
@@ -13,11 +14,25 @@ interface Slide {
 
 const slides: Slide[] = [
   {
-    image: "/hero_inserts.png",
+    image: "/lexustec_insert.png",
     title: "Advanced Indexable Inserts",
     subtitle: "Premium turning, milling, and threading inserts engineered for high-feed metal machining.",
     ctaText: "View Inserts",
     ctaHref: "#inserts",
+  },
+  {
+    image: "/lexustec_solid_carbide.png",
+    title: "Advanced Solid Carbide Tooling",
+    subtitle: "Premium solid carbide tooling engineered for high-feed metal machining.",
+    ctaText: "View Solid Carbide Tooling",
+    ctaHref: "#solid-carbide",
+  },
+  {
+    image: "/lexustec_pcd_pcbn_inserts.png",
+    title: "Advanced PCD Tooling",
+    subtitle: "Premium PCD tooling engineered for high-feed metal machining.",
+    ctaText: "View PCD Tooling",
+    ctaHref: "#pcd",
   },
   {
     image: "/hero_carbide.png",
@@ -105,12 +120,12 @@ export default function HeroSlider() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </a>
-          <a
-            href="#contact"
-            className="bg-primary/15 hover:bg-primary/25 backdrop-blur text-white border border-primary/30 font-bold text-xs md:text-sm px-6 py-3 rounded-full transition-all duration-300 active:scale-95"
+          <Link
+            href="/contact"
+            className="bg-primary/15 hover:bg-primary/25 backdrop-blur text-white border border-primary/30 font-bold text-xs md:text-sm px-6 py-3 rounded-full transition-all duration-300 active:scale-95 text-center"
           >
             Get a Quote
-          </a>
+          </Link>
         </div>
       </div>
       {/* Slide Navigation Buttons */}

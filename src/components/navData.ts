@@ -17,7 +17,7 @@ export const navLinks: NavLink[] = [
   { name: "Solid Carbide", href: "#", hasDropdown: true, dropdownId: "solidCarbide" },
   { name: "Tool Holder", href: "#", hasDropdown: true, dropdownId: "toolHolder" },
   { name: "HSS Tap", href: "#", hasDropdown: true, dropdownId: "hssTap" },
-  { name: "Dealership", href: "#" },
+  { name: "Dealership", href: "/dealership" },
   { name: "About", href: "#" },
 ];
 

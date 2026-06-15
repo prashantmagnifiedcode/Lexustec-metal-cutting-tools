@@ -35,8 +35,8 @@ export default function DesktopNav({
               <button
                 className={`flex items-center gap-1.5 text-sm font-bold px-4 py-2.5 rounded-xl transition-all duration-200 ${
                   isCurrentDropdownOpen
-                    ? "bg-zinc-100/80 text-primary dark:bg-zinc-800/80"
-                    : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/60 dark:hover:bg-zinc-800/60 hover:text-zinc-955 dark:hover:text-white"
+                    ? "bg-stone-200/60 text-primary dark:bg-zinc-800/80"
+                    : "text-zinc-700 dark:text-zinc-300 hover:bg-stone-200/40 dark:hover:bg-zinc-800/60 hover:text-stone-950 dark:hover:text-white"
                 }`}
                 onClick={() => setActiveDropdown(isCurrentDropdownOpen ? null : (link.dropdownId || null))}
               >
@@ -55,7 +55,7 @@ export default function DesktopNav({
 
               {/* Glassmorphic Dropdown Panel */}
               <div
-                className={`absolute left-1/2 -translate-x-1/2 top-[calc(100%+0.5rem)] bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-xl shadow-2xl border border-zinc-200/50 dark:border-zinc-800/50 p-3 grid gap-1.5 transition-all duration-250 ${
+                className={`absolute left-1/2 -translate-x-1/2 top-[calc(100%+0.5rem)] bg-stone-100/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-xl shadow-2xl border border-stone-200/80 dark:border-zinc-800/50 p-3 grid gap-1.5 transition-all duration-250 ${
                   link.dropdownId === "inserts" ? "w-80 grid-cols-2" : "w-72"
                 } ${
                   isCurrentDropdownOpen
@@ -67,9 +67,9 @@ export default function DesktopNav({
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="flex flex-col p-2 rounded-lg hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70 transition-colors group/item"
+                    className="flex flex-col p-2 rounded-lg hover:bg-stone-200/40 dark:hover:bg-zinc-800/70 transition-colors group/item"
                   >
-                    <span className="text-xs font-bold text-zinc-955 dark:text-white group-hover/item:text-primary transition-colors">
+                    <span className="text-xs font-bold text-stone-900 dark:text-white group-hover/item:text-primary transition-colors">
                       {item.name}
                     </span>
                     <span className="text-[10px] text-zinc-550 dark:text-zinc-400 mt-0.5 leading-normal">
@@ -90,7 +90,7 @@ export default function DesktopNav({
             className={`text-sm font-bold px-4 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-1.5 ${
               isActive
                 ? "bg-primary/10 text-primary dark:bg-primary/15"
-                : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/60 dark:hover:bg-zinc-800/60 hover:text-zinc-955 dark:hover:text-white"
+                : "text-zinc-700 dark:text-zinc-300 hover:bg-stone-200/40 dark:hover:bg-zinc-800/60 hover:text-stone-950 dark:hover:text-white"
             }`}
           >
             {link.name}

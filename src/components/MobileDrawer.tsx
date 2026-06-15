@@ -170,7 +170,7 @@ export default function MobileDrawer({
           </div>
           
           <Link
-            href="#contact"
+            href="/contact"
             className="bg-primary hover:bg-primary/90 text-white font-bold text-center py-3 rounded-xl block text-sm transition-all active:scale-95"
             onClick={() => setIsMobileMenuOpen(false)}
           >
