@@ -15,7 +15,9 @@ export default function DesktopNav({
 }: DesktopNavProps) {
   return (
     <nav className="hidden md:flex items-center gap-1">
-      {navLinks.map((link) => {
+      {navLinks.map((link, idx) => {
+        let navElement;
+
         if (link.hasDropdown) {
           const isCurrentDropdownOpen = activeDropdown === link.dropdownId;
 
@@ -25,18 +27,17 @@ export default function DesktopNav({
           else if (link.dropdownId === "toolHolder") dropdownItems = toolHolderItems;
           else if (link.dropdownId === "hssTap") dropdownItems = hssTapItems;
 
-          return (
+          navElement = (
             <div
-              key={link.name}
               className="relative"
               onMouseEnter={() => setActiveDropdown(link.dropdownId || null)}
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <button
-                className={`flex items-center gap-1.5 text-sm font-bold px-4 py-2.5 rounded-xl transition-all duration-200 ${
+                className={`flex items-center gap-1.5 text-sm font-bold px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
                   isCurrentDropdownOpen
-                    ? "bg-stone-200/60 text-primary dark:bg-zinc-800/80"
-                    : "text-zinc-700 dark:text-zinc-300 hover:bg-stone-200/40 dark:hover:bg-zinc-800/60 hover:text-stone-950 dark:hover:text-white"
+                    ? "bg-zinc-100 dark:bg-white/10 text-zinc-900 dark:text-white"
+                    : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-white/5 hover:text-zinc-900 dark:hover:text-white"
                 }`}
                 onClick={() => setActiveDropdown(isCurrentDropdownOpen ? null : (link.dropdownId || null))}
               >
@@ -55,7 +56,7 @@ export default function DesktopNav({
 
               {/* Glassmorphic Dropdown Panel */}
               <div
-                className={`absolute left-1/2 -translate-x-1/2 top-[calc(100%+0.5rem)] bg-stone-100/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-xl shadow-2xl border border-stone-200/80 dark:border-zinc-800/50 p-3 grid gap-1.5 transition-all duration-250 ${
+                className={`absolute left-1/2 -translate-x-1/2 top-[calc(100%+0.5rem)] before:content-[''] before:absolute before:-top-4 before:left-0 before:w-full before:h-4 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-2xl rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.4)] border border-zinc-200/60 dark:border-zinc-800/80 p-3 grid gap-1.5 transition-all duration-250 z-50 ${
                   link.dropdownId === "inserts" ? "w-80 grid-cols-2" : "w-72"
                 } ${
                   isCurrentDropdownOpen
@@ -67,12 +68,12 @@ export default function DesktopNav({
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="flex flex-col p-2 rounded-lg hover:bg-stone-200/40 dark:hover:bg-zinc-800/70 transition-colors group/item"
+                    className="flex flex-col p-2.5 rounded-xl hover:bg-zinc-50 dark:hover:bg-white/5 transition-colors group/item"
                   >
-                    <span className="text-xs font-bold text-stone-900 dark:text-white group-hover/item:text-primary transition-colors">
+                    <span className="text-xs font-extrabold text-zinc-800 dark:text-zinc-200 group-hover/item:text-primary transition-colors">
                       {item.name}
                     </span>
-                    <span className="text-[10px] text-zinc-550 dark:text-zinc-400 mt-0.5 leading-normal">
+                    <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 mt-0.5 leading-normal">
                       {item.description}
                     </span>
                   </Link>
@@ -80,23 +81,36 @@ export default function DesktopNav({
               </div>
             </div>
           );
+        } else {
+          const isActive = pathname === link.href;
+          navElement = (
+            <Link
+              href={link.href}
+              className={`text-sm font-bold px-4 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-1.5 ${
+                isActive
+                  ? "bg-zinc-100 dark:bg-white/10 text-zinc-900 dark:text-white"
+                  : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-white/5 hover:text-zinc-900 dark:hover:text-white"
+              }`}
+              title={link.name === "Home" ? "Home" : undefined}
+            >
+              {link.name === "Home" ? (
+                <i className={`${isActive ? "ri-home-5-fill" : "ri-home-5-line"} text-[17px] leading-none`} />
+              ) : (
+                link.name
+              )}
+              {/* Small highlight dot for active link */}
+              {isActive && <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />}
+            </Link>
+          );
         }
 
-        const isActive = pathname === link.href;
         return (
-          <Link
-            key={link.name}
-            href={link.href}
-            className={`text-sm font-bold px-4 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-1.5 ${
-              isActive
-                ? "bg-primary/10 text-primary dark:bg-primary/15"
-                : "text-zinc-700 dark:text-zinc-300 hover:bg-stone-200/40 dark:hover:bg-zinc-800/60 hover:text-stone-950 dark:hover:text-white"
-            }`}
-          >
-            {link.name}
-            {/* Small gold highlight dot for active link */}
-            {isActive && <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />}
-          </Link>
+          <React.Fragment key={link.name}>
+            {navElement}
+            {idx < navLinks.length - 1 && (
+              <div className="w-[1px] h-3.5 bg-zinc-200 dark:bg-zinc-700 shrink-0 self-center mx-1" />
+            )}
+          </React.Fragment>
         );
       })}
     </nav>

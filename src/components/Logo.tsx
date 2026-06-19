@@ -5,11 +5,13 @@ import Image from "next/image";
 interface LogoProps {
   className?: string;
   size?: "sm" | "md" | "lg";
+  forceDarkAsset?: boolean;
 }
 
 export default function Logo({
   className = "",
   size = "md",
+  forceDarkAsset = false,
 }: LogoProps) {
   // Sized to fit perfectly inside the navigation bar and mobile drawer
   // with consistent padding, preventing boundary clipping.
@@ -32,11 +34,13 @@ export default function Logo({
     <Link href="/" className={`flex items-center group ${className}`}>
       {/* Light Mode Logo */}
       <Image
-        src="/Lexustec_Logo.png"
+        src="/Lexustec_blue_text_transparent.png"
         alt="LexusTec Logo"
         width={240}
         height={80}
-        className={`${lightHeightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] block dark:hidden`}
+        className={`${darkHeightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] ${
+          forceDarkAsset ? "hidden" : "block dark:hidden"
+        }`}
         priority
       />
       {/* Dark Mode Logo */}
@@ -45,7 +49,9 @@ export default function Logo({
         alt="LexusTec Logo"
         width={240}
         height={80}
-        className={`${darkHeightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] hidden dark:block`}
+        className={`${darkHeightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] ${
+          forceDarkAsset ? "block" : "hidden dark:block"
+        }`}
         priority
       />
     </Link>

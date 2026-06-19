@@ -58,9 +58,7 @@ export default function TopBar({ isScrolled }: TopBarProps) {
 
   return (
     <div
-      className={`fixed top-0 left-0 right-0 z-50 h-10 bg-charcoal text-zinc-300 dark:bg-zinc-950/90 dark:text-zinc-400 transition-transform duration-300 flex items-center ${
-        isScrolled ? "-translate-y-full" : "translate-y-0"
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 h-10 bg-charcoal text-zinc-300 dark:bg-zinc-950/90 dark:text-zinc-400 flex items-center"
     >
       <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 flex items-center justify-between text-[11px] font-bold tracking-wide">
         {/* Contact info (phone, location) */}
