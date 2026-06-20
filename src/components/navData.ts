@@ -45,8 +45,8 @@ export const toolHolderItems: DropdownItem[] = [
 ];
 
 export const hssTapItems: DropdownItem[] = [
-  { name: "Roll Tap", description: "High-speed thread rolling taps", href: "#" },
-  { name: "Hand Tap", description: "General purpose manual thread taps", href: "#" },
-  { name: "Machine Tap", description: "High-efficiency machine threading taps", href: "#" },
-  { name: "Pipe Tap", description: "SLA-compliant pipe thread taps", href: "#" },
+  { name: "Roll Tap", description: "High-speed thread rolling taps", href: "/products/hss-tap/roll-tap" },
+  { name: "Hand Tap", description: "General purpose manual thread taps", href: "/products/hss-tap/hand-tap" },
+  { name: "Machine Tap", description: "High-efficiency machine threading taps", href: "/products/hss-tap/machine-tap" },
+  { name: "Pipe Tap", description: "SLA-compliant pipe thread taps", href: "/products/hss-tap/pipe-tap" },
 ];
