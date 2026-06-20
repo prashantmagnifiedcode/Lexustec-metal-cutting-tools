@@ -39,7 +39,7 @@ export const solidCarbideItems: DropdownItem[] = [
 ];
 
 export const toolHolderItems: DropdownItem[] = [
-  { name: "Adaptor", description: "Precision tool holder adaptors", href: "#" },
+  { name: "Adapters", description: "Precision tool holder adapters", href: "/products/tool-holder/adapters" },
   { name: "Tool Accessories", description: "Premium machinery tool accessories", href: "/products/tool-holder/accessories" },
 ];
 
