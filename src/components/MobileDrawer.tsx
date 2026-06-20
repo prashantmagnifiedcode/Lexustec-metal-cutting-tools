@@ -169,13 +169,23 @@ export default function MobileDrawer({
             </div>
           </div>
           
-          <Link
-            href="/contact"
-            className="bg-primary hover:bg-primary/90 text-white font-bold text-center py-3 rounded-xl block text-sm transition-all active:scale-95"
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            Contact us
-          </Link>
+          <div className="flex flex-col gap-2">
+            <Link
+              href="/login"
+              className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white font-bold text-center py-3 rounded-xl flex items-center justify-center gap-2 text-sm transition-all active:scale-95"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <i className="ri-user-3-line" />
+              Sign In
+            </Link>
+            <Link
+              href="/contact"
+              className="bg-primary hover:bg-primary/90 text-white font-bold text-center py-3 rounded-xl block text-sm transition-all active:scale-95"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Contact us
+            </Link>
+          </div>
         </div>
       </div>
     </>

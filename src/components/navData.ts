@@ -28,6 +28,7 @@ export const insertsItems: DropdownItem[] = [
   { name: "Drilling", description: "Indexable insert drilling", href: "/products/inserts?category=drilling" },
   { name: "PCD/PCBN", description: "Super-hard cutting solutions", href: "/products/inserts?category=pcd" },
   { name: "Milling Inserts", description: "Indexable milling tool profiles", href: "/products/inserts?category=milling" },
+  { name: "Carbide Inserts", description: "Carbide cutting tool inserts", href: "/products/inserts?category=carbide" },
 ];
 
 export const solidCarbideItems: DropdownItem[] = [

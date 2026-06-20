@@ -95,7 +95,7 @@ const CATEGORY_DETAILS = {
   collet: {
     title: "Precision ER Collets",
     description: "Premium spring collets manufactured to high concentricity standards. Designed to hold round-shank cutting tools securely inside ER chucks, offering extreme stability and torque transfer during milling operations.",
-    image: "/er_collet_accessory.png",
+    image: "/er-collet-set-er8-er11-er16-er20-er25-er32-er40-er50-precision-tooling-hero-banner.png",
     icon: "ri-focus-3-line",
     tags: ["High Concentricity", "DIN 6499", "Premium Spring Steel", "Standard & High Precision"],
   },
@@ -129,7 +129,7 @@ const CATEGORY_DETAILS = {
   },
 };
 
-const heroSlides = ["/hero_inserts.png", "/hero_cnc.png", "/hero_carbide.png"];
+const heroSlides = ["/er-collet-set-er8-er11-er16-er20-er25-er32-er40-er50-precision-tooling-hero-banner.png", '/spanner.png', "/er-milling-nuts-round-hex-mini-industrial-hero-banner.png","/bt30-bt40-bt50-pull-studs-cnc-tooling-hero-banner.png"];
 
 export default function ToolAccessoriesCatalog() {
   const [activeTab, setActiveTab] = useState<TabType>("collet");
@@ -275,7 +275,7 @@ export default function ToolAccessoriesCatalog() {
               <div
                 key={slide}
                 className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-                  isActive ? "opacity-50" : "opacity-0 pointer-events-none"
+                  isActive ? "opacity-80" : "opacity-0 pointer-events-none"
                 }`}
               >
                 <Image

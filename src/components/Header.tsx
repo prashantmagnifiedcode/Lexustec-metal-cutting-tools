@@ -73,7 +73,7 @@ export default function Header() {
 
       {/* Main Floating Capsule Navigation */}
       <div
-        className={`fixed left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl z-50 flex flex-col py-2.5 px-6 border transition-all duration-500 ${
+        className={`fixed left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-7xl z-50 flex flex-col py-2.5 px-6 border transition-all duration-500 ${
           isScrolled
             ? "top-14 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)]"
             : "top-14 bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.03)]"
@@ -100,11 +100,18 @@ export default function Header() {
             setActiveDropdown={setActiveDropdown}
           />
 
-          {/* Right Action Button - Premium Adaptive Style */}
-          <div className="hidden md:flex items-center">
+          {/* Right Action Buttons - Premium Adaptive Style */}
+          <div className="hidden md:flex items-center gap-4 shrink-0">
+            <Link 
+              href="/login" 
+              className="text-[13px] font-bold text-zinc-600 dark:text-zinc-300 hover:text-primary transition-colors flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <i className="ri-user-3-line text-sm" />
+              Sign In
+            </Link>
             <Link
               href="/contact"
-              className="relative group bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-100 text-white dark:text-zinc-900 font-extrabold text-xs px-5 py-2.5 rounded-full transition-all duration-300 active:scale-95 flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.12)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.16)] dark:shadow-[0_2px_8px_rgba(255,255,255,0.08)] dark:hover:shadow-[0_4px_16px_rgba(255,255,255,0.12)]"
+              className="relative group bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-100 text-white dark:text-zinc-900 font-extrabold text-xs px-5 py-2.5 rounded-full transition-all duration-300 active:scale-95 flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.12)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.16)] dark:shadow-[0_2px_8px_rgba(255,255,255,0.08)] dark:hover:shadow-[0_4px_16px_rgba(255,255,255,0.12)] whitespace-nowrap"
             >
               Contact us
               <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
