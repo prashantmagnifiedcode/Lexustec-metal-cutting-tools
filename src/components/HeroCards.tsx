@@ -51,48 +51,45 @@ const cardOptions: CardOption[] = [
 
 export default function HeroCards() {
   return (
-    <div className="relative z-35 -mt-7 md:-mt-9 mx-auto w-[calc(100%-2rem)] max-w-4xl px-4">
-      {/* Unified Multi-Action Dock (No border, clean shadow-lg backdrop) */}
-      <div className="bg-white/95 dark:bg-zinc-900/90 backdrop-blur-xl rounded-2xl shadow-[0_15px_50px_-15px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] p-2 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-1">
+    <div className="relative z-30 -mt-5 md:-mt-6 mx-auto w-[calc(100%-2rem)] max-w-5xl px-2">
+      <div className="w-full rounded-2xl overflow-hidden shadow-[0_15px_40px_-10px_rgba(0,0,0,0.5)]">
+        {/* Top accent gradient bar */}
+        <div className="h-[2.5px] w-full bg-gradient-to-r from-primary via-primary/60 to-blue-500/50" />
         
-        {cardOptions.map((option, idx) => (
-          <React.Fragment key={idx}>
-            {/* Interactive Link segment */}
-            <Link
-              href={option.href}
-              className={`group flex-1 flex items-center justify-between py-3 px-4 rounded-xl transition-all duration-300 ${option.bgHover} cursor-pointer`}
-            >
-              <div className="flex items-center gap-3">
-                {/* Clean, low-profile icon background */}
-                <div className={`w-9 h-9 rounded-lg bg-zinc-100/60 dark:bg-zinc-800/40 ${option.iconColor} flex items-center justify-center transition-all duration-300 group-hover:scale-105`}>
-                  {option.icon}
+        {/* Premium Dark Glass Background */}
+        <div className="bg-zinc-950/90 backdrop-blur-2xl border-x border-b border-white/10 rounded-b-2xl p-1.5 select-none">
+          <div className="flex flex-col md:grid md:grid-cols-3 gap-1 w-full">
+            {cardOptions.map((option, idx) => (
+              <Link
+                key={idx}
+                href={option.href}
+                className="group flex items-center justify-between px-4 py-2.5 rounded-xl transition-all duration-300 relative cursor-pointer hover:bg-white/5"
+              >
+                <div className="flex items-center gap-3.5">
+                  {/* Slimmer icon background */}
+                  <div className={`w-9 h-9 rounded-lg bg-white/5 border border-white/5 ${option.iconColor} flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:bg-primary/20 group-hover:text-primary group-hover:border-primary/30 shadow-inner`}>
+                    {option.icon}
+                  </div>
+
+                  <div className="flex flex-col min-w-0 pr-2">
+                    <span className="text-[13px] font-black text-white tracking-tight transition-colors duration-200 group-hover:text-primary leading-tight">
+                      {option.title}
+                    </span>
+                    <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest mt-0.5 whitespace-nowrap">
+                      {option.subtitle}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex flex-col">
-                  <span className="text-xs font-black text-zinc-800 dark:text-zinc-100 tracking-tight transition-colors duration-200 group-hover:text-primary">
-                    {option.title}
-                  </span>
-                  <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest mt-0.5">
-                    {option.subtitle}
-                  </span>
+                <div className="text-zinc-600 group-hover:text-primary transition-colors duration-200">
+                  <svg className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                  </svg>
                 </div>
-              </div>
-
-              {/* Minimal right caret, slides slightly on hover */}
-              <div className="text-zinc-350 dark:text-zinc-650 group-hover:text-primary transition-colors duration-200 pl-2">
-                <svg className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-            </Link>
-
-            {/* Subtle dividing line in horizontal layout */}
-            {idx < cardOptions.length - 1 && (
-              <div className="hidden md:block w-[1px] h-7 bg-zinc-100 dark:bg-zinc-800/80 shrink-0 self-center" />
-            )}
-          </React.Fragment>
-        ))}
-
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -8,6 +8,15 @@ interface DesktopNavProps {
   setActiveDropdown: (id: string | null) => void;
 }
 
+
+/* ── Dropdown header labels ── */
+const dropdownHeader: Record<string, string> = {
+  inserts: "Indexable Inserts",
+  solidCarbide: "Solid Carbide Tools",
+  toolHolder: "Tool Holding Systems",
+  hssTap: "HSS Taps",
+};
+
 export default function DesktopNav({
   pathname,
   activeDropdown,
@@ -27,6 +36,9 @@ export default function DesktopNav({
           else if (link.dropdownId === "toolHolder") dropdownItems = toolHolderItems;
           else if (link.dropdownId === "hssTap") dropdownItems = hssTapItems;
 
+          const isWide = dropdownItems.length > 3;
+          const headerLabel = dropdownHeader[link.dropdownId || ""] || link.name;
+
           navElement = (
             <div
               className="relative"
@@ -36,14 +48,14 @@ export default function DesktopNav({
               <button
                 className={`flex items-center gap-1.5 text-sm font-bold px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
                   isCurrentDropdownOpen
-                    ? "bg-zinc-100 dark:bg-white/10 text-zinc-900 dark:text-white"
+                    ? "bg-zinc-100 dark:bg-white/10 text-primary"
                     : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-white/5 hover:text-zinc-900 dark:hover:text-white"
                 }`}
                 onClick={() => setActiveDropdown(isCurrentDropdownOpen ? null : (link.dropdownId || null))}
               >
                 {link.name}
                 <svg
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-300 ${
                     isCurrentDropdownOpen ? "rotate-180" : ""
                   }`}
                   fill="none"
@@ -54,30 +66,57 @@ export default function DesktopNav({
                 </svg>
               </button>
 
-              {/* Glassmorphic Dropdown Panel */}
+              {/* ── Premium Dropdown Panel ── */}
               <div
-                className={`absolute left-1/2 -translate-x-1/2 top-[calc(100%+0.5rem)] before:content-[''] before:absolute before:-top-4 before:left-0 before:w-full before:h-4 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-2xl rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.4)] border border-zinc-200/60 dark:border-zinc-800/80 p-3 grid gap-1.5 transition-all duration-250 z-50 ${
-                  link.dropdownId === "inserts" ? "w-80 grid-cols-2" : "w-72"
-                } ${
+                className={`absolute left-1/2 -translate-x-1/2 top-[calc(100%+1rem)] z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isCurrentDropdownOpen
                     ? "opacity-100 visible translate-y-0"
                     : "opacity-0 invisible -translate-y-2 pointer-events-none"
                 }`}
               >
-                {dropdownItems.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="flex flex-col p-2.5 rounded-xl hover:bg-zinc-50 dark:hover:bg-white/5 transition-colors group/item"
-                  >
-                    <span className="text-xs font-extrabold text-zinc-800 dark:text-zinc-200 group-hover/item:text-primary transition-colors">
-                      {item.name}
-                    </span>
-                    <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 mt-0.5 leading-normal">
-                      {item.description}
-                    </span>
-                  </Link>
-                ))}
+                {/* Invisible hover bridge */}
+                <div className="absolute -top-6 left-0 w-full h-6" />
+
+                <div
+                  className={`bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.12),0_12px_25px_-8px_rgba(0,0,0,0.06)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] overflow-hidden ${
+                    isWide ? "w-[520px]" : "w-[300px]"
+                  }`}
+                >
+                  {/* Header */}
+                  <div className="px-6 pt-5 pb-3">
+                    <h3 className="text-[15px] font-extrabold text-zinc-900 dark:text-white tracking-tight">
+                      {headerLabel}
+                    </h3>
+                  </div>
+
+                  {/* Divider */}
+                  <div className="mx-5 h-px bg-zinc-100 dark:bg-zinc-800" />
+
+                  {/* Items */}
+                  <div className={`p-3 ${isWide ? "grid grid-cols-2 gap-0.5" : "flex flex-col gap-0.5"}`}>
+                    {dropdownItems.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        className="group/item flex items-center gap-3.5 px-3 py-3 rounded-xl hover:bg-zinc-50 dark:hover:bg-white/[0.04] transition-colors duration-200"
+                      >
+                        {/* Letter avatar */}
+                        <div className="w-9 h-9 rounded-lg bg-primary/8 dark:bg-primary/15 flex items-center justify-center flex-shrink-0 group-hover/item:bg-primary/14 dark:group-hover/item:bg-primary/25 transition-colors duration-200">
+                          <span className="text-primary text-[14px] font-bold leading-none">{item.name.charAt(0)}</span>
+                        </div>
+
+                        <div className="flex flex-col min-w-0">
+                          <span className="text-[13px] font-semibold text-zinc-800 dark:text-zinc-200 group-hover/item:text-primary transition-colors duration-200">
+                            {item.name}
+                          </span>
+                          <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 leading-snug mt-0.5">
+                            {item.description}
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           );

@@ -3686,9 +3686,9 @@ function InsertsCatalogContent() {
 
         {/* Main List Workspace: Premium Technical Datasheet Table */}
       {filteredProducts.length > 0 ? (
-        <div className="w-full max-w-full min-w-0 bg-white/60 dark:bg-zinc-900/40 backdrop-blur-md border border-zinc-200/50 dark:border-zinc-800/40 rounded-2xl shadow-sm relative z-10 overflow-x-auto scrollbar-thin flex flex-col">
+        <div className="w-full max-w-full min-w-0 bg-white/60 dark:bg-zinc-900/40 backdrop-blur-md border border-zinc-200/50 dark:border-zinc-800/40 rounded-2xl relative z-10 overflow-x-auto scrollbar-thin flex flex-col">
           {/* PRINT CATALOG STYLE BROCHURE HEADER BANNER */}
-          <div className="relative min-w-[1000px] bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 flex flex-col select-none overflow-hidden h-[240px]">
+          <div className="relative min-w-[1000px] bg-white dark:bg-zinc-950 flex flex-col select-none overflow-hidden h-[240px]">
             {/* 1. Diagonal Sliced Photo Background + Angled Brand Block */}
             <div className="relative w-full h-[105px] overflow-hidden">
               {/* Deep Blue Angled Brand Block */}
@@ -3867,20 +3867,26 @@ function InsertsCatalogContent() {
             </div>
           </div>
 
-          <table className="w-full min-w-[1000px] border-collapse text-left text-xs">
-            <thead>
-              <tr className="border-b border-zinc-200/50 dark:border-zinc-800/50 bg-zinc-100/50 dark:bg-zinc-950/40 select-none">
-                <th className="py-4 px-5 text-[9px] font-black uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Geometry</th>
-                <th className="py-4 px-4 text-[9px] font-black uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Product Designation</th>
-                <th className="py-4 px-4 text-[9px] font-black uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Grade</th>
-                <th className="py-4 px-4 text-[9px] font-black uppercase tracking-wider text-zinc-400 dark:text-zinc-500">ISO Match</th>
-                <th className="py-4 px-4 text-[9px] font-black uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Dimensions</th>
-                <th className="py-4 px-4 text-[9px] font-black uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Live Recommend (Vc / fn / ap)</th>
-                <th className="py-4 px-5 text-right text-[9px] font-black uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredProducts.map((product) => {
+          {/* Premium Table Container (No Shadow) */}
+          <div className="w-full overflow-hidden mt-2 rounded-2xl border border-zinc-200/60 dark:border-zinc-800/60 bg-white dark:bg-zinc-950">
+            {/* Top accent gradient bar */}
+            <div className="h-[3px] w-full bg-gradient-to-r from-primary via-primary/60 to-accent" />
+            
+            <div className="w-full overflow-x-auto">
+              <table className="w-full min-w-[1000px] border-collapse text-left text-xs select-none">
+                <thead>
+                  <tr className="bg-charcoal dark:bg-zinc-900">
+                    <th className="px-5 py-4 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400 first:rounded-tl-none"><span className="flex items-center gap-1.5"><i className="ri-shape-2-line text-primary/60 text-[9px]" />Geometry</span></th>
+                    <th className="px-4 py-4 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400"><span className="flex items-center gap-1.5"><i className="ri-tools-line text-primary/60 text-[9px]" />Product Designation</span></th>
+                    <th className="px-4 py-4 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400"><span className="flex items-center gap-1.5"><i className="ri-medal-line text-primary/60 text-[9px]" />Grade</span></th>
+                    <th className="px-4 py-4 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400"><span className="flex items-center gap-1.5"><i className="ri-shield-check-line text-primary/60 text-[9px]" />ISO Match</span></th>
+                    <th className="px-4 py-4 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400"><span className="flex items-center gap-1.5"><i className="ri-ruler-line text-primary/60 text-[9px]" />Dimensions</span></th>
+                    <th className="px-4 py-4 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400"><span className="flex items-center gap-1.5"><i className="ri-dashboard-line text-primary/60 text-[9px]" />Live Recommend</span></th>
+                    <th className="px-5 py-4 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400 text-right last:rounded-tr-none">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredProducts.map((product, idx) => {
                 const defaultMat = product.materials[0];
                 const activeMat = cardCalculators[product.id] || defaultMat;
                 const activeSpec = product.machiningSpecs[activeMat];
@@ -3888,7 +3894,7 @@ function InsertsCatalogContent() {
                 return (
                   <tr
                     key={product.id}
-                    className="group border-b border-zinc-200/20 dark:border-zinc-800/30 hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors duration-200"
+                    className={`${idx % 2 === 0 ? 'bg-white dark:bg-transparent' : 'bg-zinc-50/70 dark:bg-white/[0.02]'} hover:bg-primary/[0.04] dark:hover:bg-primary/[0.06] border-b border-zinc-100 dark:border-zinc-800/40 last:border-b-0 transition-all duration-200 group`}
                   >
                     {/* Col 1: Geometry SVG thumbnail or Product Image */}
                     <td className="py-4 px-5 align-middle">
@@ -4027,8 +4033,10 @@ function InsertsCatalogContent() {
                 );
               })}
             </tbody>
-          </table>
-        </div>      
+              </table>
+            </div>
+          </div>      
+          </div>      
       ) : (
         /* Empty search results screen */
         <div className="bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/50 dark:border-zinc-800/80 rounded-2xl p-12 text-center max-w-md mx-auto relative z-10">

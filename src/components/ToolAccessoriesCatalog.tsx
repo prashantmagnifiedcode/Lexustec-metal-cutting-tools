@@ -358,7 +358,7 @@ export default function ToolAccessoriesCatalog() {
           {/* Right Column: Floating ISO Quality + Animated Accessories SVG */}
           <div className="hidden lg:flex flex-col items-center gap-5">
             {/* Quality Standards floating badge */}
-            <div className="flex items-center gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-xl hover:bg-white/10 transition-colors shadow-lg w-full">
+            {/* <div className="flex items-center gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-xl hover:bg-white/10 transition-colors shadow-lg w-full">
               <div className="w-11 h-11 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
                 <svg className="w-5.5 h-5.5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -368,55 +368,8 @@ export default function ToolAccessoriesCatalog() {
                 <span className="block text-[10px] font-bold uppercase text-zinc-400 tracking-wider">LexusTec Engineering</span>
                 <span className="block text-xs font-black text-white">ISO 9001 Certified Quality</span>
               </div>
-            </div>
+            </div> */}
 
-            {/* Animated Collet Silhouette SVG */}
-            <div className="relative w-48 h-48 flex items-center justify-center">
-              <div className="absolute w-36 h-36 rounded-full bg-blue-500/10 blur-[40px] animate-pulse" />
-              <svg viewBox="0 0 120 120" className="w-40 h-40 relative z-10 drop-shadow-2xl" fill="none">
-                {/* Collet body double taper */}
-                <path 
-                  d="M 25 48 L 65 36 L 90 44 L 90 76 L 65 84 L 25 72 Z" 
-                  fill="url(#collet-grad)" 
-                  stroke="#475569" 
-                  strokeWidth="0.8" 
-                />
-                {/* Center bore line */}
-                <line x1="25" y1="60" x2="90" y2="60" stroke="#1e293b" strokeWidth="1.2" strokeDasharray="4,2" />
-                
-                {/* Alternating slits */}
-                <line x1="90" y1="50" x2="38" y2="50" stroke="#3b82f6" strokeWidth="0.8" strokeOpacity="0.8" />
-                <line x1="25" y1="55" x2="78" y2="55" stroke="#3b82f6" strokeWidth="0.8" strokeOpacity="0.8" />
-                <line x1="90" y1="65" x2="38" y2="65" stroke="#3b82f6" strokeWidth="0.8" strokeOpacity="0.8" />
-                <line x1="25" y1="70" x2="78" y2="70" stroke="#3b82f6" strokeWidth="0.8" strokeOpacity="0.8" />
-                
-                {/* Dimension arrows (decorative) */}
-                <line x1="100" y1="44" x2="100" y2="76" stroke="#38bdf8" strokeWidth="0.6" markerEnd="url(#hero-arrow)" markerStart="url(#hero-arrow-s)" />
-                <text x="107" y="63" textAnchor="start" fill="#38bdf8" fontSize="6" fontWeight="bold" fontFamily="monospace">D</text>
-                
-                <line x1="25" y1="92" x2="90" y2="92" stroke="#38bdf8" strokeWidth="0.6" markerEnd="url(#hero-arrow)" markerStart="url(#hero-arrow-s)" />
-                <text x="57" y="100" textAnchor="middle" fill="#38bdf8" fontSize="6" fontWeight="bold" fontFamily="monospace">L</text>
-                
-                <path d="M 65 36 A 25 25 0 0 1 78 39" stroke="#38bdf8" strokeWidth="0.6" strokeDasharray="2,1" />
-                <text x="81" y="36" fill="#38bdf8" fontSize="5" fontWeight="bold" fontFamily="monospace">8°</text>
-                
-                <defs>
-                  <linearGradient id="collet-grad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#4b5563" />
-                    <stop offset="30%" stopColor="#9ca3af" />
-                    <stop offset="50%" stopColor="#d1d5db" />
-                    <stop offset="70%" stopColor="#6b7280" />
-                    <stop offset="100%" stopColor="#1f2937" />
-                  </linearGradient>
-                  <marker id="hero-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto">
-                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="hero-arrow-s" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
-                    <path d="M 10 0 L 0 5 L 10 10 z" fill="#38bdf8" />
-                  </marker>
-                </defs>
-              </svg>
-            </div>
           </div>
 
         </div>

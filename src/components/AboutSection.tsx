@@ -1,85 +1,56 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="w-full py-16 bg-white dark:bg-zinc-950 font-sans">
-      <div className="max-w-5xl mx-auto px-6">
+    <section id="about" className="w-full py-6 md:py-8 bg-transparent font-sans">
+      <div className="max-w-5xl mx-auto px-4 md:px-6">
         
-        {/* Landscape Image - Grayscale to Color Transition */}
-        <div className="relative w-full aspect-[2.4/1] md:aspect-[3.2/1] rounded-2xl overflow-hidden mb-12 bg-zinc-100 dark:bg-zinc-900 group border border-zinc-200/20 dark:border-zinc-800/20">
-          <Image
-            src="/about_factory.png"
-            alt="LexusTec Precision Manufacturing Center"
-            fill
-            className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out"
-            sizes="(max-w-1024px) 100vw, 1024px"
-            priority
-          />
-        </div>
-
-        {/* Info Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="relative w-full rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none flex flex-col md:flex-row items-stretch">
           
-          {/* Column 1: Identity */}
-          <div className="lg:col-span-5 space-y-4">
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
-              Engineered for High-Feed Manufacturing.
+          {/* Image Side (Slim wide aspect) */}
+          <div className="relative w-full md:w-[45%] h-48 md:h-auto shrink-0 bg-zinc-100 dark:bg-zinc-800">
+            <Image
+              src="/about_factory.png"
+              alt="LexusTec Precision Manufacturing Center"
+              fill
+              className="object-cover"
+              sizes="(max-w-768px) 100vw, 45vw"
+            />
+            {/* Gradient fade to blend into text */}
+            <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-transparent via-transparent to-white dark:to-zinc-900 pointer-events-none" />
+          </div>
+
+          {/* Text Side */}
+          <div className="w-full md:w-[55%] p-6 md:p-8 flex flex-col justify-center">
+            <div className="inline-flex items-center gap-2 mb-2">
+              <span className="w-5 h-[2px] bg-primary rounded-full"></span>
+              <span className="text-[10px] font-black uppercase tracking-[0.15em] text-primary">About LexusTec</span>
+            </div>
+            
+            <h2 className="text-xl md:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-3">
+              Engineering Absolute Precision.
             </h2>
-            <p className="text-xs md:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium">
-              We partner with precision machine shops and manufacturing enterprises to deliver indexable inserts, solid carbide milling cutters, and CNC tool holding equipment that maximize feed rates, minimize downtime, and reduce cost-per-part metrics.
+            
+            <p className="text-[13px] text-slate-500 dark:text-zinc-400 leading-relaxed font-medium mb-6">
+              We partner with elite machine shops to deliver indexable inserts, solid carbide cutters, and CNC tooling that maximize feed rates and drastically reduce cost-per-part metrics.
             </p>
-          </div>
 
-          {/* Column 2: Specifications */}
-          <div className="lg:col-span-4 space-y-4">
-            <ul className="space-y-4 text-xs font-medium">
-              <li className="flex items-baseline gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                <div>
-                  <span className="font-bold text-zinc-800 dark:text-zinc-200">German Substrates:</span>
-                  <span className="text-zinc-500 dark:text-zinc-400 ml-1">Ultra-micrograin tungsten carbide bases.</span>
-                </div>
-              </li>
-              <li className="flex items-baseline gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                <div>
-                  <span className="font-bold text-zinc-800 dark:text-zinc-200">PVD/CVD Coatings:</span>
-                  <span className="text-zinc-500 dark:text-zinc-400 ml-1">Thermal shielding for high-speed milling.</span>
-                </div>
-              </li>
-              <li className="flex items-baseline gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
-                <div>
-                  <span className="font-bold text-zinc-800 dark:text-zinc-200">Micron Tolerances:</span>
-                  <span className="text-zinc-500 dark:text-zinc-400 ml-1">Aerospace quality calibrations.</span>
-                </div>
-              </li>
-              <li className="flex items-baseline gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0" />
-                <div>
-                  <span className="font-bold text-zinc-800 dark:text-zinc-200">Chipbreakers:</span>
-                  <span className="text-zinc-500 dark:text-zinc-400 ml-1">Swarf swivel designs for custom alloys.</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Capabilities */}
-          <div className="lg:col-span-3 space-y-4">
-            <div className="space-y-3.5">
-              <div className="flex items-baseline justify-between border-b border-zinc-100 dark:border-zinc-900 pb-2">
-                <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Delivered</span>
-                <span className="text-xs font-extrabold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">15k+ Tools</span>
+            <div className="flex items-center gap-6 mt-auto">
+              <div className="flex flex-col">
+                <span className="text-xl font-black text-slate-900 dark:text-white leading-none">15k+</span>
+                <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400 mt-1">Tools</span>
               </div>
-              <div className="flex items-baseline justify-between border-b border-zinc-100 dark:border-zinc-900 pb-2">
-                <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Precision</span>
-                <span className="text-xs font-extrabold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">99.8% Rate</span>
+              <div className="w-[1px] h-6 bg-slate-200 dark:bg-zinc-800" />
+              <div className="flex flex-col">
+                <span className="text-xl font-black text-slate-900 dark:text-white leading-none">ISO 9001</span>
+                <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400 mt-1">Certified</span>
               </div>
-              <div className="flex items-baseline justify-between border-b border-zinc-100 dark:border-zinc-900 pb-2">
-                <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Dispatch SLA</span>
-                <span className="text-xs font-extrabold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">24 Hours</span>
-              </div>
+              <div className="w-[1px] h-6 bg-slate-200 dark:bg-zinc-800 hidden sm:block" />
+              <Link href="/about" className="hidden sm:inline-flex text-[11px] font-black text-primary hover:text-blue-600 transition-colors uppercase tracking-wider items-center gap-1 ml-auto group">
+                Discover More <i className="ri-arrow-right-line transform group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
           </div>
 

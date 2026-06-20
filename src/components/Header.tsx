@@ -42,9 +42,9 @@ export default function Header() {
 
       {/* Solid Backdrop behind header capsule — sticks on scroll */}
       <div
-        className={`fixed left-0 right-0 z-40 pointer-events-none transition-all duration-300 ${
+        className={`fixed left-0 right-0 z-40 pointer-events-none transition-all duration-500 ${
           isScrolled
-            ? "top-10 h-[56px] bg-white dark:bg-zinc-950 border-b border-zinc-200/50 dark:border-zinc-800/50"
+            ? "top-10 h-[56px] bg-white/90 dark:bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-200/40 dark:border-zinc-800/40 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
             : "top-10 h-[44px] bg-white dark:bg-zinc-950 opacity-0"
         }`}
       />
@@ -75,10 +75,18 @@ export default function Header() {
       <div
         className={`fixed left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl z-50 flex flex-col py-2.5 px-6 border transition-all duration-500 ${
           isScrolled
-            ? "top-14 bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl"
-            : "top-14 bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl"
+            ? "top-14 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)]"
+            : "top-14 bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.03)]"
         }`}
       >
+        {/* Subtle gradient accent line at bottom of capsule */}
+        <div
+          className="absolute bottom-0 left-6 right-6 h-[1px] rounded-full"
+          style={{
+            background: "linear-gradient(90deg, transparent, rgba(18,148,210,0.15) 30%, rgba(18,148,210,0.25) 50%, rgba(18,148,210,0.15) 70%, transparent)",
+          }}
+        />
+
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
           <div className="flex-shrink-0 flex items-center">
@@ -96,10 +104,10 @@ export default function Header() {
           <div className="hidden md:flex items-center">
             <Link
               href="/contact"
-              className="bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-100 text-white dark:text-zinc-900 font-extrabold text-xs px-4 py-2.5 rounded-full transition-all duration-300 active:scale-95 flex items-center gap-1.5 shadow-md"
+              className="relative group bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-100 text-white dark:text-zinc-900 font-extrabold text-xs px-5 py-2.5 rounded-full transition-all duration-300 active:scale-95 flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.12)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.16)] dark:shadow-[0_2px_8px_rgba(255,255,255,0.08)] dark:hover:shadow-[0_4px_16px_rgba(255,255,255,0.12)]"
             >
               Contact us
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </Link>
@@ -109,7 +117,7 @@ export default function Header() {
           <div className="flex md:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-white p-2 focus:outline-none transition-transform active:scale-95 cursor-pointer"
+              className="text-zinc-700 dark:text-zinc-200 p-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:outline-none transition-all duration-200 active:scale-95 cursor-pointer"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
