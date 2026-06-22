@@ -94,13 +94,25 @@ export default function MobileDrawer({
                   link.dropdownId === "toolHolder" ? toolHolderItems :
                   hssTapItems;
 
+                const isCurrentPageInDropdown = dropdownItems.some(item => {
+                  const itemPath = item.href.split('?')[0];
+                  return pathname === itemPath || (itemPath !== '#' && itemPath !== '/' && pathname.startsWith(itemPath));
+                }) || (link.href !== '#' && link.href !== '/' && pathname.startsWith(link.href));
+
+                const isActiveStyling = isCurrentPageInDropdown;
+
                 return (
                   <div key={link.name} className="flex flex-col gap-1.5">
                     <button
                       onClick={() => setAccordionOpen(!isAccordionOpen)}
-                      className="flex items-center justify-between text-sm font-bold text-zinc-800 dark:text-zinc-200 py-2 w-full text-left"
+                      className={`flex items-center justify-between text-sm font-bold py-2 w-full text-left transition-colors ${
+                        isActiveStyling ? "text-primary" : "text-zinc-800 dark:text-zinc-200"
+                      }`}
                     >
-                      <span>{link.name}</span>
+                      <div className="flex items-center gap-2">
+                        <span>{link.name}</span>
+                        {isActiveStyling && <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />}
+                      </div>
                       <svg
                         className={`w-3.5 h-3.5 transition-transform duration-200 text-zinc-500 ${
                           isAccordionOpen ? "rotate-180" : ""

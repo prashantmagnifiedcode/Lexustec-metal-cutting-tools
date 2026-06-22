@@ -39,6 +39,13 @@ export default function DesktopNav({
           const isWide = dropdownItems.length > 3;
           const headerLabel = dropdownHeader[link.dropdownId || ""] || link.name;
 
+          const isCurrentPageInDropdown = dropdownItems.some(item => {
+            const itemPath = item.href.split('?')[0];
+            return pathname === itemPath || (itemPath !== '#' && itemPath !== '/' && pathname.startsWith(itemPath));
+          }) || (link.href !== '#' && link.href !== '/' && pathname.startsWith(link.href));
+
+          const isActiveStyling = isCurrentDropdownOpen || isCurrentPageInDropdown;
+
           navElement = (
             <div
               className="relative"
@@ -47,7 +54,7 @@ export default function DesktopNav({
             >
               <button
                 className={`flex items-center gap-1.5 text-sm font-bold px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
-                  isCurrentDropdownOpen
+                  isActiveStyling
                     ? "bg-zinc-100 dark:bg-white/10 text-primary"
                     : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-white/5 hover:text-zinc-900 dark:hover:text-white"
                 }`}
