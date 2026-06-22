@@ -90,7 +90,7 @@ export default function Header() {
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <Logo size="md" />
+            <Logo size="lg" className="translate-y-[1px] md:translate-y-[2px]" />
           </div>
 
           {/* Central Navigation Links */}

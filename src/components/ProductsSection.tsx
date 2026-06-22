@@ -11,18 +11,18 @@ const allProducts = [
 ];
 
 const gridImages = [
-  "/turning_cnmg.webp",
-  "/grooving_mgmn300.webp",
-  "/threading_16er.webp",
-  "/drill_wcmx.webp",
-  "/lexustec_pcd_pcbn_inserts.png",
-  "/milling_apmt_1604.webp",
-  "/carbide_turning_insert.webp",
-  "/endmill_standard.png",
-  "/ballnose_standard.png",
-  "/endmill_extralong.png",
-  "/endmill_long_2.png",
-  "/drill_spgt.webp",
+  "/turing_insert_card.png",
+  "/grooving_inserts_card.png",
+  "/threading_insert_card.jpeg",
+  "/drilling_insert_card.jpeg",
+  "/pcd_pcbn_insert_card.jpeg",
+  "/milling_insert_card.jpeg",
+  "/carbide_insert_card.jpeg",
+  "/end_mill_card.png",
+  "/ball_nose_card.png",
+  "/reamer_card.jpeg",
+  "/hole_mill_card.jpeg",
+  "/drill_card.jpeg",
   "/bt30-bt40-bt50-pull-studs-cnc-tooling-hero-banner.png",
   "/er-collet-set-er8-er11-er16-er20-er25-er32-er40-er50-precision-tooling-hero-banner.png",
   "/threading_22er.webp",
@@ -77,27 +77,24 @@ export default function ProductsSection() {
               >
                 {/* Random Background Image Layer */}
                 <div 
-                  className="absolute inset-0 bg-cover bg-center opacity-[0.03] group-hover:opacity-40 transition-all duration-700 pointer-events-none grayscale group-hover:grayscale-0 scale-100 group-hover:scale-110"
+                  className="absolute inset-0 bg-cover bg-center opacity-100 transition-transform duration-700 pointer-events-none scale-100 group-hover:scale-110"
                   style={{ backgroundImage: `url('${gridImages[idx]}')` }}
                 ></div>
                 
-                {/* Gradient Overlay (Darkens the image so white text stays readable on hover) */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                {/* Subtle Gradient Overlay to blend/soften image top portion */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent pointer-events-none"></div>
 
-                {/* Top Row: Category & Icon */}
-                <div className="flex justify-between items-start mb-4 relative z-10">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-600 group-hover:text-zinc-300 transition-colors duration-300">
-                    {item.category}
-                  </span>
-                  <i className={`${item.icon} text-zinc-300 dark:text-zinc-800 ${item.hoverColor} transition-colors duration-300 text-2xl`}></i>
-                </div>
+                {/* Category Badge - Absolutely positioned to top-left */}
+                <span className="absolute top-3 left-3 z-10 text-[10px] font-mono uppercase tracking-widest text-white bg-black/50 px-2 py-0.5 rounded backdrop-blur-sm shadow-sm">
+                  {item.category}
+                </span>
 
-                {/* Bottom Row: Name & Arrow */}
-                <div className="mt-auto relative z-10 flex items-end justify-between">
-                  <h3 className="text-sm font-bold text-zinc-800 dark:text-zinc-100 group-hover:text-white leading-tight pr-4 transition-colors duration-300">
+                {/* Bottom Row: Name & Arrow with Dark Background Band */}
+                <div className="mt-auto relative z-10 flex items-center justify-between bg-zinc-950/80 backdrop-blur-md -mx-5 -mb-5 px-4 py-2 border-t border-white/10 rounded-b-xl">
+                  <h3 className="text-sm font-bold text-white leading-tight pr-2 transition-colors duration-300">
                     {item.name}
                   </h3>
-                  <i className="ri-arrow-right-up-line text-zinc-300 dark:text-zinc-700 opacity-0 group-hover:opacity-100 group-hover:text-white transform translate-y-1 -translate-x-1 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300"></i>
+                  <i className="ri-arrow-right-up-line text-zinc-300 opacity-0 group-hover:opacity-100 group-hover:text-white transform translate-y-1 -translate-x-1 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300 shrink-0"></i>
                 </div>
               </Link>
             ))}
