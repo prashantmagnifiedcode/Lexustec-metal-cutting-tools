@@ -90,7 +90,7 @@ export default function ProductsSection() {
                 </span>
 
                 {/* Bottom Row: Name & Arrow with Dark Background Band */}
-                <div className="mt-auto relative z-10 flex items-center justify-between bg-zinc-950/80 backdrop-blur-md -mx-5 -mb-5 px-4 py-2 border-t border-white/10 rounded-b-xl">
+                <div className="mt-auto relative z-10 flex items-center justify-between bg-zinc-950/80 backdrop-blur-md -mx-5 -mb-5 px-4 py-1 border-t border-white/10 rounded-b-xl">
                   <h3 className="text-sm font-bold text-white leading-tight pr-2 transition-colors duration-300">
                     {item.name}
                   </h3>
