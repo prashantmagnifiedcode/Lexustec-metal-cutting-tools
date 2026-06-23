@@ -2,17 +2,26 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import HeroCards from "@/components/HeroCards";
+import ListPriceSection from "@/components/ListPriceSection";
+import DownloadCatalogueSection from "@/components/DownloadCatalogueSection";
 import StateAvailabilitySection from "@/components/StateAvailabilitySection";
 
-export default function HomeHeroAvailability() {
-  const [isMapOpen, setIsMapOpen] = useState(false);
+type ActiveSection = "price" | "catalogue" | "availability" | null;
 
-  const toggleMap = useCallback(() => {
-    setIsMapOpen((prev) => {
-      const next = !prev;
+export default function HomeHeroAvailability() {
+  const [activeSection, setActiveSection] = useState<ActiveSection>(null);
+
+  const handleCardClick = useCallback((section: "price" | "catalogue" | "availability") => {
+    setActiveSection((prev) => {
+      const next = prev === section ? null : section;
       if (next) {
+        const idMap = {
+          price: "list-price",
+          catalogue: "catalogue",
+          availability: "availability",
+        };
         window.setTimeout(() => {
-          document.getElementById("availability")?.scrollIntoView({
+          document.getElementById(idMap[next])?.scrollIntoView({
             behavior: "smooth",
             block: "nearest",
           });
@@ -24,8 +33,13 @@ export default function HomeHeroAvailability() {
 
   useEffect(() => {
     const handleHashOpen = () => {
-      if (window.location.hash === "#availability") {
-        setIsMapOpen(true);
+      const hash = window.location.hash;
+      if (hash === "#availability") {
+        setActiveSection("availability");
+      } else if (hash === "#list-price") {
+        setActiveSection("price");
+      } else if (hash === "#catalogue") {
+        setActiveSection("catalogue");
       }
     };
 
@@ -36,10 +50,18 @@ export default function HomeHeroAvailability() {
 
   return (
     <>
-      <HeroCards onAvailabilityClick={toggleMap} isAvailabilityOpen={isMapOpen} />
+      <HeroCards onCardClick={handleCardClick} activeSection={activeSection} />
+      <ListPriceSection
+        isOpen={activeSection === "price"}
+        onClose={() => setActiveSection(null)}
+      />
+      <DownloadCatalogueSection
+        isOpen={activeSection === "catalogue"}
+        onClose={() => setActiveSection(null)}
+      />
       <StateAvailabilitySection
-        isOpen={isMapOpen}
-        onClose={() => setIsMapOpen(false)}
+        isOpen={activeSection === "availability"}
+        onClose={() => setActiveSection(null)}
       />
     </>
   );

@@ -44,7 +44,7 @@ export default function Header() {
       <div
         className={`fixed left-0 right-0 z-40 pointer-events-none transition-all duration-500 ${
           isScrolled
-            ? "top-10 h-[56px] bg-white/90 dark:bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-200/40 dark:border-zinc-800/40 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+            ? "top-10 h-[56px] bg-primary/90 dark:bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-200/40 dark:border-zinc-800/40 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
             : "top-10 h-[44px] bg-white dark:bg-zinc-950 opacity-0"
         }`}
       />

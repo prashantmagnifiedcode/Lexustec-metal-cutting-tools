@@ -92,32 +92,6 @@ export default function StateAvailabilitySection({
                 </div>
               </div>
             </div>
-
-            <div className="mt-auto">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-3">
-                Quick Select Region
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {availabilityStates.map((state) => {
-                  const isActive = selectedStateId === state.id;
-                  return (
-                    <button
-                      key={state.id}
-                      type="button"
-                      onClick={() => setSelectedStateId(state.id)}
-                      className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all duration-300 cursor-pointer ${
-                        isActive
-                          ? "bg-primary text-white border-primary shadow-md shadow-primary/20"
-                          : "bg-zinc-50 dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-primary/40 hover:text-primary"
-                      }`}
-                    >
-                      <span className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-white" : "bg-primary"}`} />
-                      {state.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
           </div>
 
           {/* Column 2: Map */}
@@ -144,54 +118,68 @@ export default function StateAvailabilitySection({
               </button>
             )}
 
-            <div
-              key={selectedState?.id ?? "empty"}
-              className="rounded-2xl transition-all duration-500 animate-fade-in flex-grow flex flex-col overflow-hidden"
-            >
-              <div className="h-[3px] w-full bg-gradient-to-r from-primary via-primary/60 to-accent" />
-              
-              <div className="p-6 lg:p-8 flex flex-col flex-grow justify-center">
-              {selectedState ? (
-                <>
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center shrink-0 shadow-sm shadow-primary/10">
-                      <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-primary mb-0.5">
-                        {selectedState.region}
-                      </p>
-                      <h3 className="text-xl lg:text-2xl font-black text-zinc-900 dark:text-white leading-tight">
-                        {selectedState.name} Hub
-                      </h3>
-                    </div>
-                  </div>
+            <div className="flex flex-col gap-3 flex-grow justify-start">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">
+                LexusTec Active Hubs
+              </p>
+              <div className="space-y-3">
+                {availabilityStates.map((state) => {
+                  const isActive = selectedStateId === state.id;
+                  return (
+                    <div
+                      key={state.id}
+                      onClick={() => setSelectedStateId(state.id)}
+                      className={`group relative rounded-2xl border p-4 transition-all duration-300 cursor-pointer ${
+                        isActive
+                          ? "bg-primary/5 dark:bg-primary/10 border-primary shadow-sm"
+                          : "bg-zinc-50/50 dark:bg-zinc-900/30 border-zinc-100 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900/50"
+                      }`}
+                    >
+                      {/* Top Row: Name and Region/Hub name */}
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                              isActive ? "bg-primary scale-110 shadow-sm shadow-primary/50" : "bg-zinc-300 dark:bg-zinc-600 group-hover:bg-primary/50"
+                            }`}
+                          />
+                          <h4 className={`text-sm font-extrabold transition-colors duration-300 ${
+                            isActive ? "text-zinc-900 dark:text-white" : "text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-900 dark:group-hover:text-white"
+                          }`}>
+                            {state.name}
+                          </h4>
+                        </div>
+                        <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                          isActive
+                            ? "bg-primary/15 text-primary border border-primary/20"
+                            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400"
+                        }`}>
+                          {state.hub} Hub
+                        </span>
+                      </div>
 
-                  <div className="space-y-4 mb-8">
-                    <div className="flex items-baseline gap-2 pb-3 border-b border-primary/10 dark:border-primary/20">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">City Location</span>
-                      <span className="text-sm font-extrabold text-zinc-800 dark:text-zinc-100">
-                        {selectedState.hub}
-                      </span>
+                      {/* Expandable Content for Selected State */}
+                      <div
+                        className={`grid transition-all duration-300 ease-in-out ${
+                          isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="mt-3 pt-3 border-t border-zinc-200/60 dark:border-zinc-800/80 space-y-2">
+                            <div className="flex items-center gap-1.5 text-[10px] font-bold text-zinc-400 dark:text-zinc-500">
+                              <span className="uppercase">{state.region}</span>
+                              <span>•</span>
+                              <span>CITY: {state.hub}</span>
+                            </div>
+                            <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed font-medium">
+                              {state.description}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed font-medium">
-                      {selectedState.description}
-                    </p>
-                  </div>
-
-                </>
-              ) : (
-                <div className="h-full flex flex-col items-center justify-center text-center opacity-70">
-                  <svg className="w-12 h-12 text-zinc-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                  </svg>
-                  <p className="text-sm text-zinc-500 font-medium max-w-[250px]">
-                    Select a blue state on the map to view regional hub information.
-                  </p>
-                </div>
-              )}
+                  );
+                })}
               </div>
             </div>
           </div>
