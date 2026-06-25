@@ -6,7 +6,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import TopBar from "./TopBar";
 import DesktopNav from "./DesktopNav";
-import MobileDrawer from "./MobileDrawer";
+import dynamic from "next/dynamic";
+
+const MobileDrawer = dynamic(() => import("./MobileDrawer"), { ssr: false });
+
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -44,7 +47,7 @@ export default function Header() {
       <div
         className={`fixed left-0 right-0 z-40 pointer-events-none transition-all duration-500 ${
           isScrolled
-            ? "top-10 h-[56px] bg-primary/90 dark:bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-200/40 dark:border-zinc-800/40 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+            ? "top-10 h-[56px]  bg-white dark:bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-200/40 dark:border-zinc-800/40 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
             : "top-10 h-[44px] bg-white dark:bg-zinc-950 opacity-0"
         }`}
       />
@@ -75,7 +78,7 @@ export default function Header() {
       <div
         className={`fixed left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-7xl z-50 flex flex-col py-2.5 px-6 border transition-all duration-500 ${
           isScrolled
-            ? "top-14 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)]"
+            ? "top-14 bg-white dark:bg-zinc-950/95 backdrop-blur-xl border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)]"
             : "top-14 bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.03)]"
         }`}
       >

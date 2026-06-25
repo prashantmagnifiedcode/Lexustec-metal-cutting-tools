@@ -2,9 +2,12 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import HeroCards from "@/components/HeroCards";
-import ListPriceSection from "@/components/ListPriceSection";
-import DownloadCatalogueSection from "@/components/DownloadCatalogueSection";
-import StateAvailabilitySection from "@/components/StateAvailabilitySection";
+import dynamic from "next/dynamic";
+
+const ListPriceSection = dynamic(() => import("@/components/ListPriceSection"), { ssr: false });
+const DownloadCatalogueSection = dynamic(() => import("@/components/DownloadCatalogueSection"), { ssr: false });
+const StateAvailabilitySection = dynamic(() => import("@/components/StateAvailabilitySection"), { ssr: false });
+
 
 type ActiveSection = "price" | "catalogue" | "availability" | null;
 

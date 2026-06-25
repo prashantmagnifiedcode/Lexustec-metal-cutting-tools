@@ -1,6 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
-import SolidCarbideCatalog from "@/components/SolidCarbideCatalog";
+import dynamic from "next/dynamic";
+import CatalogSpinner from "@/components/CatalogSpinner";
+
+const SolidCarbideCatalog = dynamic(() => import("@/components/SolidCarbideCatalog"), {
+  loading: () => <CatalogSpinner label="Loading Solid Carbide Catalog..." />,
+});
+
 
 export const metadata: Metadata = {
   title: "High-Performance Solid Carbide End Mills | LexusTec",

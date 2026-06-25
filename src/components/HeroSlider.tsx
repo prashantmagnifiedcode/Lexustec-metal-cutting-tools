@@ -127,7 +127,7 @@ export default function HeroSlider() {
             }`}
           >
             {/* Dark Overlay masks for premium contrast */}
-            <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/60 to-zinc-950/90 z-20 mix-blend-multiply" />
+            <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/30 to-zinc-950/90 z-20 mix-blend-multiply" />
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent z-20 opacity-90" />
             
             <Image
@@ -154,7 +154,7 @@ export default function HeroSlider() {
           </span>
         </div>
 
-        <div key={currentSlide} className="relative z-10 flex flex-col items-center max-w-3xl justify-center min-h-[200px] md:min-h-[240px]">
+        <div key={currentSlide} className="relative z-10 flex flex-col items-center max-w-5xl justify-center min-h-[200px] md:min-h-[240px]">
           
           <h1 className="animate-stagger-1 text-3xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-200 to-zinc-400 drop-shadow-xl [text-wrap:balance]">
             {slides[currentSlide].title}
@@ -163,7 +163,7 @@ export default function HeroSlider() {
           <p className="animate-stagger-2 text-sm md:text-lg text-zinc-300 max-w-2xl mb-8 leading-relaxed font-medium drop-shadow-lg">
             {slides[currentSlide].subtitle}
           </p>
-          
+{/*           
           <div className="animate-stagger-3 flex flex-col sm:flex-row items-center gap-4">
             <a
               href={slides[currentSlide].ctaHref}
@@ -181,7 +181,7 @@ export default function HeroSlider() {
             >
               Request Quotation
             </Link>
-          </div>
+          </div> */}
         </div>
       </div>
 
@@ -210,29 +210,6 @@ export default function HeroSlider() {
         </button>
       </div>
 
-      {/* Minimal Progress Indicators at the very bottom */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2">
-        <div className="flex items-center gap-2.5 bg-zinc-950/50 backdrop-blur-md border border-white/10 px-3 py-2 rounded-full">
-          {slides.map((_, idx) => {
-            const isActive = idx === currentSlide;
-            return (
-              <button
-                key={idx}
-                onClick={() => goToSlide(idx)}
-                className="group relative h-1 w-6 overflow-hidden rounded-full bg-white/10 cursor-pointer transition-all duration-300 hover:bg-white/30"
-                aria-label={`Go to slide ${idx + 1}`}
-              >
-                {isActive && (
-                  <div 
-                    className="absolute top-0 left-0 h-full bg-primary"
-                    style={{ width: `${progress}%` }}
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-      </div>
     </section>
   );
 }

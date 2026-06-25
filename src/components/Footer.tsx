@@ -8,10 +8,17 @@ export default function Footer() {
       {/* Top Gradient Divider */}
       <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-50" />
 
-      {/* Premium Tech Grid Background */}
+      {/* Premium Tech Grid & Product Image Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(#3b82f6_1.5px,transparent_1.5px)] opacity-[0.03] [background-size:24px_24px]" />
-        <div className="absolute bottom-0 left-0 right-0 h-full bg-gradient-to-t from-zinc-950 via-zinc-950/90 to-transparent" />
+        {/* Premium dark gradient overlay to ensure content readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/75 via-zinc-950/90 to-zinc-950" />
+        {/* Industrial grid overlay using logo primary color */}
+        <div className="absolute inset-0 bg-[radial-gradient(var(--color-primary)_1.5px,transparent_1.5px)] opacity-[0.04] [background-size:24px_24px]" />
+        {/* Product Image background - styled to be lightly visible */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-[0.12] mix-blend-luminosity scale-[1.02] filter blur-[0.5px]" 
+          style={{ backgroundImage: `url('/reamer_card.jpeg')` }}
+        />
       </div>
 
       {/* Main Footer Links */}
@@ -79,17 +86,17 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10 bg-white/[0.02] backdrop-blur-md relative z-10">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-[11px] text-zinc-500 font-medium">
+      {/* Bottom Bar - Styled with primary brand color */}
+      <div className="bg-primary relative z-10">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-[11px] text-white/85 font-semibold tracking-wider">
             &copy; {new Date().getFullYear()} LexusTec Industrial. All rights reserved.
           </p>
           
           <div className="flex items-center gap-6">
-            <Link href="#" className="text-[11px] text-zinc-500 hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="#" className="text-[11px] text-zinc-500 hover:text-white transition-colors">Terms of Service</Link>
-            <Link href="#" className="text-[11px] text-zinc-500 hover:text-white transition-colors">Cookie Notice</Link>
+            <Link href="#" className="text-[11px] text-white/85 hover:text-white transition-colors font-semibold tracking-wider">Privacy Policy</Link>
+            <Link href="#" className="text-[11px] text-white/85 hover:text-white transition-colors font-semibold tracking-wider">Terms of Service</Link>
+            <Link href="#" className="text-[11px] text-white/85 hover:text-white transition-colors font-semibold tracking-wider">Cookie Notice</Link>
           </div>
         </div>
       </div>

@@ -1,6 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
-import HSSTapCatalog from "@/components/HSSTapCatalog";
+import dynamic from "next/dynamic";
+import CatalogSpinner from "@/components/CatalogSpinner";
+
+const HSSTapCatalog = dynamic(() => import("@/components/HSSTapCatalog"), {
+  loading: () => <CatalogSpinner label="Loading HSS Tap Catalog..." />,
+});
+
 
 export const metadata: Metadata = {
   title: "Pipe Taps | HSS Tap | LexusTec",

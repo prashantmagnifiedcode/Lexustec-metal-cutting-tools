@@ -1,6 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
-import ToolAdaptersCatalog from "@/components/ToolAdaptersCatalog";
+import dynamic from "next/dynamic";
+import CatalogSpinner from "@/components/CatalogSpinner";
+
+const ToolAdaptersCatalog = dynamic(() => import("@/components/ToolAdaptersCatalog"), {
+  loading: () => <CatalogSpinner label="Loading Adapters Catalog..." />,
+});
+
 
 export const metadata: Metadata = {
   title: "Precision Tool Adapters | LexusTec",
