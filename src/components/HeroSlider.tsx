@@ -14,6 +14,27 @@ interface Slide {
 
 const slides: Slide[] = [
   {
+    image: "/lexustec_product_section.png",
+    title: "Premium Indexable Inserts",
+    subtitle: "Precision-engineered cutting inserts for turning, milling, and threading applications. Advanced geometries and PVD coatings for superior tool life and machining performance.",
+    ctaText: "View Inserts",
+    ctaHref: "#inserts",
+  },
+  {
+    image: "/hero_image2.png",
+    title: "Indexable Drill Inserts",
+    subtitle: "Premium drill inserts engineered for high-feed metal machining.",
+    ctaText: "View Inserts",
+    ctaHref: "#inserts",
+  },
+  {
+    image: "/threading_22er.webp",
+    title: "Premium Threading Inserts",
+    subtitle: "Precision threading inserts engineered for high-feed metal machining.",
+    ctaText: "View Inserts",
+    ctaHref: "#inserts",
+  },
+  {
     image: "/lexustec_insert.png",
     title: "Advanced Indexable Inserts",
     subtitle: "Premium turning, milling, and threading inserts engineered for high-feed metal machining.",
@@ -35,19 +56,12 @@ const slides: Slide[] = [
     ctaHref: "#pcd",
   },
   {
-    image: "/hero_carbide.png",
+    image: "/ball_nose_card.png",
     title: "Solid Carbide Tooling",
     subtitle: "High-performance solid carbide endmills, ballnose profiling cutters, and tools.",
     ctaText: "Explore Carbide",
     ctaHref: "#solid-carbide",
-  },
-  {
-    image: "/hero_cnc.png",
-    title: "CNC Tool Holder Systems",
-    subtitle: "Industrial tool holder adaptors, collets, and clamping solutions for modern CNC centers.",
-    ctaText: "Browse Holders",
-    ctaHref: "#tool-holders",
-  },
+  }
 ];
 
 const AUTO_PLAY_DURATION = 6000;

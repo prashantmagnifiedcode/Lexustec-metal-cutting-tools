@@ -16,7 +16,21 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-plus-jakarta);
-  --color-primary: #1294D2;
+  --color-primary: #0068E6;
+  --primary-light:#0A79F7;
+    --primary-dark:#0047B8;
+
+       --bg:#F7F9FC;
+    --surface:#FFFFFF;
+
+    --steel:#505C68;
+    --gunmetal:#2B3138;
+    --silver:#C9D3DD;
+
+    --accent:#B6854B;
+
+    --text:#1F2937;
+
   --color-charcoal: #222222;
   --color-silver: #D1D5DB;
   --color-accent: #F59E0B;

@@ -33,45 +33,42 @@ const gridImages = [
 
 export default function ProductsSection() {
   return (
-    <section className="py-16 px-4 md:px-8 w-full relative overflow-hidden">
+    <section className="py-20 px-4 md:px-8 w-full relative overflow-hidden">
       
-      {/* Full Section Background Image */}
+      {/* Prominent Background Image */}
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-[0.05] dark:opacity-10 pointer-events-none -z-20"
-        style={{ backgroundImage: `url('/hero_cnc.png')` }}
+        className="absolute inset-0 bg-cover bg-center opacity-100 pointer-events-none"
+        style={{ backgroundImage: `url('/lexustec_product_section.png')` }}
       ></div>
 
-      {/* Gradient Overlay to seamlessly blend the image into the page */}
-      <div className="absolute inset-0 bg-gradient-to-b from-zinc-50 via-transparent to-zinc-50 dark:from-zinc-950 dark:via-transparent dark:to-zinc-950 pointer-events-none -z-10"></div>
+      {/* 2-Color Gradient Overlay combining Dark & Primary Colors */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-white/30 via-white/10 to-primary pointer-events-none mix-blend-multiply"></div>
+      
+      {/* Subtle tint to ensure text remains perfectly readable */}
+      <div className="absolute inset-0 bg-black/40 pointer-events-none"></div>
 
-      <div className="relative mb-12 max-w-[90rem] mx-auto xl:px-12 flex flex-col items-center text-center">
-        {/* Subtle decorative glow in background */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-20 bg-primary/10 dark:bg-primary/5 blur-[80px] pointer-events-none rounded-full" />
-        
+      <div className="relative mb-14 w-full flex flex-col items-center text-center z-10 px-4">
         {/* Title */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-none text-zinc-950 dark:text-white max-w-2xl relative z-10">
-          High Performance{" "}
-          <span className="bg-gradient-to-r from-primary via-blue-500 to-accent bg-clip-text text-transparent drop-shadow-sm">
-            Lexustec Products
-          </span>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-zinc-100 drop-shadow-lg w-full">
+          High Performance <span className="text-primary">Lexustec Products</span>
         </h2>
 
-        {/* Dynamic Accent Underline */}
-        <div className="flex items-center gap-1.5 my-5 relative z-10">
-          <span className="w-12 h-[2px] bg-gradient-to-r from-transparent to-primary rounded-full" />
-          <span className="w-2.5 h-2.5 rounded-full border-2 border-primary bg-zinc-50 dark:bg-zinc-950" />
-          <span className="w-12 h-[2px] bg-gradient-to-l from-transparent to-primary rounded-full" />
+        {/* Clean Divider (Matches Screenshot) */}
+        <div className="flex items-center justify-center my-5 w-full opacity-90">
+          <div className="h-[2px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-primary/80"></div>
+          <div className="w-2.5 h-2.5 rounded-full bg-zinc-950 border-[2px] border-primary mx-1.5 shadow-[0_0_8px_rgba(var(--primary),0.5)]"></div>
+          <div className="h-[2px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-primary/80"></div>
         </div>
 
         {/* Subtext */}
-        <p className="text-sm md:text-base font-semibold text-zinc-500 dark:text-zinc-400 max-w-2xl leading-relaxed relative z-10">
+        <p className="text-sm sm:text-base md:text-lg font-medium text-zinc-300 max-w-4xl mx-auto leading-relaxed drop-shadow-md">
           Engineered to maximize metal-removal rates and component precision. Explore our premium tooling systems optimized for CNC turning, milling, and threading operations.
         </p>
       </div>
 
       {/* The Precision Machined Block */}
-      <div className="max-w-[90rem] mx-auto xl:px-12">
-        <div className="p-1.5 md:p-2 rounded-[1.5rem] bg-zinc-100/50 dark:bg-zinc-900/40 border border-zinc-200/60 dark:border-zinc-800/60 backdrop-blur-xl">
+      <div className="max-w-[90rem] mx-auto xl:px-12 relative z-10">
+        <div className="p-1.5 md:p-3 rounded-[1.5rem] bg-white/5 border border-white/10 backdrop-blur-xl shadow-2xl">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 md:gap-2">
             {allProducts.map((item, idx) => {
               const categoryColorMap = {
@@ -109,32 +106,35 @@ export default function ProductsSection() {
                   key={idx}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group relative bg-zinc-900/90 dark:bg-zinc-950/80 border border-zinc-200/50 dark:border-zinc-800/50 rounded-2xl p-4 flex flex-col justify-between min-h-[160px] transition-all duration-500 outline-none overflow-hidden hover:shadow-lg ${colors.hoverBorder} ${colors.glow}`}
+                  className={`group relative bg-zinc-950/40 border border-white/10 rounded-2xl p-4 flex flex-col justify-between min-h-[180px] transition-all duration-500 outline-none overflow-hidden hover:-translate-y-1 hover:shadow-2xl ${colors.hoverBorder}`}
                 >
+                  {/* Glowing Hover Backdrop */}
+                  <div className={`absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none ${colors.bg}`}></div>
+
                   {/* Background Image Layer */}
                   <div 
-                    className="absolute inset-0 bg-cover bg-center opacity-100 transition-transform duration-700 pointer-events-none scale-100 group-hover:scale-105"
+                    className="absolute inset-0 bg-cover bg-center opacity-90 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] pointer-events-none scale-100 group-hover:scale-110"
                     style={{ backgroundImage: `url('${gridImages[idx]}')` }}
                   ></div>
                   
-                  {/* Subtle Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/70 group-hover:from-black/45 group-hover:via-black/15 group-hover:to-black/60 transition-all duration-500 pointer-events-none"></div>
+                  {/* Multi-stop Gradient Overlay for perfect contrast and image pop */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/90 group-hover:from-black/40 group-hover:via-black/0 group-hover:to-black/80 transition-all duration-500 pointer-events-none"></div>
 
                   {/* Category Badge */}
                   <div className="relative z-10 self-start">
-                    <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md backdrop-blur-md text-[8px] font-black uppercase tracking-wider text-white border border-white/10 ${colors.bg}`}>
-                      <span className="w-1 h-1 rounded-full bg-current" />
+                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg backdrop-blur-md text-[9px] font-black uppercase tracking-[0.2em] text-white border border-white/20 shadow-xl ${colors.bg}`}>
+                      <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
                       {item.category}
                     </span>
                   </div>
 
-                  {/* Bottom Row: Name & Arrow */}
-                  <div className="relative z-10 flex items-center justify-between bg-zinc-950/60 group-hover:bg-zinc-950/80 backdrop-blur-md px-3 py-2 border border-white/5 rounded-xl transition-all duration-300">
-                    <h3 className="text-xs font-black text-white leading-tight pr-2 tracking-wide">
+                  {/* Bottom Row: Name & Arrow (Premium Glassmorphic Capsule) */}
+                  <div className="relative z-10 flex items-center justify-between bg-black/40 group-hover:bg-black/60 backdrop-blur-xl px-3.5 py-2.5 border border-white/10 rounded-xl transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+                    <h3 className="text-[13px] font-black text-white leading-tight pr-2 tracking-wide group-hover:text-white drop-shadow-md">
                       {item.name}
                     </h3>
-                    <div className="w-6 h-6 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary shrink-0">
-                      <i className="ri-arrow-right-up-line text-zinc-300 text-xs transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                    <div className={`w-7 h-7 rounded-[9px] bg-white/10 border border-white/20 flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary shrink-0 shadow-inner`}>
+                      <i className="ri-arrow-right-up-line text-white text-sm transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
                     </div>
                   </div>
                 </Link>

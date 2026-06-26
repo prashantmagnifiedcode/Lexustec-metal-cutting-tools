@@ -47,24 +47,18 @@ export default function DesktopNav({
           const isActiveStyling = isCurrentDropdownOpen || isCurrentPageInDropdown;
 
           navElement = (
-            <div
-              className="relative"
-              onMouseEnter={() => setActiveDropdown(link.dropdownId || null)}
-              onMouseLeave={() => setActiveDropdown(null)}
-            >
+            <div className="relative group">
               <button
-                className={`flex items-center gap-1.5 text-sm font-bold px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
+                className={`flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider px-3 py-2.5 rounded-xl transition-all duration-200 cursor-pointer whitespace-nowrap ${
                   isActiveStyling
-                    ? "bg-zinc-100 dark:bg-white/10 text-primary"
-                    : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-white/5 hover:text-zinc-900 dark:hover:text-white"
+                    ? "bg-white/15 text-white"
+                    : "text-white/90 group-hover:bg-white/10 group-hover:text-white"
                 }`}
                 onClick={() => setActiveDropdown(isCurrentDropdownOpen ? null : (link.dropdownId || null))}
               >
                 {link.name}
                 <svg
-                  className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                    isCurrentDropdownOpen ? "rotate-180" : ""
-                  }`}
+                  className="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -75,48 +69,42 @@ export default function DesktopNav({
 
               {/* ── Premium Dropdown Panel ── */}
               <div
-                className={`absolute left-1/2 -translate-x-1/2 top-[calc(100%+1rem)] z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isCurrentDropdownOpen
-                    ? "opacity-100 visible translate-y-0"
-                    : "opacity-0 invisible -translate-y-2 pointer-events-none"
-                }`}
+                className="absolute left-1/2 -translate-x-1/2 top-full pt-4 z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] origin-top opacity-0 invisible -translate-y-2 scale-95 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:scale-100 group-hover:pointer-events-auto"
               >
                 {/* Invisible hover bridge */}
-                <div className="absolute -top-6 left-0 w-full h-6" />
+                <div className="absolute top-0 left-0 w-full h-6" />
 
                 <div
-                  className={`bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.12),0_12px_25px_-8px_rgba(0,0,0,0.06)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] overflow-hidden ${
+                  className={`bg-gradient-to-br from-[#f0f7ff] to-white dark:from-zinc-900 dark:to-zinc-800 rounded-2xl border border-blue-100/50 dark:border-zinc-800 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.12),0_12px_25px_-8px_rgba(0,0,0,0.06)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] overflow-hidden ${
                     isWide ? "w-[520px]" : "w-[300px]"
                   }`}
                 >
                   {/* Header */}
-                  <div className="px-6 pt-5 pb-3">
-                    <h3 className="text-[15px] font-extrabold text-zinc-900 dark:text-white tracking-tight">
+                  <div className="relative z-10 px-5 pt-4 pb-2">
+                    <h3 className="text-[14px] font-extrabold text-zinc-900 dark:text-white tracking-tight flex items-center gap-1.5">
+                      <span className="w-1 h-3.5 bg-primary rounded-full"></span>
                       {headerLabel}
                     </h3>
                   </div>
 
-                  {/* Divider */}
-                  <div className="mx-5 h-px bg-zinc-100 dark:bg-zinc-800" />
-
-                  {/* Items */}
-                  <div className={`p-3 ${isWide ? "grid grid-cols-2 gap-0.5" : "flex flex-col gap-0.5"}`}>
+                  {/* Items Grid */}
+                  <div className={`relative z-10 p-2 pt-0.5 ${isWide ? "grid grid-cols-2 gap-0.5" : "flex flex-col gap-0.5"}`}>
                     {dropdownItems.map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}
-                        className="group/item flex items-center gap-3.5 px-3 py-3 rounded-xl hover:bg-zinc-50 dark:hover:bg-white/[0.04] transition-colors duration-200"
+                        className="group/item relative flex items-center gap-3.5 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-zinc-800/80 transition-colors duration-200 overflow-hidden"
                       >
                         {/* Letter avatar */}
-                        <div className="w-9 h-9 rounded-lg bg-primary/8 dark:bg-primary/15 flex items-center justify-center flex-shrink-0 group-hover/item:bg-primary/14 dark:group-hover/item:bg-primary/25 transition-colors duration-200">
-                          <span className="text-primary text-[14px] font-bold leading-none">{item.name.charAt(0)}</span>
+                        <div className="w-9 h-9 rounded-lg bg-primary/10 dark:bg-primary/20 flex items-center justify-center flex-shrink-0 group-hover/item:bg-primary transition-colors duration-200">
+                          <span className="text-primary group-hover/item:text-white text-[14px] font-bold leading-none transition-colors duration-200">{item.name.charAt(0)}</span>
                         </div>
 
-                        <div className="flex flex-col min-w-0">
-                          <span className="text-[13px] font-semibold text-zinc-800 dark:text-zinc-200 group-hover/item:text-primary transition-colors duration-200">
+                        <div className="flex flex-col min-w-0 pr-1">
+                          <span className="text-[13px] font-bold text-zinc-800 dark:text-zinc-200 group-hover/item:text-primary transition-colors duration-200">
                             {item.name}
                           </span>
-                          <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 leading-snug mt-0.5">
+                          <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 leading-snug mt-0.5">
                             {item.description}
                           </span>
                         </div>
@@ -132,10 +120,10 @@ export default function DesktopNav({
           navElement = (
             <Link
               href={link.href}
-              className={`text-sm font-bold px-4 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-1.5 ${
+              className={`text-[13px] font-bold uppercase tracking-wider px-3 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap ${
                 isActive
-                  ? "bg-zinc-100 dark:bg-white/10 text-zinc-900 dark:text-white"
-                  : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-white/5 hover:text-zinc-900 dark:hover:text-white"
+                  ? "bg-white/15 text-white"
+                  : "text-white/90 hover:bg-white/10 hover:text-white"
               }`}
               title={link.name === "Home" ? "Home" : undefined}
             >
@@ -154,7 +142,7 @@ export default function DesktopNav({
           <React.Fragment key={link.name}>
             {navElement}
             {idx < navLinks.length - 1 && (
-              <div className="w-[1px] h-3.5 bg-zinc-200 dark:bg-zinc-700 shrink-0 self-center mx-1" />
+              <div className="w-[1px] h-3.5 bg-white/20 shrink-0 self-center mx-1" />
             )}
           </React.Fragment>
         );
