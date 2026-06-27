@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingEnquiryButton from "@/components/FloatingEnquiryButton";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import "./globals.css";
 import "remixicon/fonts/remixicon.css";
 
@@ -30,6 +31,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col pt-24 bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 font-sans overflow-x-hidden">
         <Header />
         <FloatingEnquiryButton />
+        <FloatingWhatsApp />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
       </body>
