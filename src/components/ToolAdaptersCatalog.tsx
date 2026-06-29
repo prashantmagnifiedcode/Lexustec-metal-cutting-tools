@@ -130,7 +130,7 @@ const CATEGORY_DETAILS: Record<TabType, { title: string, description: string, ic
   },
 };
 
-const heroSlides = ["/hero_inserts.png", "/hero_cnc.png", "/hero_carbide.png"];
+const heroSlides = ["/lexustec_Adaptor.png",'/lexustec_hydro_grip.png','/lexustec_baby_collect_chuck.png'];
 
 export default function ToolAdaptersCatalog() {
   const [activeTab, setActiveTab] = useState<TabType>("collet-chuck");
@@ -186,7 +186,7 @@ export default function ToolAdaptersCatalog() {
               <div
                 key={slide}
                 className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-                  isActive ? "opacity-50" : "opacity-0 pointer-events-none"
+                  isActive ? "opacity-70" : "opacity-0 pointer-events-none"
                 }`}
               >
                 <Image

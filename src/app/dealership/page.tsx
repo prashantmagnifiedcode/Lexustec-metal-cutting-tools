@@ -636,8 +636,15 @@ export default function DealershipPage() {
       </section>
 
       {/* 4. Onboarding Roadmap Section */}
-      <section className="relative w-full py-20 bg-zinc-100/50 dark:bg-zinc-900/30 border-y border-zinc-200/50 dark:border-zinc-800/40 mb-24">
-        <div className="max-w-5xl mx-auto px-6 w-full">
+      <section className="relative w-full py-20 bg-zinc-100/50 dark:bg-zinc-900/30 border-y border-zinc-200/50 dark:border-zinc-800/40 mb-24 overflow-hidden z-0 isolate">
+        
+        {/* Parallax Background Image */}
+        <div 
+          className="absolute inset-0 w-full h-full pointer-events-none z-0 bg-[url('/lexustec_dealer.png')] bg-fixed bg-cover bg-center"
+       
+        />
+
+        <div className="relative z-10 max-w-5xl mx-auto px-6 w-full">
           <div className="text-center max-w-xl mx-auto mb-16">
             <h2 className="text-2xl md:text-3xl font-extrabold text-zinc-950 dark:text-zinc-50 mb-4">
               Our Partnership Roadmap
@@ -722,7 +729,7 @@ export default function DealershipPage() {
           {/* Background Image */}
           <div className="absolute inset-0 w-full h-full opacity-65 dark:opacity-45 pointer-events-none z-0">
             <Image
-              src="/dealership_bg.png"
+              src="/lexustec_dealer.png"
               alt="LexusTec Precision CNC Machining"
               fill
               className="object-cover object-center"
@@ -1045,7 +1052,7 @@ export default function DealershipPage() {
         {/* Background Image Watermark */}
         <div className="absolute inset-0 w-full h-full opacity-15 pointer-events-none mix-blend-overlay">
           <Image
-            src="/dealership_bg.png"
+            src="/lexustec_dealer.png"
             alt="LexusTec Automated Machining"
             fill
             className="object-cover object-center grayscale"

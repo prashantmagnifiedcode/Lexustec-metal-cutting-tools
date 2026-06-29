@@ -61,7 +61,35 @@ const slides: Slide[] = [
     subtitle: "High-performance solid carbide endmills, ballnose profiling cutters, and tools.",
     ctaText: "Explore Carbide",
     ctaHref: "#solid-carbide",
-  }
+  },
+  {
+    image: "/lexustec_Adaptor.png",
+    title: "Collet Chuck Adapters",
+    subtitle: "High-performance solid carbide endmills, ballnose profiling cutters, and tools.",
+    ctaText: "Explore Collet Chuck Adapters",
+    ctaHref: "#solid-carbide",
+  },  
+  {
+    image: "/lexustec_hydro_grip.png",
+    title: "Hydraulic",
+    subtitle: "High-performance collet chuck adapters designed for secure clamping and minimal runout in demanding milling operations.",
+    ctaText: "Explore Hydraulic",
+    ctaHref: "#hydraulic",
+  },
+  {
+    image: "/lexustec_milling_cutters.png",
+    title: "Milling Cutters",
+    subtitle: "High-performance milling cutters designed for secure clamping and minimal runout in demanding milling operations.",
+    ctaText: "Explore Milling Cutters",
+    ctaHref: "#milling-cutters",
+  },
+  {
+    image: "/lexustec_baby_collect_chuck.png",
+    title: "Baby Collet Chucks",
+    subtitle: "High-performance Baby Collet Chucks designed for secure clamping and minimal runout in demanding milling operations.",
+    ctaText: "Explore Baby Collet Chucks",
+    ctaHref: "#baby-collet-chucks",
+  },
 ];
 
 const AUTO_PLAY_DURATION = 6000;
