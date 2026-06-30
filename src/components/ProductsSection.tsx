@@ -68,7 +68,7 @@ export default function ProductsSection() {
 
       {/* The Precision Machined Block */}
       <div className="max-w-[90rem] mx-auto xl:px-12 relative z-10">
-        <div className="p-1.5 md:p-3 rounded-[1.5rem] bg-white/5 border border-white/10 backdrop-blur-xl shadow-2xl">
+        <div className="p-1.5 md:p-3 rounded-[1.5rem] bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 md:gap-2">
             {allProducts.map((item, idx) => {
               const categoryColorMap = {
@@ -106,35 +106,39 @@ export default function ProductsSection() {
                   key={idx}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group relative bg-zinc-950/40 border border-white/10 rounded-2xl p-4 flex flex-col justify-between min-h-[180px] transition-all duration-500 outline-none overflow-hidden hover:-translate-y-1 hover:shadow-2xl ${colors.hoverBorder}`}
+                  className={`group relative bg-zinc-950/50 backdrop-blur-md border border-white/10 rounded-[1.25rem] p-2 flex flex-col min-h-[220px] transition-all duration-500 outline-none hover:-translate-y-1.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.6)] ${colors.hoverBorder}`}
                 >
                   {/* Glowing Hover Backdrop */}
-                  <div className={`absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none ${colors.bg}`}></div>
+                  <div className={`absolute inset-0 rounded-[1.25rem] opacity-0 group-hover:opacity-15 transition-opacity duration-500 pointer-events-none ${colors.bg}`}></div>
 
-                  {/* Background Image Layer */}
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center opacity-90 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] pointer-events-none scale-100 group-hover:scale-110"
-                    style={{ backgroundImage: `url('${gridImages[idx]}')` }}
-                  ></div>
-                  
-                  {/* Multi-stop Gradient Overlay for perfect contrast and image pop */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/90 group-hover:from-black/40 group-hover:via-black/0 group-hover:to-black/80 transition-all duration-500 pointer-events-none"></div>
-
-                  {/* Category Badge */}
-                  <div className="relative z-10 self-start">
-                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg backdrop-blur-md text-[9px] font-black uppercase tracking-[0.2em] text-white border border-white/20 shadow-xl ${colors.bg}`}>
-                      <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                      {item.category}
-                    </span>
+                  {/* Image Block (Top) - Clearly visible, no dark gradient */}
+                  <div className="relative w-full h-[120px] rounded-xl overflow-hidden border border-white/5 bg-zinc-900 shadow-inner group-hover:border-white/10 transition-colors duration-500">
+                    <div 
+                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110"
+                      style={{ backgroundImage: `url('${gridImages[idx]}')` }}
+                    ></div>
+                    {/* Subtle inner shadow to make the image look premium without darkening it */}
+                    <div className="absolute inset-0 shadow-[inset_0_0_15px_rgba(0,0,0,0.3)] pointer-events-none"></div>
                   </div>
 
-                  {/* Bottom Row: Name & Arrow (Premium Glassmorphic Capsule) */}
-                  <div className="relative z-10 flex items-center justify-between bg-black/40 group-hover:bg-black/60 backdrop-blur-xl px-3.5 py-2.5 border border-white/10 rounded-xl transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
-                    <h3 className="text-[13px] font-black text-white leading-tight pr-2 tracking-wide group-hover:text-white drop-shadow-md">
-                      {item.name}
-                    </h3>
-                    <div className={`w-7 h-7 rounded-[9px] bg-white/10 border border-white/20 flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary shrink-0 shadow-inner`}>
-                      <i className="ri-arrow-right-up-line text-white text-sm transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                  {/* Text Content (Bottom) */}
+                  <div className="relative z-10 flex flex-col flex-grow justify-between mt-3 px-2 pb-1">
+                    {/* Category Badge */}
+                    <div className="self-start mb-2">
+                      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md backdrop-blur-md text-[8.5px] font-black uppercase tracking-[0.2em] text-white border border-white/10 shadow-sm ${colors.bg}`}>
+                        <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+                        {item.category}
+                      </span>
+                    </div>
+
+                    {/* Bottom Row: Name & Arrow */}
+                    <div className="flex items-center justify-between w-full mt-auto">
+                      <h3 className="text-[13px] font-bold text-zinc-100 leading-tight pr-2 tracking-wide group-hover:text-white drop-shadow-md">
+                        {item.name}
+                      </h3>
+                      <div className={`w-7 h-7 rounded-[9px] bg-white/5 border border-white/10 flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary shrink-0 shadow-sm`}>
+                        <i className="ri-arrow-right-up-line text-zinc-300 text-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"></i>
+                      </div>
                     </div>
                   </div>
                 </Link>

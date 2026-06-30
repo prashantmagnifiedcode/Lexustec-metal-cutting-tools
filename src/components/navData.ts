@@ -36,7 +36,7 @@ export const solidCarbideItems: DropdownItem[] = [
   { name: "Ball Nose", description: "Ball nose profiling tools", href: "/products/solid-carbide/ball-nose" },
   { name: "Reamer", description: "Precision hole sizing reamers", href: "#" },
   { name: "Hole Mill", description: "Industrial bore sizing hole mills", href: "#" },
-  { name: "Drill", description: "Solid carbide drilling tools", href: "#" },
+  { name: "Drill", description: "Solid carbide drilling tools", href: "/products/solid-carbide/drill" },
 ];
 
 export const toolHolderItems: DropdownItem[] = [
