@@ -3,6 +3,7 @@ import HeroSlider from "@/components/HeroSlider";
 import HomeHeroAvailability from "@/components/HomeHeroAvailability";
 import TrustSection from "@/components/TrustSection";
 import ProductsSection from "@/components/ProductsSection";
+import CustomToolBanner from "@/components/CustomToolBanner";
 import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 
@@ -13,6 +14,7 @@ export default function Home() {
       <HomeHeroAvailability />
       <TrustSection />
       <ProductsSection />
+      <CustomToolBanner />
       <AboutSection />
       <ContactSection />
     </div>

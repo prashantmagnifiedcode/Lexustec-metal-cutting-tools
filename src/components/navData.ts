@@ -34,8 +34,8 @@ export const insertsItems: DropdownItem[] = [
 export const solidCarbideItems: DropdownItem[] = [
   { name: "Endmill", description: "High-performance solid endmills", href: "/products/solid-carbide/endmill" },
   { name: "Ball Nose", description: "Ball nose profiling tools", href: "/products/solid-carbide/ball-nose" },
-  { name: "Reamer", description: "Precision hole sizing reamers", href: "#" },
-  { name: "Hole Mill", description: "Industrial bore sizing hole mills", href: "#" },
+  { name: "Reamer", description: "Precision hole sizing reamers", href: "/products/solid-carbide/custom-tools?type=reamer" },
+  { name: "Hole Mill", description: "Industrial bore sizing hole mills", href: "/products/solid-carbide/custom-tools?type=hole-mill" },
   { name: "Drill", description: "Solid carbide drilling tools", href: "/products/solid-carbide/drill" },
 ];
 
