@@ -5,7 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
-interface Product {
+export interface Product {
   id: string;
   name: string;
   category: "turning" | "milling" | "threading" | "grooving" | "drilling" | "pcd" | "carbide";
@@ -25,7 +25,7 @@ interface Product {
   processType?: "turning" | "milling" | "drilling"; // Classifies solid carbide tools
 }
 
-const insertsProducts: Product[] = [
+export const insertsProducts: Product[] = [
 
   // ── ALUMINUM PURPOSE TURNING INSERTS ──
   {

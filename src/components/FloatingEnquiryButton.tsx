@@ -5,6 +5,7 @@ import Link from 'next/link';
 export default function FloatingEnquiryButton() {
   return (
     <Link
+      id="floating-enquiry-button"
       href="/contact"
       className="fixed left-0 top-1/2 -translate-y-1/2 z-50 bg-primary text-white py-6 px-2.5 rounded-r-xl shadow-[4px_0_15px_rgba(0,0,0,0.2)] border-y border-r border-blue-400/40 flex flex-col items-center gap-4 transition-all duration-300 hover:pl-4 group hover:bg-blue-600"
     >

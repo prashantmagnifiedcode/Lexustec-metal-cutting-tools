@@ -13,7 +13,7 @@ export interface DropdownItem {
 
 export const navLinks: NavLink[] = [
   { name: "Home", href: "/" },
-  { name: "Inserts", href: "/products/inserts", hasDropdown: true, dropdownId: "inserts" },
+  { name: "Inserts", href: "/products/inserts/upgrade", hasDropdown: true, dropdownId: "inserts" },
   { name: "Solid Carbide", href: "#", hasDropdown: true, dropdownId: "solidCarbide" },
   { name: "Tool Holder", href: "#", hasDropdown: true, dropdownId: "toolHolder" },
   { name: "HSS Tap", href: "#", hasDropdown: true, dropdownId: "hssTap" },
@@ -22,13 +22,13 @@ export const navLinks: NavLink[] = [
 ];
 
 export const insertsItems: DropdownItem[] = [
-  { name: "Turning", description: "Turning inserts for metal machining", href: "/products/inserts?category=turning" },
-  { name: "Grooving", description: "Parting & grooving solutions", href: "/products/inserts?category=grooving" },
-  { name: "Threading", description: "Precision threading & profiles", href: "/products/inserts?category=threading" },
-  { name: "Drilling", description: "Indexable insert drilling", href: "/products/inserts?category=drilling" },
-  { name: "PCD/PCBN", description: "Super-hard cutting solutions", href: "/products/inserts?category=pcd" },
-  { name: "Milling Inserts", description: "Indexable milling tool profiles", href: "/products/inserts?category=milling" },
-  { name: "Carbide Inserts", description: "Carbide cutting tool inserts", href: "/products/inserts?category=carbide" },
+  { name: "Turning", description: "Turning inserts for metal machining", href: "/products/inserts/upgrade?category=turning" },
+  { name: "Grooving", description: "Parting & grooving solutions", href: "/products/inserts/upgrade?category=grooving" },
+  { name: "Threading", description: "Precision threading & profiles", href: "/products/inserts/upgrade?category=threading" },
+  { name: "Drilling", description: "Indexable insert drilling", href: "/products/inserts/upgrade?category=drilling" },
+  { name: "PCD/PCBN", description: "Super-hard cutting solutions", href: "/products/inserts/upgrade?category=pcd" },
+  { name: "Milling Inserts", description: "Indexable milling tool profiles", href: "/products/inserts/upgrade?category=milling" },
+  { name: "Carbide Inserts", description: "Carbide cutting tool inserts", href: "/products/inserts/upgrade?category=carbide" },
 ];
 
 export const solidCarbideItems: DropdownItem[] = [

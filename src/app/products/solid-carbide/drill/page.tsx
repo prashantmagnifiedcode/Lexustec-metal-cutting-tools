@@ -60,9 +60,9 @@ const drillTypes = [
 ];
 
 const drillInserts = [
-  { name: "SPGT Insert", image: "/drill_spgt.webp", href: "/products/inserts?category=drilling" },
-  { name: "SPMG Insert", image: "/drill_spmg.webp", href: "/products/inserts?category=drilling" },
-  { name: "WCMX Insert", image: "/drill_wcmx.webp", href: "/products/inserts?category=drilling" },
+  { name: "SPGT Insert", image: "/drill_spgt.webp", href: "/products/inserts/upgrade?category=drilling" },
+  { name: "SPMG Insert", image: "/drill_spmg.webp", href: "/products/inserts/upgrade?category=drilling" },
+  { name: "WCMX Insert", image: "/drill_wcmx.webp", href: "/products/inserts/upgrade?category=drilling" },
 ];
 
 export default function SolidCarbideDrillPage() {
@@ -318,7 +318,7 @@ export default function SolidCarbideDrillPage() {
               </h2>
             </div>
             <Link
-              href="/products/inserts?category=drilling"
+              href="/products/inserts/upgrade?category=drilling"
               className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-[#E5EAF0] bg-white text-[#2B3138] font-black text-xs uppercase tracking-widest hover:border-primary hover:text-primary transition-all duration-300"
             >
               View All <i className="ri-arrow-right-line transition-transform group-hover:translate-x-0.5" />
