@@ -71,16 +71,16 @@ export default function Footer() {
             <h4 className="text-[11px] font-black uppercase tracking-[0.25em] text-white">Products</h4>
             <ul className="flex flex-col gap-3.5">
               {[
-                "Indexable Inserts",
-                "Solid Carbide Milling",
-                "CNC Tool Holders",
-                "Spindle Accessories",
-                "Custom Tooling"
+                { name: "Indexable Inserts", href: "/products/inserts" },
+                { name: "Solid Carbide Milling", href: "/products/solid-carbide" },
+                { name: "CNC Tool Holders", href: "/products/tool-holder" },
+                { name: "Spindle Accessories", href: "#" },
+                { name: "Custom Tooling", href: "#" }
               ].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="group flex items-center text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">
+                <li key={item.name}>
+                  <Link href={item.href} className="group flex items-center text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">
                     <span className="w-0 overflow-hidden group-hover:w-3.5 transition-all duration-300 text-primary">›</span>
-                    <span className="group-hover:translate-x-1 transition-transform duration-300">{item}</span>
+                    <span className="group-hover:translate-x-1 transition-transform duration-300">{item.name}</span>
                   </Link>
                 </li>
               ))}
@@ -92,16 +92,16 @@ export default function Footer() {
             <h4 className="text-[11px] font-black uppercase tracking-[0.25em] text-white">Resources</h4>
             <ul className="flex flex-col gap-3.5">
               {[
-                "Technical Catalogues",
-                "Material Data Sheets",
-                "Cutting Speeds Guide",
-                "Case Studies",
-                "API Documentation"
+                { name: "Technical Catalogues", href: "/catalogue" },
+                { name: "Material Data Sheets", href: "#" },
+                { name: "Cutting Speeds Guide", href: "#" },
+                { name: "Case Studies", href: "#" },
+                { name: "API Documentation", href: "#" }
               ].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="group flex items-center text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">
+                <li key={item.name}>
+                  <Link href={item.href} className="group flex items-center text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">
                     <span className="w-0 overflow-hidden group-hover:w-3.5 transition-all duration-300 text-primary">›</span>
-                    <span className="group-hover:translate-x-1 transition-transform duration-300">{item}</span>
+                    <span className="group-hover:translate-x-1 transition-transform duration-300">{item.name}</span>
                   </Link>
                 </li>
               ))}
@@ -113,16 +113,16 @@ export default function Footer() {
             <h4 className="text-[11px] font-black uppercase tracking-[0.25em] text-white">Company</h4>
             <ul className="flex flex-col gap-3.5">
               {[
-                "About Us",
-                "Global Network",
-                "Quality Assurance",
-                "Careers",
-                "Contact Engineering"
+                { name: "About Us", href: "/about" },
+                { name: "Global Network", href: "/dealership" },
+                { name: "Quality Assurance", href: "#" },
+                { name: "Careers", href: "#" },
+                { name: "Contact Engineering", href: "/contact" }
               ].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="group flex items-center text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">
+                <li key={item.name}>
+                  <Link href={item.href} className="group flex items-center text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">
                     <span className="w-0 overflow-hidden group-hover:w-3.5 transition-all duration-300 text-primary">›</span>
-                    <span className="group-hover:translate-x-1 transition-transform duration-300">{item}</span>
+                    <span className="group-hover:translate-x-1 transition-transform duration-300">{item.name}</span>
                   </Link>
                 </li>
               ))}
