@@ -42,9 +42,9 @@ export default function AboutPage() {
               height={200} 
               className="w-auto h-24 md:h-32 lg:h-40 mb-4 md:mb-6 object-contain" 
             />
-            <div>
+            <span className="block">
               that <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">drives industry.</span>
-            </div>
+            </span>
           </h1>
           
           <p className="text-lg md:text-xl text-zinc-700 dark:text-zinc-300 max-w-2xl leading-relaxed mb-12 font-medium">
