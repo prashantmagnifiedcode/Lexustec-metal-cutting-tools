@@ -7,12 +7,14 @@ interface MobileDrawerProps {
   pathname: string;
   isMobileMenuOpen: boolean;
   setIsMobileMenuOpen: (open: boolean) => void;
+  user?: any;
 }
 
 export default function MobileDrawer({
   pathname,
   isMobileMenuOpen,
   setIsMobileMenuOpen,
+  user,
 }: MobileDrawerProps) {
   const [isMobileInsertsOpen, setIsMobileInsertsOpen] = useState(false);
   const [isMobileSolidCarbideOpen, setIsMobileSolidCarbideOpen] = useState(false);
@@ -182,14 +184,26 @@ export default function MobileDrawer({
           </div>
           
           <div className="flex flex-col gap-2">
-            <Link
-              href="/login"
-              className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white font-bold text-center py-3 rounded-xl flex items-center justify-center gap-2 text-sm transition-all active:scale-95"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <i className="ri-user-3-line" />
-              Sign In
-            </Link>
+            {user ? (
+              <div className="bg-zinc-200 dark:bg-zinc-800/80 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white py-3 px-4 rounded-xl flex items-center gap-3 transition-all">
+                <div className="flex items-center justify-center w-8 h-8 shrink-0 rounded-full bg-blue-500/20 text-blue-500 border border-blue-500/30 font-black text-sm uppercase">
+                  {user?.name?.[0] || user?.email?.[0] || "U"}
+                </div>
+                <div className="flex flex-col overflow-hidden">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Account</span>
+                  <span className="text-xs font-bold text-zinc-900 dark:text-white truncate">{user.name || user.email}</span>
+                </div>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white font-bold text-center py-3 rounded-xl flex items-center justify-center gap-2 text-sm transition-all active:scale-95"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <i className="ri-user-3-line" />
+                Sign In
+              </Link>
+            )}
             <Link
               href="/contact"
               className="bg-primary hover:bg-primary/90 text-white font-bold text-center py-3 rounded-xl block text-sm transition-all active:scale-95"

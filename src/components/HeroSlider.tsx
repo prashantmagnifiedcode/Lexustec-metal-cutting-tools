@@ -12,79 +12,81 @@ interface Slide {
   ctaHref: string;
 }
 
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
+
 const slides: Slide[] = [
   {
-    image: "/lexustec_product_section.png",
+    image: IMAGE_BASE_URL + "/lexustec_product_section.png",
     title: "Premium Indexable Inserts",
     subtitle: "Precision-engineered cutting inserts for turning, milling, and threading applications. Advanced geometries and PVD coatings for superior tool life and machining performance.",
     ctaText: "View Inserts",
     ctaHref: "#inserts",
   },
   {
-    image: "/hero_image2.png",
+    image: IMAGE_BASE_URL + "/hero_image2.png",
     title: "Indexable Drill Inserts",
     subtitle: "Premium drill inserts engineered for high-feed metal machining.",
     ctaText: "View Inserts",
     ctaHref: "#inserts",
   },
   {
-    image: "/threading_22er.webp",
+    image: IMAGE_BASE_URL + "/threading_22er.webp",
     title: "Premium Threading Inserts",
     subtitle: "Precision threading inserts engineered for high-feed metal machining.",
     ctaText: "View Inserts",
     ctaHref: "#inserts",
   },
   {
-    image: "/lexustec_insert.png",
+    image: IMAGE_BASE_URL + "/lexustec_insert.png",
     title: "Advanced Indexable Inserts",
     subtitle: "Premium turning, milling, and threading inserts engineered for high-feed metal machining.",
     ctaText: "View Inserts",
     ctaHref: "#inserts",
   },
   {
-    image: "/lexustec_solid_carbide.png",
+    image: IMAGE_BASE_URL + "/lexustec_solid_carbide.png",
     title: "Advanced Solid Carbide Tooling",
     subtitle: "Premium solid carbide tooling engineered for high-feed metal machining.",
     ctaText: "View Solid Carbide Tooling",
     ctaHref: "#solid-carbide",
   },
   {
-    image: "/lexustec_pcd_pcbn_inserts.png",
+    image: IMAGE_BASE_URL + "/lexustec_pcd_pcbn_inserts.png",
     title: "Advanced PCD Tooling",
     subtitle: "Premium PCD tooling engineered for high-feed metal machining.",
     ctaText: "View PCD Tooling",
     ctaHref: "#pcd",
   },
   {
-    image: "/ball_nose_card.png",
+    image: IMAGE_BASE_URL + "/ball_nose_card.png",
     title: "Solid Carbide Tooling",
     subtitle: "High-performance solid carbide endmills, ballnose profiling cutters, and tools.",
     ctaText: "Explore Carbide",
     ctaHref: "#solid-carbide",
   },
   {
-    image: "/lexustec_Adaptor.png",
+    image: IMAGE_BASE_URL + "/lexustec_Adaptor.png",
     title: "Collet Chuck Adapters",
     subtitle: "High-performance solid carbide endmills, ballnose profiling cutters, and tools.",
     ctaText: "Explore Collet Chuck Adapters",
     ctaHref: "#solid-carbide",
   },  
   {
-    image: "/lexustec_hydro_grip.png",
+    image: IMAGE_BASE_URL + "/lexustec_hydro_grip.png",
     title: "Hydraulic",
     subtitle: "High-performance collet chuck adapters designed for secure clamping and minimal runout in demanding milling operations.",
     ctaText: "Explore Hydraulic",
     ctaHref: "#hydraulic",
   },
   {
-    image: "/lexustec_milling_cutters.png",
+    image: IMAGE_BASE_URL + "/lexustec_milling_cutters.png",
     title: "Milling Cutters",
     subtitle: "High-performance milling cutters designed for secure clamping and minimal runout in demanding milling operations.",
     ctaText: "Explore Milling Cutters",
     ctaHref: "#milling-cutters",
   },
   {
-    image: "/lexustec_baby_collect_chuck.png",
+    image: IMAGE_BASE_URL + "/lexustec_baby_collect_chuck.png",
     title: "Baby Collet Chucks",
     subtitle: "High-performance Baby Collet Chucks designed for secure clamping and minimal runout in demanding milling operations.",
     ctaText: "Explore Baby Collet Chucks",

@@ -7,11 +7,14 @@ import { usePathname } from "next/navigation";
 import TopBar from "./TopBar";
 import DesktopNav from "./DesktopNav";
 import dynamic from "next/dynamic";
+import { useSession } from "next-auth/react";
 
 const MobileDrawer = dynamic(() => import("./MobileDrawer"), { ssr: false });
 
-
 export default function Header() {
+  const { data: session } = useSession();
+  const user = session?.user;
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -105,13 +108,38 @@ export default function Header() {
 
           {/* Right Action Buttons - Premium Adaptive Style */}
           <div className="hidden md:flex items-center gap-4 shrink-0">
-            <Link 
-              href="/login" 
-              className="text-[13px] font-bold text-white/90 hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap"
-            >
-              <i className="ri-user-3-line text-sm" />
-              Sign In
-            </Link>
+            {user ? (
+              <div className="flex items-center justify-center w-[34px] h-[34px] rounded-full bg-blue-500/20 text-blue-400 border border-blue-400/30 font-black text-sm uppercase shadow-inner relative group cursor-pointer">
+                {user?.name?.[0] || user?.email?.[0] || "U"}
+                <div className="absolute top-full mt-2 right-0 w-56 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 text-left">
+                  <div className="px-4 py-2 border-b border-zinc-100 dark:border-zinc-800/50 mb-1">
+                    <p className="text-xs text-zinc-500 font-semibold mb-0.5">Signed in as</p>
+                    <p className="text-sm text-zinc-900 dark:text-white font-bold truncate">{user.email}</p>
+                  </div>
+                  <Link href="/dashboard" className="flex items-center gap-3 px-4 py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
+                    <i className="ri-dashboard-line text-lg"></i> Dashboard
+                  </Link>
+                  <Link href="/dashboard" className="flex items-center gap-3 px-4 py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
+                    <i className="ri-user-line text-lg"></i> Profile
+                  </Link>
+                  <Link href="/dashboard/settings" className="flex items-center gap-3 px-4 py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
+                    <i className="ri-settings-3-line text-lg"></i> Settings
+                  </Link>
+                  <div className="h-px bg-zinc-100 dark:bg-zinc-800/50 my-1"></div>
+                  <Link href="/api/auth/signout" className="flex items-center gap-3 px-4 py-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors">
+                    <i className="ri-logout-box-r-line text-lg"></i> Sign Out
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <Link 
+                href="/login" 
+                className="text-[13px] font-bold text-white/90 hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap"
+              >
+                <i className="ri-user-3-line text-sm" />
+                Sign In
+              </Link>
+            )}
             <Link
               href="/contact"
               className="relative group bg-white text-primary hover:bg-slate-50 font-extrabold text-xs px-5 py-2.5 rounded-full transition-all duration-300 active:scale-95 flex items-center gap-1.5 shadow-[0_4px_15px_rgba(0,0,0,0.1)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.15)] whitespace-nowrap"
@@ -149,6 +177,7 @@ export default function Header() {
         pathname={pathname}
         isMobileMenuOpen={isMobileMenuOpen}
         setIsMobileMenuOpen={setIsMobileMenuOpen}
+        user={user}
       />
     </>
   );

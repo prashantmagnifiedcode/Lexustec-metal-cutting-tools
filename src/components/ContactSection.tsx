@@ -96,13 +96,14 @@ export default function ContactSection() {
     setIsSuccess(false);
   };
 
-  return (
-    <section id="contact-section" className="w-full py-16 md:py-24 relative overflow-hidden font-sans">
+  const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
+
+  return (    <section id="contact-section" className="w-full py-16 md:py-24 relative overflow-hidden font-sans">
       
       {/* Enhanced Background Image with Fixed/Parallax effect */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-fixed opacity-100 pointer-events-none"
-        style={{ backgroundImage: `url('/lexustec_contact.png')` }}
+        style={{ backgroundImage: `url('${IMAGE_BASE_URL}/lexustec_contact.png')` }}
       ></div>
 
       {/* Premium Dark Overlay mixing with Primary Color */}

@@ -3,22 +3,84 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
+import { z } from "zod";
 import Logo from "@/components/Logo";
+import { SignInSchema, SignUpSchema } from "@/lib/validations/auth";
 
 export default function LoginPage() {
+  const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const router = useRouter();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    // Simulate API call
-    setTimeout(() => {
+    setError("");
+    setSuccess("");
+
+    try {
+      if (isLogin) {
+        SignInSchema.parse({ email, password });
+        const res = await signIn("credentials", {
+          redirect: false,
+          email,
+          password,
+        });
+
+        if (res?.error) {
+          setError(res.error === "CredentialsSignin" ? "Invalid email or password." : res.error);
+        } else {
+          router.push("/dashboard");
+          router.refresh();
+        }
+      } else {
+        SignUpSchema.parse({ email, password });
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        
+        const data = await res.json();
+        
+        if (!res.ok) {
+          throw new Error(data.error || "Registration failed");
+        }
+        
+        setSuccess("Registration successful! Please check your email to verify your account.");
+        setEmail("");
+        setPassword("");
+        // Optionally switch back to login after a few seconds
+        setTimeout(() => {
+          setIsLogin(true);
+          setSuccess("");
+        }, 5000);
+      }
+    } catch (err: any) {
+      console.log(err);
+      if (err instanceof z.ZodError) {
+        setError(err.errors[0].message);
+      } else {
+        setError(err.message || "An unexpected error occurred.");
+      }
+    } finally {
       setIsLoading(false);
-      // alert("Login successful (Visual Demo)");
-    }, 1500);
+    }
+  };
+
+  const toggleMode = () => {
+    setIsLogin(!isLogin);
+    setError("");
+    setSuccess("");
+    setEmail("");
+    setPassword("");
   };
 
   return (
@@ -107,13 +169,29 @@ export default function LoginPage() {
         <div className="w-full max-w-[440px] px-8 py-10 flex flex-col gap-8 relative z-10">
           
           <div className="flex flex-col gap-2">
-            <h2 className="text-3xl font-black text-zinc-900 dark:text-white tracking-tight">Welcome back</h2>
+            <h2 className="text-3xl font-black text-zinc-900 dark:text-white tracking-tight">
+              {isLogin ? "Welcome back" : "Create Account"}
+            </h2>
             <p className="text-sm text-zinc-500 dark:text-zinc-400 font-medium">
-              Enter your credentials to access the LexusTec portal.
+              {isLogin 
+                ? "Enter your credentials to access the LexusTec portal." 
+                : "Join our secure platform to access the portal."}
             </p>
           </div>
 
-          <form onSubmit={handleLogin} className="flex flex-col gap-5">
+          {error && (
+            <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 text-sm rounded-xl text-center font-semibold">
+              {error}
+            </div>
+          )}
+
+          {success && (
+            <div className="p-4 bg-green-500/10 border border-green-500/20 text-green-400 text-sm rounded-xl text-center font-semibold">
+              {success}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             
             {/* Email / ID Input */}
             <div className="flex flex-col gap-2">
@@ -158,23 +236,30 @@ export default function LoginPage() {
                   <i className={showPassword ? "ri-eye-off-line" : "ri-eye-line"} />
                 </button>
               </div>
+              {!isLogin && (
+                <p className="text-[10px] text-zinc-500 leading-tight mt-1 ml-1">
+                  Must contain at least 8 chars, one uppercase, one lowercase, one number, and one special character.
+                </p>
+              )}
             </div>
 
-            {/* Options Row */}
-            <div className="flex items-center justify-between mt-1">
-              <label className="flex items-center gap-2 cursor-pointer group">
-                <div className="relative flex items-center justify-center w-5 h-5 rounded-[6px] border-2 border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 group-hover:border-primary transition-colors">
-                  <input type="checkbox" className="peer sr-only" />
-                  <i className="ri-check-line text-white opacity-0 peer-checked:opacity-100 absolute pointer-events-none text-xs font-bold" />
-                  <div className="absolute inset-0 rounded-[4px] bg-primary scale-0 peer-checked:scale-100 transition-transform duration-200" />
-                </div>
-                <span className="text-xs font-bold text-zinc-600 dark:text-zinc-400 select-none">Remember me</span>
-              </label>
+            {/* Options Row (Only for Login) */}
+            {isLogin && (
+              <div className="flex items-center justify-between mt-1">
+                <label className="flex items-center gap-2 cursor-pointer group">
+                  <div className="relative flex items-center justify-center w-5 h-5 rounded-[6px] border-2 border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 group-hover:border-primary transition-colors">
+                    <input type="checkbox" className="peer sr-only" />
+                    <i className="ri-check-line text-white opacity-0 peer-checked:opacity-100 absolute pointer-events-none text-xs font-bold" />
+                    <div className="absolute inset-0 rounded-[4px] bg-primary scale-0 peer-checked:scale-100 transition-transform duration-200" />
+                  </div>
+                  <span className="text-xs font-bold text-zinc-600 dark:text-zinc-400 select-none">Remember me</span>
+                </label>
 
-              <Link href="#" className="text-xs font-bold text-primary hover:text-blue-500 transition-colors">
-                Forgot password?
-              </Link>
-            </div>
+                <Link href="/forgot-password" className="text-xs font-bold text-primary hover:text-blue-500 transition-colors">
+                  Forgot password?
+                </Link>
+              </div>
+            )}
 
             {/* Submit Button */}
             <button
@@ -189,11 +274,11 @@ export default function LoginPage() {
                 {isLoading ? (
                   <>
                     <i className="ri-loader-4-line animate-spin text-lg" />
-                    Authenticating...
+                    {isLogin ? "Authenticating..." : "Creating Account..."}
                   </>
                 ) : (
                   <>
-                    Sign In
+                    {isLogin ? "Sign In" : "Sign Up"}
                     <i className="ri-arrow-right-line" />
                   </>
                 )}
@@ -201,9 +286,19 @@ export default function LoginPage() {
             </button>
           </form>
           
-          <div className="text-center mt-2">
+          <div className="text-center mt-4 flex flex-col gap-3">
             <p className="text-xs text-zinc-500 font-medium">
-              Need access? <Link href="/contact" className="font-bold text-zinc-800 dark:text-zinc-300 hover:text-primary transition-colors border-b border-zinc-300 dark:border-zinc-700 hover:border-primary">Contact the system administrator</Link>
+              {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
+              <button 
+                type="button"
+                onClick={toggleMode}
+                className="font-bold text-zinc-800 dark:text-zinc-300 hover:text-primary transition-colors border-b border-zinc-300 dark:border-zinc-700 hover:border-primary pb-0.5"
+              >
+                {isLogin ? "Create an account" : "Sign In"}
+              </button>
+            </p>
+            <p className="text-xs text-zinc-500 font-medium">
+              Need advanced access? <Link href="/contact" className="font-bold text-zinc-800 dark:text-zinc-300 hover:text-primary transition-colors border-b border-zinc-300 dark:border-zinc-700 hover:border-primary pb-0.5">Contact administrator</Link>
             </p>
           </div>
 

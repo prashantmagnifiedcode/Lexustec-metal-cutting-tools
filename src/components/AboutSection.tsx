@@ -2,6 +2,8 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
+
 export default function AboutSection() {
   return (
     <section id="about" className="w-full py-6 md:py-8 bg-transparent font-sans">
@@ -12,7 +14,7 @@ export default function AboutSection() {
           {/* Image Side (Slim wide aspect) */}
           <div className="relative w-full md:w-[45%] h-48 md:h-auto shrink-0 bg-zinc-100 dark:bg-zinc-800">
             <Image
-              src="/about_factory.png"
+              src={`${IMAGE_BASE_URL}/about_factory.png`}
               alt="LexusTec Precision Manufacturing Center"
               fill
               className="object-cover"

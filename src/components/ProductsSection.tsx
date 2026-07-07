@@ -10,25 +10,27 @@ const allProducts = [
   ...hssTapItems.map(i => ({ ...i, category: "HSS Tap", icon: "ri-tools-fill", hoverColor: "group-hover:text-purple-400" }))
 ];
 
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
+
 const gridImages = [
-  "/turing_insert_card.png",
-  "/grooving_inserts_card.png",
-  "/threading_insert_card.jpeg",
-  "/drilling_insert_card.jpeg",
-  "/pcd_pcbn_insert_card.jpeg",
-  "/milling_insert_card.jpeg",
-  "/carbide_insert_card.jpeg",
-  "/end_mill_card.png",
-  "/ball_nose_card.png",
-  "/reamer_card.jpeg",
-  "/hole_mill_card.jpeg",
-  "/drill_card.jpeg",
-  "/bt30-bt40-bt50-pull-studs-cnc-tooling-hero-banner.png",
-  "/er-collet-set-er8-er11-er16-er20-er25-er32-er40-er50-precision-tooling-hero-banner.png",
-  "/threading_22er.webp",
-  "/threading_11ir.webp",
-  "/threading_08ir.webp",
-  "/threading_22ir.webp",
+  IMAGE_BASE_URL + "/turing_insert_card.png",
+  IMAGE_BASE_URL + "/grooving_inserts_card.png",
+  IMAGE_BASE_URL + "/threading_insert_card.jpeg",
+  IMAGE_BASE_URL + "/drilling_insert_card.jpeg",
+  IMAGE_BASE_URL + "/pcd_pcbn_insert_card.jpeg",
+  IMAGE_BASE_URL + "/milling_insert_card.jpeg",
+  IMAGE_BASE_URL + "/carbide_insert_card.jpeg",
+  IMAGE_BASE_URL + "/end_mill_card.png",
+  IMAGE_BASE_URL + "/ball_nose_card.png",
+  IMAGE_BASE_URL + "/reamer_card.jpeg",
+  IMAGE_BASE_URL + "/hole_mill_card.jpeg",
+  IMAGE_BASE_URL + "/drill_card.jpeg",
+  IMAGE_BASE_URL + "/bt30-bt40-bt50-pull-studs-cnc-tooling-hero-banner.png",
+  IMAGE_BASE_URL + "/er-collet-set-er8-er11-er16-er20-er25-er32-er40-er50-precision-tooling-hero-banner.png",
+  IMAGE_BASE_URL + "/threading_22er.webp",
+  IMAGE_BASE_URL + "/threading_11ir.webp",
+  IMAGE_BASE_URL + "/threading_08ir.webp",
+  IMAGE_BASE_URL + "/threading_22ir.webp",
 ];
 
 export default function ProductsSection() {
@@ -38,7 +40,7 @@ export default function ProductsSection() {
       {/* Prominent Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center opacity-100 pointer-events-none"
-        style={{ backgroundImage: `url('/lexustec_product_section.png')` }}
+        style={{ backgroundImage: `url('${IMAGE_BASE_URL}/lexustec_product_section.png')` }}
       ></div>
 
       {/* 2-Color Gradient Overlay combining Dark & Primary Colors */}
