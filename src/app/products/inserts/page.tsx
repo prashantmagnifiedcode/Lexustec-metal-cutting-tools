@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, Suspense } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
 
 export interface Product {
   id: string;
@@ -3720,7 +3722,7 @@ function InsertsCatalogContent() {
               >
                 <div className="absolute inset-0 bg-[#00224b] z-0" />
                 <Image
-                  src="/hero_inserts.png"
+                  src={`${IMAGE_BASE_URL}/hero_inserts.png`}
                   alt="LexusTec machining detail"
                   fill
                   className="object-cover object-center scale-102 opacity-75 z-10"
@@ -3901,7 +3903,7 @@ function InsertsCatalogContent() {
                       {product.imagePath ? (
                         <div className="rounded-xl overflow-hidden bg-white dark:bg-zinc-900 transition-all duration-300 select-none shadow-sm group-hover:shadow-md w-[140px] h-[85px]">
                           <Image
-                            src={product.imagePath}
+                            src={IMAGE_BASE_URL + product.imagePath}
                             alt={product.name}
                             width={280}
                             height={170}
@@ -4124,7 +4126,7 @@ function InsertsCatalogContent() {
                 {selectedProduct.imagePath ? (
                   <>
                     <Image
-                      src={selectedProduct.imagePath}
+                      src={IMAGE_BASE_URL + selectedProduct.imagePath}
                       alt={selectedProduct.name}
                       width={500}
                       height={350}

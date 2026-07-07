@@ -2,6 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import Image from "next/image";
+import { toast } from "sonner";
+
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
 
 // Form Interface matching professional engineering requirements
 interface SpecFormData {
@@ -144,9 +148,11 @@ export default function CustomToolForm() {
         
         {/* Absolute positioned background image on the right side */}
         <div className="absolute right-0 top-0 bottom-0 w-1/2 hidden md:flex items-center justify-end pr-12 lg:pr-24 pointer-events-none opacity-20 lg:opacity-40 z-0">
-          <img 
-            src="/lexustec_solid_carbide.png" 
+          <Image 
+            src={`${IMAGE_BASE_URL}/lexustec_solid_carbide.png`} 
             alt="LexusTec Custom Carbide Tools" 
+            width={400}
+            height={200}
             className="h-4/5 max-h-[140px] object-contain"
           />
         </div>

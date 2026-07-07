@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
+
 const drillTypes = [
   {
     id: "high-performance",
@@ -13,7 +15,7 @@ const drillTypes = [
     tagline: "Maximum Penetration. Unrivalled Life.",
     description:
       "Built for demanding industrial environments. HP Drills deliver 3× faster cutting speeds, superior hole finish, and extended tool life through TiAlN multi-layer coating and optimised flute geometry.",
-    image: "/drill_card.jpeg",
+    image: `${IMAGE_BASE_URL}/drill_card.jpeg`,
     href: "/products/solid-carbide/drill/high-performance",
     accentHex: "#0068E6",
     accentLight: "#EFF6FF",
@@ -39,7 +41,7 @@ const drillTypes = [
     tagline: "Versatile. Precise. Economical.",
     description:
       "The industry benchmark for everyday precision drilling. Lexustec Jobber Drills handle a wide spectrum of materials with consistent accuracy, reliable chip evacuation, and class-leading repeatability.",
-    image: "/drill_card.jpeg",
+    image: `${IMAGE_BASE_URL}/drill_card.jpeg`,
     href: "/products/solid-carbide/drill/jobber",
     accentHex: "#0047B8",
     accentLight: "#EFF6FF",
@@ -60,9 +62,9 @@ const drillTypes = [
 ];
 
 const drillInserts = [
-  { name: "SPGT Insert", image: "/drill_spgt.webp", href: "/products/inserts/upgrade?category=drilling" },
-  { name: "SPMG Insert", image: "/drill_spmg.webp", href: "/products/inserts/upgrade?category=drilling" },
-  { name: "WCMX Insert", image: "/drill_wcmx.webp", href: "/products/inserts/upgrade?category=drilling" },
+  { name: "SPGT Insert", image: `${IMAGE_BASE_URL}/drill_spgt.webp`, href: "/products/inserts/upgrade?category=drilling" },
+  { name: "SPMG Insert", image: `${IMAGE_BASE_URL}/drill_spmg.webp`, href: "/products/inserts/upgrade?category=drilling" },
+  { name: "WCMX Insert", image: `${IMAGE_BASE_URL}/drill_wcmx.webp`, href: "/products/inserts/upgrade?category=drilling" },
 ];
 
 export default function SolidCarbideDrillPage() {
@@ -93,7 +95,7 @@ export default function SolidCarbideDrillPage() {
         <div className="absolute inset-y-0 right-0 w-[120%] md:w-[70%] h-full pointer-events-none z-0 flex items-center justify-center">
           <div className="relative w-full h-[150%] opacity-[0.25] md:opacity-[0.35] translate-x-[15%] md:translate-x-[20%] mix-blend-luminosity">
             <Image
-              src="/drilling.png"
+              src={`${IMAGE_BASE_URL}/drilling.png`}
               alt="Drills Background"
               fill
               unoptimized
@@ -362,8 +364,8 @@ export default function SolidCarbideDrillPage() {
           <div className="relative rounded-2xl overflow-hidden border border-[#E5EAF0]">
             <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #003B7E 0%, #0068E6 55%, #0A79F7 100%)" }} />
             <Image
-              src="/lexustec_product_section.png"
-              alt=""
+              src={`${IMAGE_BASE_URL}/lexustec_product_section.png`}
+              alt="Blueprint Graphic"
               fill
               unoptimized
               className="object-cover opacity-[0.07] pointer-events-none mix-blend-luminosity"

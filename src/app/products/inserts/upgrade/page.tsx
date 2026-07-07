@@ -5,6 +5,8 @@ import { useSearchParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import { Product, insertsProducts } from "../page";
 
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
+
 const categoriesList = [
   { id: "all", name: "All Inserts", icon: "❖" },
   { id: "turning", name: "Turning", icon: "⬡" },
@@ -257,7 +259,7 @@ function DashboardContent() {
                   <div className="h-32 flex items-center justify-center p-3 bg-zinc-50/50 dark:bg-zinc-900/40 group-hover:bg-primary/5 dark:group-hover:bg-primary/10 transition-colors relative">
                     {product.imagePath ? (
                       <Image 
-                        src={product.imagePath} 
+                        src={IMAGE_BASE_URL + product.imagePath} 
                         alt={product.name} 
                         width={180} 
                         height={180} 
@@ -337,7 +339,7 @@ function DashboardContent() {
               </div>
               {selectedProduct.imagePath ? (
                 <Image 
-                  src={selectedProduct.imagePath} 
+                  src={IMAGE_BASE_URL + selectedProduct.imagePath} 
                   alt={selectedProduct.name} 
                   width={400} 
                   height={400} 

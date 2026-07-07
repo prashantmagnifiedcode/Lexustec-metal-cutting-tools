@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
+
 export const metadata: Metadata = {
   title: "About Us | LexusTec",
   description: "Learn about LexusTec, our mission, and our commitment to engineering absolute precision in CNC tooling.",
@@ -17,8 +19,8 @@ export default function AboutPage() {
         {/* Background Image & Overlays */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/lexustec_product_section.png"
-            alt="LexusTec Products"
+            src={`${IMAGE_BASE_URL}/lexustec_product_section.png`}
+            alt="LexusTec Precision CNC Machining"
             fill
             className="object-cover object-center opacity-90 dark:opacity-60 mix-blend-luminosity"
             priority

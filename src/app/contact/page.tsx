@@ -4,6 +4,8 @@ import React, { useState, FormEvent, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
+
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
@@ -156,8 +158,8 @@ export default function ContactPage() {
         {/* Background Image */}
         <div className="absolute inset-0 w-full h-full">
           <Image
-            src="/dealership_bg.png"
-            alt="LexusTec CNC Precision Machining"
+            src={`${IMAGE_BASE_URL}/dealership_bg.png`}
+            alt="LexusTec Dealership Network"
             fill
             className="object-cover object-center opacity-20 dark:opacity-10 mix-blend-overlay grayscale"
             priority

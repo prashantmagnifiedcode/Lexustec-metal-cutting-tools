@@ -9,6 +9,8 @@ import { z } from "zod";
 import Logo from "@/components/Logo";
 import { SignInSchema, SignUpSchema } from "@/lib/validations/auth";
 
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
+
 export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState("");
@@ -93,8 +95,8 @@ export default function LoginPage() {
         {/* Background Image & Overlays */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/hero_inserts.png" // Re-using a premium asset
-            alt="CNC Machine Environment"
+            src={`${IMAGE_BASE_URL}/hero_inserts.png`} // Re-using a premium asset
+            alt="LexusTec Precision Machining"
             fill
             className="object-cover object-center opacity-40 scale-105"
             priority

@@ -3,6 +3,8 @@
 import React, { useState, FormEvent, useEffect } from "react";
 import Image from "next/image";
 
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
+
 // Types
 interface HeroSlide {
   image: string;
@@ -12,17 +14,17 @@ interface HeroSlide {
 
 const heroSlides: HeroSlide[] = [
   {
-    image: "/hero_inserts.png",
+    image: `${IMAGE_BASE_URL}/hero_inserts.png`,
     title: "Authorized Dealership Network",
     subtitle: "Distribute German-engineered indexable inserts and high-feed turning solutions to industrial machine shops.",
   },
   {
-    image: "/hero_carbide.png",
+    image: `${IMAGE_BASE_URL}/hero_carbide.png`,
     title: "Premium Solid Carbide Tools",
     subtitle: "Supply high-performance endmills and ballnose cutters machined to micron-level tolerances.",
   },
   {
-    image: "/about_factory.png",
+    image: `${IMAGE_BASE_URL}/about_factory.png`,
     title: "Global Supply Chain Scale",
     subtitle: "Leverage our automated logistics, 24-hour shipping SLAs, and direct engineering support.",
   },
@@ -640,8 +642,8 @@ export default function DealershipPage() {
         
         {/* Parallax Background Image */}
         <div 
-          className="absolute inset-0 w-full h-full pointer-events-none z-0 bg-[url('/lexustec_dealer.png')] bg-fixed bg-cover bg-center"
-       
+          className="absolute inset-0 w-full h-full pointer-events-none z-0 bg-fixed bg-cover bg-center"
+          style={{ backgroundImage: `url('${IMAGE_BASE_URL}/lexustec_dealer.png')` }}
         />
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 w-full">
@@ -729,8 +731,8 @@ export default function DealershipPage() {
           {/* Background Image */}
           <div className="absolute inset-0 w-full h-full opacity-65 dark:opacity-45 pointer-events-none z-0">
             <Image
-              src="/lexustec_dealer.png"
-              alt="LexusTec Precision CNC Machining"
+              src={`${IMAGE_BASE_URL}/lexustec_dealer.png`}
+              alt="LexusTec Dealership Network"
               fill
               className="object-cover object-center"
               sizes="100vw"
@@ -1052,7 +1054,7 @@ export default function DealershipPage() {
         {/* Background Image Watermark */}
         <div className="absolute inset-0 w-full h-full opacity-15 pointer-events-none mix-blend-overlay">
           <Image
-            src="/lexustec_dealer.png"
+            src={`${IMAGE_BASE_URL}/lexustec_dealer.png`}
             alt="LexusTec Automated Machining"
             fill
             className="object-cover object-center grayscale"

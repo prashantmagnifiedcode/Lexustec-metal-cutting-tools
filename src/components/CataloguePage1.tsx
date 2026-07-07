@@ -1,5 +1,8 @@
 import React from "react";
 import Image from "next/image";
+import Link from 'next/link';
+
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    DATA
@@ -116,7 +119,7 @@ export default function CataloguePage1() {
       <header className="relative bg-[#003478] overflow-hidden">
         {/* Background insert image */}
         <div className="absolute inset-0 opacity-15 pointer-events-none">
-          <Image src="/hero_inserts.png" alt="" fill className="object-cover object-center" priority />
+          <Image src={`${IMAGE_BASE_URL}/hero_inserts.png`} alt="" fill className="object-cover object-center" priority />
         </div>
 
         <div className="relative z-10 flex items-stretch">
