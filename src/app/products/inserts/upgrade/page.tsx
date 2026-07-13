@@ -120,7 +120,7 @@ function DashboardContent() {
             {/* Background Image & Overlays */}
             <div 
               className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-100"
-              style={{ backgroundImage: "url('/Lexustec_insert.png')" }}
+              style={{ backgroundImage: `url(${IMAGE_BASE_URL}/Lexustec_insert.png)` }}
             />
             <div className="absolute inset-0 z-0 bg-black/20" />
 
