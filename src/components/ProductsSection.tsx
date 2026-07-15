@@ -110,7 +110,7 @@ export default function ProductsSection() {
         {/* Dark Overlay - fades out when sticky */}
         <div className={`absolute inset-0 bg-black/10 dark:bg-black/20 pointer-events-none transition-opacity duration-500 ${isSticky ? "opacity-0" : "opacity-100"}`}></div>
         
-        <h2 className={`md:mt-6 lg:mt-2 font-black tracking-tighter transition-all duration-700 relative z-10 flex items-center justify-center flex-wrap gap-x-3 ${
+        <h2 className={`mt-6 lg:mt-2 font-black tracking-tighter transition-all duration-700 relative z-10 flex items-center justify-center flex-wrap gap-x-3 ${
           isSticky 
             ? "text-2xl md:text-3xl text-zinc-900 dark:text-white" 
             : "text-5xl md:text-6xl lg:text-8xl text-white drop-shadow-xl mt-6 lg:mt-2"
