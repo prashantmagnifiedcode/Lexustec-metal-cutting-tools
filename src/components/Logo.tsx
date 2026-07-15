@@ -38,7 +38,7 @@ export default function Logo({
         alt="LexusTec Logo"
         width={240}
         height={80}
-        className={`${darkHeightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] ${
+        className={`${lightHeightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] ${
           forceDarkAsset ? "hidden" : "block dark:hidden"
         }`}
         priority
