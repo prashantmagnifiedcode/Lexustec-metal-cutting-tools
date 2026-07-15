@@ -134,6 +134,7 @@ export default function TopBar({ isScrolled }: TopBarProps) {
             onClick={toggleTheme}
             className="p-1 rounded-md hover:bg-white/10 text-zinc-400 hover:text-white transition-all duration-200 active:scale-95"
             aria-label="Toggle dark/light theme"
+            suppressHydrationWarning
           >
             {!mounted ? (
               <div className="w-3.5 h-3.5" />

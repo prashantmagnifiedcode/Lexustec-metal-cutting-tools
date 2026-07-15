@@ -34,7 +34,7 @@ export default function Logo({
     <Link href="/" className={`flex items-center group ${className}`}>
       {/* Light Mode Logo */}
       <Image
-        src="/Lexustec_blue_text_transparent.png"
+        src="/lexustec_blue_text_transparent.png"
         alt="LexusTec Logo"
         width={240}
         height={80}

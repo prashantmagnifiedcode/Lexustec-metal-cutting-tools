@@ -127,7 +127,7 @@ export default function CataloguePage1() {
           <div className="flex-1 px-6 py-5 md:px-8 md:py-6">
             <div className="flex h-10 items-center gap-3 mb-3 -ml-4">
               <Image
-                src="/Lexustec_blue_text_transparent.png"
+                src="/lexustec_blue_text_transparent.png"
                 alt="LexusTec Logo"
                 width={180}
                 height={80}
