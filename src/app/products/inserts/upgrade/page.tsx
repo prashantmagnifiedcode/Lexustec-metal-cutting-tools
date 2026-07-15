@@ -116,7 +116,7 @@ function DashboardContent() {
         <main className="flex-1 p-3 sm:p-6 md:p-8 lg:p-10 h-full overflow-y-auto relative">
           
           {/* ── PREMIUM ADVANCED FILTER ── */}
-          <div className="-mx-3 sm:-mx-6 md:-mx-8 lg:-mx-10 -mt-3 sm:-mt-6 md:-mt-8 lg:-mt-10 mb-10 relative overflow-hidden border-b border-zinc-200/60 dark:border-zinc-800/20 shadow-md">
+          <div className="-mx-3 sm:-mx-6 md:-mx-8 lg:-mx-10 -mt-3 sm:-mt-6 md:-mt-8 lg:-mt-10 mb-16 md:mb-10 relative overflow-hidden border-b border-zinc-200/60 dark:border-zinc-800/20 shadow-md">
             {/* Background Image & Overlays */}
             <div 
               className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-100"
@@ -129,7 +129,7 @@ function DashboardContent() {
               <div className="w-full bg-white/95 dark:bg-charcoal/95 backdrop-blur-xl border border-white/50 dark:border-zinc-700/50 rounded-3xl p-6 md:p-8 shadow-2xl flex flex-col xl:flex-row gap-6 md:gap-8 relative">
                 
                 {/* Materials */}
-                <div className="flex-1 border-b xl:border-b-0 xl:border-r border-zinc-200/50 dark:border-zinc-700/50 pb-6 xl:pb-0 xl:pr-8">
+                <div className="hidden md:block flex-1 border-b xl:border-b-0 xl:border-r border-zinc-200/50 dark:border-zinc-700/50 pb-6 xl:pb-0 xl:pr-8">
                   <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">Workpiece Material Suitability</span>
                   <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
                     {activeMaterial === "ALL" ? "All Materials" : 
@@ -162,7 +162,7 @@ function DashboardContent() {
               </div>
 
               {/* Shape Profile */}
-              <div className="flex-1 border-b xl:border-b-0 xl:border-r border-zinc-200/50 dark:border-zinc-700/50 pb-6 xl:pb-0 xl:px-8">
+              <div className="hidden md:block flex-1 border-b xl:border-b-0 xl:border-r border-zinc-200/50 dark:border-zinc-700/50 pb-6 xl:pb-0 xl:px-8">
                 <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">Insert Shape Profile</span>
                 <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
                   {activeShape === "all" ? "All Profiles" : activeShape.charAt(0).toUpperCase() + activeShape.slice(1)}
@@ -245,7 +245,7 @@ function DashboardContent() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-3 mt-6 md:mt-0">
               {filteredProducts.map((product) => (
                 <div 
                   key={product.id}
