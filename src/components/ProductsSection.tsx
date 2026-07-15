@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { insertsItems, solidCarbideItems, toolHolderItems, hssTapItems } from "./navData";
 
@@ -65,8 +67,27 @@ const categories = [
 ];
 
 export default function ProductsSection() {
+  const [isSticky, setIsSticky] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // If the sentinel is above the viewport minus the sticky offset (90px)
+        setIsSticky(entry.boundingClientRect.top < 90 && !entry.isIntersecting);
+      },
+      { rootMargin: "-90px 0px 0px 0px" }
+    );
+
+    if (sentinelRef.current) {
+      observer.observe(sentinelRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="py-20 md:py-32 px-4 w-full bg-zinc-50 dark:bg-zinc-950 relative border-t border-zinc-200 dark:border-zinc-800">
+    <section className="w-full bg-gradient-to-b from-zinc-50 via-zinc-100/50 to-zinc-100 dark:from-zinc-950 dark:via-zinc-900/50 dark:to-zinc-900 relative border-t border-zinc-200 dark:border-zinc-800">
       
       {/* Subtle Background Pattern for Corporate Feel */}
       <div 
@@ -74,19 +95,37 @@ export default function ProductsSection() {
         style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '24px 24px' }}
       ></div>
 
-      <div className="relative z-10 max-w-[90rem] mx-auto xl:px-8 flex flex-col">
+      {/* Sentinel to detect when sticky starts */}
+      <div ref={sentinelRef} className="absolute w-full h-[1px]"></div>
+
+      {/* Main Section Header - Dynamic Sticky Banner */}
+      <div 
+        className={`sticky top-[90px] z-20 w-full flex flex-col items-center justify-center text-center overflow-hidden shadow-sm transition-all duration-700 ease-in-out border-b border-zinc-200/50 dark:border-zinc-800/50 mb-16 md:mb-24 ${
+          isSticky 
+            ? "py-4 md:py-6 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md" 
+            : "py-10 md:py-14 lg:py-16 bg-cover bg-center bg-no-repeat shadow-xl"
+        }`}
+        style={!isSticky ? { backgroundImage: `url('${IMAGE_BASE_URL}/lexustec_product_section.png')` } : {}}
+      >
+        {/* Dark Overlay - fades out when sticky */}
+        <div className={`absolute inset-0 bg-black/10 dark:bg-black/20 pointer-events-none transition-opacity duration-500 ${isSticky ? "opacity-0" : "opacity-100"}`}></div>
         
-        {/* Main Section Header */}
-        <div className="flex flex-col items-center text-center mb-16 md:mb-24 px-4 md:px-0">
-          <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4">Complete Tooling Portfolio</span>
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-zinc-900 dark:text-white max-w-4xl">
-            High Performance <span className="text-primary">Lexustec Products</span>
-          </h2>
-          <div className="h-1 w-16 bg-primary mt-6 mb-6 rounded-full"></div>
-          <p className="text-zinc-600 dark:text-zinc-400 text-sm md:text-base max-w-3xl leading-relaxed">
-            Explore our comprehensive range of industrial-grade cutting tools. Engineered for extreme precision, durability, and maximum metal-removal rates in modern CNC operations.
-          </p>
-        </div>
+        <h2 className={`font-black tracking-tighter transition-all duration-700 relative z-10 flex items-center justify-center flex-wrap gap-x-3 ${
+          isSticky 
+            ? "text-2xl md:text-3xl text-zinc-900 dark:text-white" 
+            : "text-5xl md:text-6xl lg:text-8xl text-white drop-shadow-xl mt-6 lg:mt-2"
+        }`}>
+          <span>Our</span> <span className="relative inline-block">
+            <span className={`relative z-10 text-primary ${!isSticky && "drop-shadow-md"}`}>Products</span>
+            {/* Swoosh Underline */}
+            <svg className={`absolute left-0 w-full text-primary transition-all duration-500 ${isSticky ? "-bottom-1 h-1.5 md:h-2 opacity-80" : "-bottom-2 md:-bottom-4 h-3 md:h-5 opacity-100"}`} viewBox="0 0 100 10" preserveAspectRatio="none">
+              <path d="M0,5 Q50,15 100,0" fill="none" stroke="currentColor" strokeWidth={isSticky ? "3" : "4"} strokeLinecap="round"/>
+            </svg>
+          </span>
+        </h2>
+      </div>
+
+      <div className="relative z-10 max-w-[90rem] mx-auto px-4 xl:px-8 flex flex-col pb-16 md:pb-24">
 
         {/* Sequential Categories */}
         <div className="flex flex-col gap-20 md:gap-32">

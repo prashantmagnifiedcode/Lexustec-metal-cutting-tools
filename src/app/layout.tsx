@@ -25,8 +25,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${plusJakarta.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 font-sans overflow-x-hidden">
+      <body suppressHydrationWarning className="min-h-full flex flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 font-sans overflow-x-hidden">
         <SessionProviderWrapper>
           <ClientLayoutWrapper>
             {children}
