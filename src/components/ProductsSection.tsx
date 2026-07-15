@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { insertsItems, solidCarbideItems, toolHolderItems, hssTapItems } from "./navData";
 
-const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/Lexustec_Metal_Cutting_Tools/Product%20Image";
 
 const gridImages = [
   IMAGE_BASE_URL + "/turing_insert_card.png",
@@ -19,8 +19,8 @@ const gridImages = [
   IMAGE_BASE_URL + "/reamer_card.jpeg",
   IMAGE_BASE_URL + "/hole_mill_card.jpeg",
   IMAGE_BASE_URL + "/drill_card.jpeg",
-  IMAGE_BASE_URL + "/bt30-bt40-bt50-pull-studs-cnc-tooling-hero-banner.png",
-  IMAGE_BASE_URL + "/er-collet-set-er8-er11-er16-er20-er25-er32-er40-er50-precision-tooling-hero-banner.png",
+  IMAGE_BASE_URL + "/Adaptor.png",
+  IMAGE_BASE_URL + "/Collets.png",
   IMAGE_BASE_URL + "/threading_22er.webp",
   IMAGE_BASE_URL + "/threading_11ir.webp",
   IMAGE_BASE_URL + "/threading_08ir.webp",
@@ -125,7 +125,7 @@ export default function ProductsSection() {
         </h2>
       </div>
 
-      <div className="relative z-10 max-w-[90rem] mx-auto px-4 xl:px-8 flex flex-col pb-16 md:pb-24">
+      <div className="relative z-10 max-w-[90rem] mx-auto px-4 xl:px-8 flex flex-col pb-16 md:pb-24 pt-8 md:pt-12 lg:pt-20">
 
         {/* Sequential Categories */}
         <div className="flex flex-col gap-20 md:gap-32">
@@ -134,7 +134,7 @@ export default function ProductsSection() {
               
               {/* Category Header */}
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-5 relative">
-                <div className="flex items-start gap-4 md:gap-5">
+                <div className="flex items-start gap-4 md:gap-5 z-10 relative">
                   {/* Formal Primary Accent Bar */}
                   <div className="w-2 rounded-full bg-primary mt-1.5 h-10 md:h-12 shadow-[0_0_15px_rgba(18,148,210,0.5)] shrink-0"></div>
                   
@@ -148,64 +148,131 @@ export default function ProductsSection() {
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-4 self-start md:self-auto shrink-0 mt-2 md:mt-0">
+                <div className="flex items-center gap-4 self-start md:self-auto shrink-0 mt-2 md:mt-0 z-10 pr-16 md:pr-24 lg:pr-32">
                   <div className="h-px w-8 md:w-12 bg-zinc-300 dark:bg-zinc-700 hidden sm:block"></div>
                   <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-4 py-2 rounded-full border border-primary/20">
                     {category.items.length} Products
                   </span>
                 </div>
+
+                {/* Rest-on-border Scaled Image with Cropped Top */}
+                {category.id === 'inserts' && (
+                  <div className="absolute bottom-[1px] right-2 md:right-8 lg:right-16 w-[140px] md:w-[250px] lg:w-[320px] h-24 md:h-36 lg:h-48 overflow-hidden pointer-events-none z-0">
+                     {/* The image is rendered at massive scale, but shifted upwards (negative top) 
+                         to completely hide the useless transparent space at the top of the image file. */}
+                     <img 
+                       src={`${IMAGE_BASE_URL}/Threading_insert.png`} 
+                       alt="Threading Insert" 
+                       className="absolute right-0 w-auto object-contain mix-blend-darken dark:opacity-80
+                                  h-[180px] -top-[45px] 
+                                  md:h-[320px] md:-top-[85px] 
+                                  lg:h-[500px] lg:-top-[130px]"
+                     />
+                  </div>
+                )}
                 
                 {/* Full width subtle bottom border with primary gradient on the left */}
-                <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-primary/50 via-zinc-200 dark:via-zinc-800 to-transparent"></div>
+                <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-primary/50 via-zinc-200 dark:via-zinc-800 to-transparent z-10"></div>
               </div>
 
-              {/* Product Grid for this Category */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-8 md:gap-y-16 pt-8 md:pt-12">
-                {category.items.map((item, idx) => (
-                  <Link
-                    key={idx}
-                    href={item.href}
-                    className="group flex bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full transition-all duration-300 hover:border-primary/50 relative h-[100px] md:h-[110px] ml-6 md:ml-8"
-                  >
-                    {/* Left Background Layer with S-Curve */}
-                    <div className="absolute left-0 top-0 bottom-0 w-[45%] bg-primary/10 dark:bg-primary/20 group-hover:bg-primary/20 dark:group-hover:bg-primary/30 transition-colors duration-500 rounded-l-full">
-                      <svg 
-                        viewBox="0 0 100 100" 
-                        preserveAspectRatio="none" 
-                        className="absolute top-0 -right-[39px] w-[40px] h-full text-primary/10 dark:text-primary/20 group-hover:text-primary/20 dark:group-hover:text-primary/30 fill-current transition-colors duration-500"
+              {/* Product Layout */}
+              {category.id === 'inserts' ? (
+                <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 pt-8 md:pt-12 items-stretch">
+                  {/* Left Side: Product Grid */}
+                  <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-12 md:gap-x-8 md:gap-y-16">
+                    {category.items.map((item, idx) => (
+                      <Link
+                        key={idx}
+                        href={item.href}
+                        className="group flex bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full transition-all duration-300 hover:border-primary/50 relative h-[100px] md:h-[110px] ml-6 md:ml-8"
                       >
-                        {/* M100,0 starts top right, curves to bottom left 0,100 */}
-                        <path d="M100,0 C50,0 50,100 0,100 L0,0 Z" />
-                      </svg>
-                    </div>
+                        {/* Left Background Layer with S-Curve */}
+                        <div className="absolute left-0 top-0 bottom-0 w-[45%] bg-primary/10 dark:bg-primary/20 group-hover:bg-primary/20 dark:group-hover:bg-primary/30 transition-colors duration-500 rounded-l-full">
+                          <svg 
+                            viewBox="0 0 100 100" 
+                            preserveAspectRatio="none" 
+                            className="absolute top-0 -right-[39px] w-[40px] h-full text-primary/10 dark:text-primary/20 group-hover:text-primary/20 dark:group-hover:text-primary/30 fill-current transition-colors duration-500"
+                          >
+                            <path d="M100,0 C50,0 50,100 0,100 L0,0 Z" />
+                          </svg>
+                        </div>
 
-                    {/* Image Container - Absolutely positioned to break out of the card */}
-                    <div className="absolute -left-6 md:-left-8 top-1/2 -translate-y-1/2 z-20">
-                      <div className="w-[100px] h-[100px] md:w-[120px] md:h-[120px] bg-white rounded-full flex items-center justify-center p-3 shadow-[0_8px_25px_rgba(0,0,0,0.1)] border-[4px] border-white dark:border-zinc-900 group-hover:border-primary/40 transition-all duration-500 relative overflow-hidden">
-                        <div 
-                          className="w-full h-full bg-contain bg-center bg-no-repeat mix-blend-darken group-hover:scale-110 transition-transform duration-500 relative z-10"
-                          style={{ backgroundImage: `url('${item.image}')` }}
-                        ></div>
-                      </div>
-                    </div>
+                        {/* Image Container - Absolutely positioned */}
+                        <div className="absolute -left-6 md:-left-8 top-1/2 -translate-y-1/2 z-20">
+                          <div className="w-[100px] h-[100px] md:w-[120px] md:h-[120px] bg-white rounded-full flex items-center justify-center p-3 shadow-[0_8px_25px_rgba(0,0,0,0.1)] border-[4px] border-white dark:border-zinc-900 group-hover:border-primary/40 transition-all duration-500 relative overflow-hidden">
+                            <div 
+                              className="w-full h-full bg-contain bg-center bg-no-repeat mix-blend-darken group-hover:scale-110 transition-transform duration-500 relative z-10"
+                              style={{ backgroundImage: `url('${item.image}')` }}
+                            ></div>
+                          </div>
+                        </div>
 
-                    {/* Content Container (Right) */}
-                    <div className="relative flex flex-col justify-center flex-1 py-3 pr-5 pl-[85px] md:pl-[100px] z-10">
-                      <h4 className="text-[13px] md:text-[14px] font-bold text-zinc-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors line-clamp-1">
-                        {item.name}
-                      </h4>
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug line-clamp-2 mb-2">
-                        {item.description}
-                      </p>
-                      
-                      <div className="flex items-center gap-1.5 mt-auto text-[9px] font-black uppercase tracking-widest text-primary/80 group-hover:text-primary transition-colors">
-                        <span>View</span>
-                        <i className="ri-arrow-right-line text-xs transition-transform group-hover:translate-x-1"></i>
+                        {/* Content Container (Right) */}
+                        <div className="relative flex flex-col justify-center flex-1 py-3 pr-5 pl-[85px] md:pl-[100px] z-10">
+                          <h4 className="text-[13px] md:text-[14px] font-bold text-zinc-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors line-clamp-1">
+                            {item.name}
+                          </h4>
+                          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug line-clamp-2 mb-2">
+                            {item.description}
+                          </p>
+                          
+                          <div className="flex items-center gap-1.5 mt-auto text-[9px] font-black uppercase tracking-widest text-primary/80 group-hover:text-primary transition-colors">
+                            <span>View</span>
+                            <i className="ri-arrow-right-line text-xs transition-transform group-hover:translate-x-1"></i>
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-8 md:gap-y-16 pt-8 md:pt-12">
+                  {category.items.map((item, idx) => (
+                    <Link
+                      key={idx}
+                      href={item.href}
+                      className="group flex bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full transition-all duration-300 hover:border-primary/50 relative h-[100px] md:h-[110px] ml-6 md:ml-8"
+                    >
+                      {/* Left Background Layer with S-Curve */}
+                      <div className="absolute left-0 top-0 bottom-0 w-[45%] bg-primary/10 dark:bg-primary/20 group-hover:bg-primary/20 dark:group-hover:bg-primary/30 transition-colors duration-500 rounded-l-full">
+                        <svg 
+                          viewBox="0 0 100 100" 
+                          preserveAspectRatio="none" 
+                          className="absolute top-0 -right-[39px] w-[40px] h-full text-primary/10 dark:text-primary/20 group-hover:text-primary/20 dark:group-hover:text-primary/30 fill-current transition-colors duration-500"
+                        >
+                          <path d="M100,0 C50,0 50,100 0,100 L0,0 Z" />
+                        </svg>
                       </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+
+                      {/* Image Container - Absolutely positioned */}
+                      <div className="absolute -left-6 md:-left-8 top-1/2 -translate-y-1/2 z-20">
+                        <div className="w-[100px] h-[100px] md:w-[120px] md:h-[120px] bg-white rounded-full flex items-center justify-center p-3 shadow-[0_8px_25px_rgba(0,0,0,0.1)] border-[4px] border-white dark:border-zinc-900 group-hover:border-primary/40 transition-all duration-500 relative overflow-hidden">
+                          <div 
+                            className="w-full h-full bg-contain bg-center bg-no-repeat mix-blend-darken group-hover:scale-110 transition-transform duration-500 relative z-10"
+                            style={{ backgroundImage: `url('${item.image}')` }}
+                          ></div>
+                        </div>
+                      </div>
+
+                      {/* Content Container (Right) */}
+                      <div className="relative flex flex-col justify-center flex-1 py-3 pr-5 pl-[85px] md:pl-[100px] z-10">
+                        <h4 className="text-[13px] md:text-[14px] font-bold text-zinc-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors line-clamp-1">
+                          {item.name}
+                        </h4>
+                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug line-clamp-2 mb-2">
+                          {item.description}
+                        </p>
+                        
+                        <div className="flex items-center gap-1.5 mt-auto text-[9px] font-black uppercase tracking-widest text-primary/80 group-hover:text-primary transition-colors">
+                          <span>View</span>
+                          <i className="ri-arrow-right-line text-xs transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
 
             </div>
           ))}
