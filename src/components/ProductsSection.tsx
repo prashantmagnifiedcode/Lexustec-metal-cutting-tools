@@ -2,14 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { insertsItems, solidCarbideItems, toolHolderItems, hssTapItems } from "./navData";
 
-// Exactly 18 items (7 + 5 + 2 + 4) = Perfect 6x3 or 3x6 grid.
-const allProducts = [
-  ...insertsItems.map(i => ({ ...i, category: "Inserts", icon: "ri-shape-2-fill", hoverColor: "group-hover:text-blue-400" })),
-  ...solidCarbideItems.map(i => ({ ...i, category: "Solid Carbide", icon: "ri-compass-drafting-fill", hoverColor: "group-hover:text-emerald-400" })),
-  ...toolHolderItems.map(i => ({ ...i, category: "Tool Holder", icon: "ri-instance-fill", hoverColor: "group-hover:text-orange-400" })),
-  ...hssTapItems.map(i => ({ ...i, category: "HSS Tap", icon: "ri-tools-fill", hoverColor: "group-hover:text-purple-400" }))
-];
-
 const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/v1783328950/Lexustec_Metal_Cutting_Tools/Product%20Image";
 
 const gridImages = [
@@ -33,121 +25,153 @@ const gridImages = [
   IMAGE_BASE_URL + "/threading_22ir.webp",
 ];
 
+// Map images back to items based on order
+let globalImageIndex = 0;
+const mapWithImages = (items: any[]) => 
+  items.map(item => ({
+    ...item,
+    image: gridImages[globalImageIndex++]
+  }));
+
+const categories = [
+  {
+    id: "inserts",
+    name: "Indexable Inserts",
+    description: "Precision-engineered inserts for turning, milling, and drilling applications.",
+    icon: "ri-shape-2-line",
+    items: mapWithImages(insertsItems),
+  },
+  {
+    id: "solid-carbide",
+    name: "Solid Carbide Tools",
+    description: "High-performance solid carbide endmills and drills for maximum material removal.",
+    icon: "ri-compass-drafting-line",
+    items: mapWithImages(solidCarbideItems),
+  },
+  {
+    id: "tool-holder",
+    name: "Tool Holders",
+    description: "Rigid and precise tool holding systems for CNC machinery.",
+    icon: "ri-instance-line",
+    items: mapWithImages(toolHolderItems),
+  },
+  {
+    id: "hss-tap",
+    name: "HSS Taps",
+    description: "High-speed steel taps for superior threading performance and durability.",
+    icon: "ri-tools-line",
+    items: mapWithImages(hssTapItems),
+  }
+];
+
 export default function ProductsSection() {
   return (
-    <section className="py-20 px-4 md:px-8 w-full relative overflow-hidden">
+    <section className="py-20 md:py-32 px-4 w-full bg-zinc-50 dark:bg-zinc-950 relative border-t border-zinc-200 dark:border-zinc-800">
       
-      {/* Prominent Background Image */}
+      {/* Subtle Background Pattern for Corporate Feel */}
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-100 pointer-events-none"
-        style={{ backgroundImage: `url('${IMAGE_BASE_URL}/lexustec_product_section.png')` }}
+        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+        style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '24px 24px' }}
       ></div>
 
-      {/* 2-Color Gradient Overlay combining Dark & Primary Colors */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-white/30 via-white/10 to-primary pointer-events-none mix-blend-multiply"></div>
-      
-      {/* Subtle tint to ensure text remains perfectly readable */}
-      <div className="absolute inset-0 bg-black/40 pointer-events-none"></div>
-
-      <div className="relative mb-14 w-full flex flex-col items-center text-center z-10 px-4">
-        {/* Title */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-zinc-100 drop-shadow-lg w-full">
-          High Performance <span className="text-primary">Lexustec Products</span>
-        </h2>
-
-        {/* Clean Divider (Matches Screenshot) */}
-        <div className="flex items-center justify-center my-5 w-full opacity-90">
-          <div className="h-[2px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-primary/80"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-zinc-950 border-[2px] border-primary mx-1.5 shadow-[0_0_8px_rgba(var(--primary),0.5)]"></div>
-          <div className="h-[2px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-primary/80"></div>
+      <div className="relative z-10 max-w-[90rem] mx-auto xl:px-8 flex flex-col">
+        
+        {/* Main Section Header */}
+        <div className="flex flex-col items-center text-center mb-16 md:mb-24 px-4 md:px-0">
+          <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4">Complete Tooling Portfolio</span>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-zinc-900 dark:text-white max-w-4xl">
+            High Performance <span className="text-primary">Lexustec Products</span>
+          </h2>
+          <div className="h-1 w-16 bg-primary mt-6 mb-6 rounded-full"></div>
+          <p className="text-zinc-600 dark:text-zinc-400 text-sm md:text-base max-w-3xl leading-relaxed">
+            Explore our comprehensive range of industrial-grade cutting tools. Engineered for extreme precision, durability, and maximum metal-removal rates in modern CNC operations.
+          </p>
         </div>
 
-        {/* Subtext */}
-        <p className="text-sm sm:text-base md:text-lg font-medium text-zinc-300 max-w-4xl mx-auto leading-relaxed drop-shadow-md">
-          Engineered to maximize metal-removal rates and component precision. Explore our premium tooling systems optimized for CNC turning, milling, and threading operations.
-        </p>
-      </div>
-
-      {/* The Precision Machined Block */}
-      <div className="max-w-[90rem] mx-auto xl:px-12 relative z-10">
-        <div className="p-1.5 md:p-3 rounded-[1.5rem] bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 md:gap-2">
-            {allProducts.map((item, idx) => {
-              const categoryColorMap = {
-                "Inserts": {
-                  text: "text-blue-400",
-                  bg: "bg-blue-500/10 border-blue-500/20",
-                  hoverBorder: "hover:border-blue-500/40 dark:hover:border-blue-500/50",
-                  glow: "hover:shadow-blue-500/5"
-                },
-                "Solid Carbide": {
-                  text: "text-emerald-400",
-                  bg: "bg-emerald-500/10 border-emerald-500/20",
-                  hoverBorder: "hover:border-emerald-500/40 dark:hover:border-emerald-500/50",
-                  glow: "hover:shadow-emerald-500/5"
-                },
-                "Tool Holder": {
-                  text: "text-orange-400",
-                  bg: "bg-orange-500/10 border-orange-500/20",
-                  hoverBorder: "hover:border-orange-500/40 dark:hover:border-orange-500/50",
-                  glow: "hover:shadow-orange-500/5"
-                },
-                "HSS Tap": {
-                  text: "text-purple-400",
-                  bg: "bg-purple-500/10 border-purple-500/20",
-                  hoverBorder: "hover:border-purple-500/40 dark:hover:border-purple-500/50",
-                  glow: "hover:shadow-purple-500/5"
-                }
-              };
-
-              const colors = categoryColorMap[item.category as keyof typeof categoryColorMap] || categoryColorMap["Inserts"];
-
-              return (
-                <Link
-                  href={item.href}
-                  key={idx}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group relative bg-zinc-950/50 backdrop-blur-md border border-white/10 rounded-[1.25rem] p-2 flex flex-col min-h-[220px] transition-all duration-500 outline-none hover:-translate-y-1.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.6)] ${colors.hoverBorder}`}
-                >
-                  {/* Glowing Hover Backdrop */}
-                  <div className={`absolute inset-0 rounded-[1.25rem] opacity-0 group-hover:opacity-15 transition-opacity duration-500 pointer-events-none ${colors.bg}`}></div>
-
-                  {/* Image Block (Top) - Clearly visible, no dark gradient */}
-                  <div className="relative w-full h-[120px] rounded-xl overflow-hidden border border-white/5 bg-zinc-900 shadow-inner group-hover:border-white/10 transition-colors duration-500">
-                    <div 
-                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110"
-                      style={{ backgroundImage: `url('${gridImages[idx]}')` }}
-                    ></div>
-                    {/* Subtle inner shadow to make the image look premium without darkening it */}
-                    <div className="absolute inset-0 shadow-[inset_0_0_15px_rgba(0,0,0,0.3)] pointer-events-none"></div>
+        {/* Sequential Categories */}
+        <div className="flex flex-col gap-20 md:gap-32">
+          {categories.map((category) => (
+            <div key={category.id} className="flex flex-col">
+              
+              {/* Category Header */}
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-5 relative">
+                <div className="flex items-start gap-4 md:gap-5">
+                  {/* Formal Primary Accent Bar */}
+                  <div className="w-2 rounded-full bg-primary mt-1.5 h-10 md:h-12 shadow-[0_0_15px_rgba(18,148,210,0.5)] shrink-0"></div>
+                  
+                  <div className="flex flex-col">
+                    <h3 className="text-2xl md:text-4xl font-black text-zinc-900 dark:text-white mb-2 md:mb-3 tracking-tight">
+                      {category.name}
+                    </h3>
+                    <p className="text-sm md:text-base font-medium text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+                      {category.description}
+                    </p>
                   </div>
+                </div>
+                
+                <div className="flex items-center gap-4 self-start md:self-auto shrink-0 mt-2 md:mt-0">
+                  <div className="h-px w-8 md:w-12 bg-zinc-300 dark:bg-zinc-700 hidden sm:block"></div>
+                  <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-4 py-2 rounded-full border border-primary/20">
+                    {category.items.length} Products
+                  </span>
+                </div>
+                
+                {/* Full width subtle bottom border with primary gradient on the left */}
+                <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-primary/50 via-zinc-200 dark:via-zinc-800 to-transparent"></div>
+              </div>
 
-                  {/* Text Content (Bottom) */}
-                  <div className="relative z-10 flex flex-col flex-grow justify-between mt-3 px-2 pb-1">
-                    {/* Category Badge */}
-                    <div className="self-start mb-2">
-                      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md backdrop-blur-md text-[8.5px] font-black uppercase tracking-[0.2em] text-white border border-white/10 shadow-sm ${colors.bg}`}>
-                        <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                        {item.category}
-                      </span>
+              {/* Product Grid for this Category */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-8 md:gap-y-16 pt-8 md:pt-12">
+                {category.items.map((item, idx) => (
+                  <Link
+                    key={idx}
+                    href={item.href}
+                    className="group flex bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full transition-all duration-300 hover:border-primary/50 relative h-[100px] md:h-[110px] ml-6 md:ml-8"
+                  >
+                    {/* Left Background Layer with S-Curve */}
+                    <div className="absolute left-0 top-0 bottom-0 w-[45%] bg-primary/10 dark:bg-primary/20 group-hover:bg-primary/20 dark:group-hover:bg-primary/30 transition-colors duration-500 rounded-l-full">
+                      <svg 
+                        viewBox="0 0 100 100" 
+                        preserveAspectRatio="none" 
+                        className="absolute top-0 -right-[39px] w-[40px] h-full text-primary/10 dark:text-primary/20 group-hover:text-primary/20 dark:group-hover:text-primary/30 fill-current transition-colors duration-500"
+                      >
+                        {/* M100,0 starts top right, curves to bottom left 0,100 */}
+                        <path d="M100,0 C50,0 50,100 0,100 L0,0 Z" />
+                      </svg>
                     </div>
 
-                    {/* Bottom Row: Name & Arrow */}
-                    <div className="flex items-center justify-between w-full mt-auto">
-                      <h3 className="text-[13px] font-bold text-zinc-100 leading-tight pr-2 tracking-wide group-hover:text-white drop-shadow-md">
-                        {item.name}
-                      </h3>
-                      <div className={`w-7 h-7 rounded-[9px] bg-white/5 border border-white/10 flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary shrink-0 shadow-sm`}>
-                        <i className="ri-arrow-right-up-line text-zinc-300 text-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"></i>
+                    {/* Image Container - Absolutely positioned to break out of the card */}
+                    <div className="absolute -left-6 md:-left-8 top-1/2 -translate-y-1/2 z-20">
+                      <div className="w-[100px] h-[100px] md:w-[120px] md:h-[120px] bg-white rounded-full flex items-center justify-center p-3 shadow-[0_8px_25px_rgba(0,0,0,0.1)] border-[4px] border-white dark:border-zinc-900 group-hover:border-primary/40 transition-all duration-500 relative overflow-hidden">
+                        <div 
+                          className="w-full h-full bg-contain bg-center bg-no-repeat mix-blend-darken group-hover:scale-110 transition-transform duration-500 relative z-10"
+                          style={{ backgroundImage: `url('${item.image}')` }}
+                        ></div>
                       </div>
                     </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+
+                    {/* Content Container (Right) */}
+                    <div className="relative flex flex-col justify-center flex-1 py-3 pr-5 pl-[85px] md:pl-[100px] z-10">
+                      <h4 className="text-[13px] md:text-[14px] font-bold text-zinc-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors line-clamp-1">
+                        {item.name}
+                      </h4>
+                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug line-clamp-2 mb-2">
+                        {item.description}
+                      </p>
+                      
+                      <div className="flex items-center gap-1.5 mt-auto text-[9px] font-black uppercase tracking-widest text-primary/80 group-hover:text-primary transition-colors">
+                        <span>View</span>
+                        <i className="ri-arrow-right-line text-xs transition-transform group-hover:translate-x-1"></i>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+
+            </div>
+          ))}
         </div>
+
       </div>
     </section>
   );
