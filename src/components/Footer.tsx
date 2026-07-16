@@ -3,27 +3,19 @@ import Link from "next/link";
 import Logo from "./Logo";
 
 export default function Footer() {
+  const baseUrl = process.env.IMAGE_BASE_URL;
+   console.log( `${baseUrl}/grooving-and-parting.png`);
   return (
-    <footer className="w-full bg-[#09090b] text-zinc-400 font-sans relative overflow-hidden border-t border-white/5">
+    <footer className="w-full bg-zinc-950 text-zinc-400 font-sans relative overflow-hidden border-t border-white/5">
       {/* Premium Ambient Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        {/* Deep background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#09090b] via-zinc-950/95 to-black" />
-        
-        {/* Soft Ambient Radial Glow - Primary Color */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 rounded-full blur-[120px] opacity-70" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[300px] bg-blue-600/5 rounded-full blur-[100px]" />
-
-        {/* Industrial Grid Pattern */}
         <div 
-          className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"
-          style={{ maskImage: "radial-gradient(ellipse at center, black 40%, transparent 80%)", WebkitMaskImage: "radial-gradient(ellipse at center, black 40%, transparent 80%)" }}
-        />
-        
-        {/* Subtle Product Overlay */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-[0.05] mix-blend-luminosity filter blur-sm" 
-          style={{ backgroundImage: `url('/reamer_card.jpeg')` }}
+          className="absolute inset-0 bg-right bg-cover bg-no-repeat opacity-100" 
+          style={{ 
+            backgroundImage: `url('${baseUrl}/grooving-and-parting.png')`,
+            maskImage: "linear-gradient(105deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.15) 78%, black 78%, black 100%)",
+            WebkitMaskImage: "linear-gradient(105deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.15) 78%, black 78%, black 100%)"
+          }}
         />
       </div>
 

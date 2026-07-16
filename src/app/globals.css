@@ -8,7 +8,7 @@
 }
 
 .dark {
-  --background: #222222;
+  --background: #0A111D;
   --foreground: #ffffff;
 }
 
@@ -16,29 +16,33 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-plus-jakarta);
-  --color-primary: #0068E6;
-  --primary-light:#0A79F7;
-    --primary-dark:#0047B8;
+  
+  --color-primary: #0A60C2;
+  --primary-light: #1E7AEA;
+  --primary-dark: #06438D;
 
-       --bg:#F7F9FC;
-    --surface:#FFFFFF;
+  --bg: #F7F9FC;
+  --surface: #FFFFFF;
 
-    --steel:#505C68;
-    --gunmetal:#2B3138;
-    --silver:#C9D3DD;
+  --steel: #505C68;
+  --gunmetal: #2B3138;
+  --silver: #C9D3DD;
 
-    --accent:#B6854B;
+  --accent: #D29E60;
 
-    --text:#1F2937;
+  --text: #1F2937;
 
-  --color-charcoal: #222222;
+  --color-charcoal: #0A111D;
   --color-silver: #D1D5DB;
-  --color-accent: #F59E0B;
+  --color-accent: #D29E60;
+
+  --color-zinc-900: #0F1A2C;
+  --color-zinc-950: #0A111D;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --background: #222222;
+    --background: #0A111D;
     --foreground: #ffffff;
   }
 }
