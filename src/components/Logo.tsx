@@ -26,8 +26,8 @@ export default function Logo({
   // and negative margins to keep it visually balanced and prevent layout shifts.
   const darkHeightClass = {
     sm: "h-10 md:h-14 -my-2 md:-my-4",
-    md: "h-14 md:h-20 -my-3 md:-my-6.5",
-    lg: "h-18 md:h-26 -my-4.5 md:-my-9",
+    md: "h-14 md:h-20 -my-3 md:-my-[1.625rem]",
+    lg: "h-[4.5rem] md:h-[6.5rem] -my-[1.125rem] md:-my-9",
   }[size];
 
   return (
