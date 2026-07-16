@@ -34,7 +34,7 @@ export default function Footer() {
           {/* Brand & Identity Column */}
           <div className="lg:col-span-4 flex flex-col gap-6">
             <div className="mb-2">
-              <Logo size="lg" forceDarkAsset={true} />
+              <Logo size="sm" forceDarkAsset={true} />
             </div>
             <p className="text-[13px] leading-loose text-zinc-400 max-w-sm font-medium">
               Global leaders in high-precision industrial tooling. Engineered with German substrates and aerospace-grade calibrations for extreme manufacturing environments.

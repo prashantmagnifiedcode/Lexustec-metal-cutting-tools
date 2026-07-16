@@ -124,6 +124,7 @@ export default function HeroCards({
             return (
               <button
                 key={idx}
+                suppressHydrationWarning
                 type="button"
                 onClick={() => onCardClick?.(sectionType)}
                 className={`${cardClassName} w-full text-left`}

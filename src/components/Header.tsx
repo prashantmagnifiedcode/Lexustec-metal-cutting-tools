@@ -96,7 +96,7 @@ export default function Header() {
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <Logo size="lg" className="translate-y-[1px] md:translate-y-[2px]" forceDarkAsset={true} />
+            <Logo size="sm" className="translate-y-[1px] md:translate-y-[2px]" forceDarkAsset={true} />
           </div>
 
           {/* Central Navigation Links */}

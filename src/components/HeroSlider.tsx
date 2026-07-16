@@ -232,6 +232,7 @@ export default function HeroSlider() {
       {/* Premium Side Navigation Arrows */}
       <div className="absolute inset-y-0 left-0 z-40 flex items-center pl-4 md:pl-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
         <button
+          suppressHydrationWarning
           onClick={prevSlide}
           className="w-12 h-12 rounded-full flex items-center justify-center bg-zinc-950/40 hover:bg-zinc-900/80 backdrop-blur-sm text-white border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none cursor-pointer group/btn"
           aria-label="Previous slide"
@@ -244,6 +245,7 @@ export default function HeroSlider() {
 
       <div className="absolute inset-y-0 right-0 z-40 flex items-center pr-4 md:pr-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
         <button
+          suppressHydrationWarning
           onClick={nextSlide}
           className="w-12 h-12 rounded-full flex items-center justify-center bg-zinc-950/40 hover:bg-zinc-900/80 backdrop-blur-sm text-white border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none cursor-pointer group/btn"
           aria-label="Next slide"

@@ -49,6 +49,7 @@ export default function DesktopNav({
           navElement = (
             <div className="relative group">
               <button
+                suppressHydrationWarning
                 className={`flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider px-3 py-2.5 rounded-xl transition-all duration-200 cursor-pointer whitespace-nowrap ${
                   isActiveStyling
                     ? "bg-white/15 text-white"

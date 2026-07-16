@@ -248,6 +248,7 @@ export default function ContactSection() {
                         Full Name <span className="text-red-500 font-normal">*</span>
                       </label>
                       <input
+                        suppressHydrationWarning
                         type="text"
                         id="name"
                         name="name"
@@ -273,6 +274,7 @@ export default function ContactSection() {
                         Corporate Email <span className="text-red-500 font-normal">*</span>
                       </label>
                       <input
+                        suppressHydrationWarning
                         type="email"
                         id="email"
                         name="email"
@@ -298,6 +300,7 @@ export default function ContactSection() {
                         Phone Number <span className="text-red-500 font-normal">*</span>
                       </label>
                       <input
+                        suppressHydrationWarning
                         type="text"
                         id="phone"
                         name="phone"
@@ -323,6 +326,7 @@ export default function ContactSection() {
                         Company Name <span className="text-red-500 font-normal">*</span>
                       </label>
                       <input
+                        suppressHydrationWarning
                         type="text"
                         id="company"
                         name="company"
@@ -349,6 +353,7 @@ export default function ContactSection() {
                       Inquiry Department <span className="text-red-500 font-normal">*</span>
                     </label>
                     <select
+                      suppressHydrationWarning
                       id="department"
                       name="department"
                       value={formData.department}
@@ -379,6 +384,7 @@ export default function ContactSection() {
                       Inquiry Details <span className="text-red-500 font-normal">*</span>
                     </label>
                     <textarea
+                      suppressHydrationWarning
                       id="message"
                       name="message"
                       rows={5}
@@ -405,6 +411,7 @@ export default function ContactSection() {
                       <span>Data is secured using bank-grade encryption</span>
                     </div>
                     <button
+                      suppressHydrationWarning
                       type="submit"
                       disabled={isSubmitting}
                       className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-600/90 text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-75 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_4px_15px_rgba(59,130,246,0.3)] hover:shadow-[0_6px_20px_rgba(59,130,246,0.4)]"
