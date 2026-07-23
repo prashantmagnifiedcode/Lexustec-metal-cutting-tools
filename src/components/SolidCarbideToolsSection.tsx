@@ -145,13 +145,13 @@ export function SolidCarbideToolsBanner() {
           </div>
 
           {/* Right Graphic Podium Column */}
-          <div className="lg:col-span-5 relative flex items-center justify-center min-h-[170px] sm:min-h-[220px] lg:min-h-[250px] mt-1 sm:mt-0">
+          <div className="lg:col-span-5 relative flex items-center justify-center min-h-[210px] sm:min-h-[240px] lg:min-h-[265px] mt-2 sm:mt-0">
             
             {/* Podium Base Light Ring */}
-            <div className="absolute bottom-1 w-[200px] sm:w-[290px] h-[50px] sm:h-[65px] bg-gradient-to-r from-blue-500/25 via-cyan-400/35 to-blue-600/25 rounded-[100%] blur-xl animate-pulse" />
+            <div className="absolute bottom-1 w-[230px] sm:w-[290px] h-[55px] sm:h-[65px] bg-gradient-to-r from-blue-500/25 via-cyan-400/35 to-blue-600/25 rounded-[100%] blur-xl animate-pulse" />
             
             {/* Silver Metallic Podium Disc */}
-            <div className="absolute bottom-2 w-[180px] sm:w-[260px] h-[36px] sm:h-[44px] bg-gradient-to-b from-slate-200 via-slate-300 to-slate-400 dark:from-zinc-800 dark:via-zinc-900 dark:to-black rounded-[100%] border-t border-white/60 dark:border-zinc-700 shadow-xl flex items-center justify-center overflow-hidden">
+            <div className="absolute bottom-2 w-[210px] sm:w-[260px] h-[40px] sm:h-[44px] bg-gradient-to-b from-slate-200 via-slate-300 to-slate-400 dark:from-zinc-800 dark:via-zinc-900 dark:to-black rounded-[100%] border-t border-white/60 dark:border-zinc-700 shadow-xl flex items-center justify-center overflow-hidden">
               <div className="w-[85%] h-[75%] rounded-[100%] bg-gradient-to-r from-blue-600/20 via-cyan-400/30 to-blue-500/20 blur-md" />
             </div>
 
@@ -160,7 +160,7 @@ export function SolidCarbideToolsBanner() {
               <img
                 src={`${IMAGE_BASE_URL}/end_mill_card.png`}
                 alt="Lexustec Solid Carbide End Mill"
-                className="max-h-[155px] sm:max-h-[225px] lg:max-h-[255px] w-auto object-contain filter drop-shadow-[0_12px_24px_rgba(11,101,198,0.28)] relative z-20"
+                className="max-h-[210px] sm:max-h-[245px] lg:max-h-[270px] w-auto object-contain scale-110 sm:scale-100 filter drop-shadow-[0_12px_24px_rgba(11,101,198,0.28)] relative z-20"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   target.src = `${IMAGE_BASE_URL}/ball_nose_card.png`;
