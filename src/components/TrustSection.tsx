@@ -3,180 +3,91 @@
 import React from "react";
 
 export default function TrustSection() {
-  const row1 = [
+  const stats = [
     {
-      id: "nestle",
-      content: (
-        <div className="flex items-center gap-2 text-[#2b373e] dark:text-zinc-200">
-          <span className="font-sans font-black tracking-normal text-sm">Nestlé</span>
-        </div>
-      ),
+      icon: "ri-group-line",
+      value: "40+",
+      label: "Industry Leaders\nTrust Us"
     },
     {
-      id: "loreal",
-      content: (
-        <span className="font-serif tracking-[0.25em] text-[#2b373e] dark:text-zinc-200 text-[10px] font-bold pl-[0.25em]">
-          L&apos;ORÉAL
-        </span>
-      ),
+      icon: "ri-box-3-line",
+      value: "1200+",
+      label: "Premium\nProducts"
     },
     {
-      id: "medtronic",
-      content: (
-        <div className="flex items-center gap-2 text-[#2b373e] dark:text-zinc-200">
-          <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-            <circle cx="12" cy="7" r="3" />
-            <path d="M6 21v-1.5a3.5 3.5 0 013.5-3.5h5a3.5 3.5 0 013.5 3.5v1.5" />
-          </svg>
-          <span className="font-sans font-black tracking-tight text-xs">Medtronic</span>
-        </div>
-      ),
+      icon: "ri-map-pin-line",
+      value: "18+",
+      label: "States\nServed"
     },
     {
-      id: "mercedes-1",
-      content: (
-        <div className="flex items-center gap-2 text-[#2b373e] dark:text-zinc-200">
-          <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 3v9M12 12l-7.79 4.5M12 12l7.79 4.5" />
-          </svg>
-          <span className="font-sans font-semibold tracking-tight text-[10px]">Mercedes-Benz</span>
-        </div>
-      ),
-    },
+      icon: "ri-medal-line",
+      value: "98%",
+      label: "Customer\nSatisfaction"
+    }
   ];
 
-  const row2 = [
-    {
-      id: "capgemini",
-      content: (
-        <div className="flex items-center gap-2 text-[#2b373e] dark:text-zinc-200">
-          <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.8 14.5c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4 1.4.6 1.4 1.4-.6 1.4-1.4 1.4zm0-3.6c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4 1.4.6 1.4 1.4-.6 1.4-1.4 1.4zm3.6 3.6c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4 1.4.6 1.4 1.4-.6 1.4-1.4 1.4zm0-3.6c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4 1.4.6 1.4 1.4-.6 1.4-1.4 1.4zm-1.8-3.6c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4 1.4.6 1.4 1.4-.6 1.4-1.4 1.4z" />
-          </svg>
-          <span className="font-sans font-extrabold tracking-tight text-xs">Capgemini</span>
-        </div>
-      ),
-    },
-    {
-      id: "accenture",
-      content: (
-        <div className="flex items-center text-[#2b373e] dark:text-zinc-200">
-          <span className="font-sans font-black tracking-tighter text-sm">accenture</span>
-          <span className="font-extrabold text-sm -translate-y-[2px] ml-0.5">&gt;</span>
-        </div>
-      ),
-    },
-    {
-      id: "mercedes-2",
-      content: (
-        <div className="flex items-center gap-2 text-[#2b373e] dark:text-zinc-200">
-          <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 3v9M12 12l-7.79 4.5M12 12l7.79 4.5" />
-          </svg>
-          <span className="font-sans font-semibold tracking-tight text-[10px]">Mercedes-Benz</span>
-        </div>
-      ),
-    },
-    {
-      id: "novonordisk",
-      content: (
-        <div className="flex items-center gap-1.5 text-[#2b373e] dark:text-zinc-200">
-          <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19 12a7 7 0 11-7-7 7 7 0 017 7zm-7-9a9 9 0 109 9 9 9 0 00-9-9z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          <span className="font-sans font-black tracking-tighter text-xs">novo nordisk</span>
-        </div>
-      ),
-    },
-    {
-      id: "trane",
-      content: (
-        <div className="flex flex-col items-start leading-none shrink-0 text-[#2b373e] dark:text-zinc-200">
-          <span className="font-sans font-black tracking-[0.25em] text-[10px]">TRANE</span>
-          <span className="font-sans font-extrabold tracking-[0.12em] text-[#2b373e]/60 dark:text-zinc-500 text-[6.5px] uppercase mt-0.5">TECHNOLOGIES</span>
-        </div>
-      ),
-    },
+  const logos = [
+    { id: "tata", content: <span className="font-sans font-black text-xl sm:text-[22px] tracking-tighter text-zinc-800 dark:text-zinc-200">TATA</span> },
+    { id: "lnt", content: <div className="w-9 sm:w-10 h-9 sm:h-10 border-[2.5px] border-zinc-800 dark:border-zinc-200 rounded-full flex items-center justify-center font-serif font-bold text-sm sm:text-[15px] text-zinc-800 dark:text-zinc-200">L&T</div> },
+    { id: "maruti", content: <span className="font-sans font-black text-base sm:text-lg tracking-tight text-zinc-800 dark:text-zinc-200">MARUTI SUZUKI</span> },
+    { id: "bosch", content: <div className="flex items-center gap-1 font-sans font-black text-lg sm:text-xl tracking-tighter text-zinc-800 dark:text-zinc-200"><i className="ri-steering-2-line text-xl sm:text-2xl"></i>BOSCH</div> },
+    { id: "mahindra", content: <span className="font-sans font-bold text-lg sm:text-xl tracking-tight text-zinc-800 dark:text-zinc-200">Mahindra</span> },
+    { id: "hero", content: <span className="font-sans font-black italic text-xl sm:text-2xl tracking-tighter text-zinc-800 dark:text-zinc-200">Hero</span> },
+    { id: "ashok", content: <span className="font-sans font-bold text-xs sm:text-[15px] tracking-tight text-zinc-800 dark:text-zinc-200">ASHOK LEYLAND</span> },
+    { id: "bhel", content: <span className="font-sans font-black italic text-lg sm:text-xl tracking-tighter text-zinc-800 dark:text-zinc-200">BHEL</span> }
   ];
-
-  // Double lists for seamless looping in the marquee
-  const row1Doubled = [...row1, ...row1, ...row1, ...row1];
-  const row2Doubled = [...row2, ...row2, ...row2, ...row2];
 
   return (
-    <section className="w-full py-16 md:py-20 bg-transparent overflow-hidden font-sans relative">
-      <style>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-33.33%); }
-        }
-        @keyframes marquee-reverse {
-          0% { transform: translateX(-33.33%); }
-          100% { transform: translateX(0); }
-        }
-        .animate-marquee-loop {
-          animation: marquee 30s linear infinite;
-        }
-        .animate-marquee-loop-reverse {
-          animation: marquee-reverse 30s linear infinite;
-        }
-        .mask-gradient {
-          mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-          -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-        }
-      `}</style>
+    <section className="w-full bg-white dark:bg-zinc-950 font-sans relative pb-12 sm:pb-16 z-20">
+      
+      {/* Subtle background pattern matching screenshot */}
+      <div className="absolute inset-0 z-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#0D66D0 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
 
-      {/* Decorative subtle background overlay */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10 flex flex-col items-center">
-        
-        {/* Title Section */}
-        <div className="text-center mb-14 md:mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-            Trusted by 40+ Industry Leaders
-          </h2>
-          <div className="w-12 h-1 bg-primary/70 rounded-full mx-auto mt-4" />
-        </div>
-
-        {/* Horizontal Marquee Grid Container */}
-        <div className="w-full relative py-6 overflow-hidden">
+      {/* Clean Light Stats Section (2x2 Grid on Mobile, 4-Col Flex on Desktop) */}
+      <div className="w-full relative py-6 sm:py-10 md:py-14 mb-10 sm:mb-14 bg-slate-50 dark:bg-zinc-900/80 border-y border-zinc-200 dark:border-zinc-800">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 relative z-10">
           
-          <div className="flex flex-col gap-5 md:gap-7 w-full">
-            
-            {/* Row 1 - Left to Right scrolling */}
-            <div className="flex w-full overflow-hidden select-none mask-gradient">
-              <div className="flex gap-4 md:gap-6 animate-marquee-loop whitespace-nowrap min-w-full">
-                {row1Doubled.map((item, idx) => (
-                  <div
-                    key={`${item.id}-${idx}`}
-                    className="inline-flex items-center justify-center bg-[#e2e5e8] dark:bg-zinc-800/75 rounded-2xl px-7 md:px-9 py-4 md:py-4.5 border-none shadow-[0_2px_8px_rgba(0,0,0,0.015)] hover:shadow-md hover:-translate-y-1 hover:bg-[#d8dbde] dark:hover:bg-zinc-700/80 transition-all duration-300 cursor-pointer shrink-0"
-                  >
-                    {item.content}
-                  </div>
-                ))}
+          {/* Mobile 2x2 Grid, Desktop Flex Row */}
+          <div className="grid grid-cols-2 md:flex md:flex-row items-center justify-between gap-3 sm:gap-6 md:gap-0 divide-y-0 md:divide-y-0 md:divide-x divide-zinc-200 dark:divide-zinc-800">
+            {stats.map((stat, idx) => (
+              <div
+                key={idx}
+                className="flex flex-1 items-center justify-start md:justify-center gap-3 sm:gap-4 w-full md:w-auto p-3 sm:p-4 md:py-0 bg-white dark:bg-zinc-900 md:bg-transparent rounded-2xl md:rounded-none border border-zinc-200/80 dark:border-zinc-800 md:border-none shadow-xs md:shadow-none"
+              >
+                <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-[58px] md:h-[58px] rounded-xl sm:rounded-full bg-[#0B65C6]/10 dark:bg-[#0B65C6]/20 text-[#0B65C6] dark:text-blue-400 border border-[#0B65C6]/20 flex items-center justify-center shrink-0 shadow-xs">
+                  <i className={`${stat.icon} text-lg sm:text-2xl md:text-[26px] font-medium`}></i>
+                </div>
+                <div className="flex flex-col items-start">
+                  <span className="text-xl sm:text-2xl md:text-[32px] font-black text-zinc-900 dark:text-white tracking-tight leading-none mb-0.5 sm:mb-1">
+                    {stat.value}
+                  </span>
+                  <span className="text-[10px] sm:text-[12px] md:text-[13px] font-bold text-zinc-500 dark:text-zinc-400 leading-[1.25] whitespace-pre-line">
+                    {stat.label}
+                  </span>
+                </div>
               </div>
-            </div>
-
-            {/* Row 2 - Right to Left scrolling */}
-            <div className="flex w-full overflow-hidden select-none mask-gradient">
-              <div className="flex gap-4 md:gap-6 animate-marquee-loop-reverse whitespace-nowrap min-w-full">
-                {row2Doubled.map((item, idx) => (
-                  <div
-                    key={`${item.id}-${idx}`}
-                    className="inline-flex items-center justify-center bg-[#e2e5e8] dark:bg-zinc-800/75 rounded-2xl px-7 md:px-9 py-4 md:py-4.5 border-none shadow-[0_2px_8px_rgba(0,0,0,0.015)] hover:shadow-md hover:-translate-y-1 hover:bg-[#d8dbde] dark:hover:bg-zinc-700/80 transition-all duration-300 cursor-pointer shrink-0"
-                  >
-                    {item.content}
-                  </div>
-                ))}
-              </div>
-            </div>
-
+            ))}
           </div>
 
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        {/* Logos Section Title */}
+        <div className="text-center mb-6 sm:mb-10">
+          <h3 className="text-[11px] sm:text-[12px] font-black text-[#0B65C6] dark:text-blue-400 uppercase tracking-[0.2em] sm:tracking-[0.25em]">
+            Trusted By Industry Leaders
+          </h3>
+        </div>
+
+        {/* Logos Grid */}
+        <div className="w-full flex flex-wrap justify-center items-center gap-x-6 sm:gap-x-10 gap-y-6 sm:gap-y-10 md:gap-x-16 opacity-75 hover:opacity-100 transition-opacity duration-500">
+          {logos.map((logo, idx) => (
+            <div key={idx} className="flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-300 transform hover:scale-105 cursor-pointer">
+              {logo.content}
+            </div>
+          ))}
         </div>
 
       </div>

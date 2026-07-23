@@ -51,35 +51,39 @@ export default function StateAvailabilitySection({
         <div className="h-[3px] w-full bg-gradient-to-r from-primary via-primary/60 to-accent" />
         
         <div className="p-6 lg:p-8">
-          <div className="flex flex-col lg:grid lg:grid-cols-3 gap-8 lg:gap-12 items-center lg:items-stretch w-full">
-          
-          {/* Column 1: Title, Description & Selection Pills */}
-          <div className="flex flex-col gap-6 w-full h-full lg:py-6">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.15em] text-primary">
-                  <span className="w-5 h-[2px] bg-primary rounded-full" />
-                  Branch Registry
-                </span>
-                {onClose && (
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="flex lg:hidden items-center justify-center w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:text-primary transition-colors"
-                  >
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                )}
-              </div>
+          {/* Header Row */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-zinc-200/50 dark:border-zinc-800/50 w-full">
+            <div className="flex flex-col gap-2">
+              <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-primary">
+                <span className="w-5 h-[2px] bg-primary rounded-full" />
+                Branch Registry
+              </span>
               <h2 className="text-2xl md:text-3xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight">
                 LexusTec Availability Across India
               </h2>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400 font-medium leading-relaxed mt-4 max-w-sm">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium tracking-wide">
                 Click a highlighted state to view regional hub details. Blue regions indicate active LexusTec distribution coverage.
               </p>
+            </div>
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="self-start sm:self-center flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800/50 text-zinc-500 hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 transition-all font-bold text-xs"
+              >
+                <span>Close</span>
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            )}
+          </div>
 
+          <div className="flex flex-col lg:grid lg:grid-cols-3 gap-8 lg:gap-12 items-center lg:items-stretch w-full">
+          
+          {/* Column 1: Selection Pills */}
+          <div className="flex flex-col gap-6 w-full h-full lg:py-0">
+            <div>
               {/* Map Legend */}
               <div className="inline-flex items-center gap-5 py-2.5 px-4 rounded-[14px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 mt-6 shadow-sm w-max">
                 <div className="flex items-center gap-2.5">
@@ -105,19 +109,7 @@ export default function StateAvailabilitySection({
           </div>
 
           {/* Column 3: Content Panel */}
-          <div className="flex flex-col w-full h-full relative lg:py-6">
-            {onClose && (
-              <button
-                type="button"
-                onClick={onClose}
-                className="hidden lg:flex absolute -top-4 -right-4 items-center justify-center w-9 h-9 rounded-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-primary transition-colors z-50 shadow-sm"
-              >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            )}
-
+          <div className="flex flex-col w-full h-full relative lg:py-0">
             <div className="flex flex-col gap-3 flex-grow justify-start">
               <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">
                 LexusTec Active Hubs

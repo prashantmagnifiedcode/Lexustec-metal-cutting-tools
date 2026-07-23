@@ -88,9 +88,9 @@ export default function ListPriceSection({ isOpen, onClose }: ListPriceSectionPr
 
         <div className="p-6 lg:p-8">
           {/* Header Row */}
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex flex-col gap-1.5">
-              <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.15em] text-amber-500">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-zinc-200/50 dark:border-zinc-800/50">
+            <div className="flex flex-col gap-2">
+              <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-amber-500">
                 <span className="w-5 h-[2px] bg-amber-500 rounded-full" />
                 Pricing Index
               </span>
@@ -105,8 +105,9 @@ export default function ListPriceSection({ isOpen, onClose }: ListPriceSectionPr
               <button
                 type="button"
                 onClick={onClose}
-                className="flex items-center justify-center w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:text-amber-500 transition-colors"
+                className="self-start sm:self-center flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800/50 text-zinc-500 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition-all font-bold text-xs"
               >
+                <span>Close</span>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
                 </svg>

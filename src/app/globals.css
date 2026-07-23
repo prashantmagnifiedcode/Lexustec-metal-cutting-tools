@@ -17,27 +17,31 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-plus-jakarta);
   
-  --color-primary: #0A60C2;
-  --primary-light: #1E7AEA;
-  --primary-dark: #06438D;
+  --color-primary: #0B65C6;
+  --primary-vibrant: #0070E0;
+  --primary-light: #EBF3FA;
+  --primary-dark: #004DA8;
 
-  --bg: #F7F9FC;
+  --bg: #F8FAFC;
   --surface: #FFFFFF;
 
-  --steel: #505C68;
-  --gunmetal: #2B3138;
-  --silver: #C9D3DD;
+  --steel: #64748B;
+  --gunmetal: #1E293B;
+  --silver: #E2E8F0;
 
-  --accent: #D29E60;
+  --accent: #F59E0B;
+  --accent-gold: #F59E0B;
 
-  --text: #1F2937;
+  --text: #0F172A;
 
-  --color-charcoal: #0A111D;
-  --color-silver: #D1D5DB;
-  --color-accent: #D29E60;
+  --color-charcoal: #0F172A;
+  --color-obsidian: #0B65C6;
+  --color-surface-dark: #0F172A;
+  --color-silver: #CBD5E1;
+  --color-accent: #F59E0B;
 
-  --color-zinc-900: #0F1A2C;
-  --color-zinc-950: #0A111D;
+  --color-zinc-900: #0F172A;
+  --color-zinc-950: #0B1120;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -50,10 +50,10 @@ export default function DesktopNav({
             <div className="relative group">
               <button
                 suppressHydrationWarning
-                className={`flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider px-3 py-2.5 rounded-xl transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                className={`flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer whitespace-nowrap ${
                   isActiveStyling
-                    ? "bg-white/15 text-white"
-                    : "text-white/90 group-hover:bg-white/10 group-hover:text-white"
+                    ? "bg-white/20 text-white font-black"
+                    : "text-white/90 hover:bg-white/12 hover:text-white"
                 }`}
                 onClick={() => setActiveDropdown(isCurrentDropdownOpen ? null : (link.dropdownId || null))}
               >
@@ -76,12 +76,12 @@ export default function DesktopNav({
                 <div className="absolute top-0 left-0 w-full h-6" />
 
                 <div
-                  className={`bg-gradient-to-br from-[#f0f7ff] to-white dark:from-zinc-900 dark:to-zinc-800 rounded-2xl border border-blue-100/50 dark:border-zinc-800 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.12),0_12px_25px_-8px_rgba(0,0,0,0.06)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] overflow-hidden ${
+                  className={`bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-[0_20px_50px_rgba(11,101,198,0.15)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] overflow-hidden ${
                     isWide ? "w-[520px]" : "w-[300px]"
                   }`}
                 >
                   {/* Header */}
-                  <div className="relative z-10 px-5 pt-4 pb-2">
+                  <div className="relative z-10 px-5 pt-4 pb-2 border-b border-zinc-100 dark:border-zinc-800/60 mb-1">
                     <h3 className="text-[14px] font-extrabold text-zinc-900 dark:text-white tracking-tight flex items-center gap-1.5">
                       <span className="w-1 h-3.5 bg-primary rounded-full"></span>
                       {headerLabel}
@@ -94,7 +94,7 @@ export default function DesktopNav({
                       <Link
                         key={item.name}
                         href={item.href}
-                        className="group/item relative flex items-center gap-3.5 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-zinc-800/80 transition-colors duration-200 overflow-hidden"
+                        className="group/item relative flex items-center gap-3.5 px-3 py-2.5 rounded-xl hover:bg-blue-50/80 dark:hover:bg-zinc-800/80 transition-colors duration-200 overflow-hidden"
                       >
                         {/* Letter avatar */}
                         <div className="w-9 h-9 rounded-lg bg-primary/10 dark:bg-primary/20 flex items-center justify-center flex-shrink-0 group-hover/item:bg-primary transition-colors duration-200">
@@ -121,20 +121,20 @@ export default function DesktopNav({
           navElement = (
             <Link
               href={link.href}
-              className={`text-[13px] font-bold uppercase tracking-wider px-3 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap ${
+              className={`text-[13px] font-bold uppercase tracking-wider px-3 py-2 rounded-xl transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap ${
                 isActive
-                  ? "bg-white/15 text-white"
-                  : "text-white/90 hover:bg-white/10 hover:text-white"
+                  ? "bg-white/20 text-white font-black"
+                  : "text-white/90 hover:bg-white/12 hover:text-white"
               }`}
               title={link.name === "Home" ? "Home" : undefined}
             >
               {link.name === "Home" ? (
-                <i className={`${isActive ? "ri-home-5-fill" : "ri-home-5-line"} text-[17px] leading-none`} />
+                <i className={`${isActive ? "ri-home-5-fill text-white" : "ri-home-5-line"} text-[17px] leading-none`} />
               ) : (
                 link.name
               )}
-              {/* Small highlight dot for active link */}
-              {isActive && <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />}
+              {/* Small titanium gold dot for active link */}
+              {isActive && <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_#f59e0b]" />}
             </Link>
           );
         }

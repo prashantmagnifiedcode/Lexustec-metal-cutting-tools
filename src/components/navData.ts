@@ -12,13 +12,12 @@ export interface DropdownItem {
 }
 
 export const navLinks: NavLink[] = [
-  { name: "Home", href: "/" },
   { name: "Inserts", href: "/products/inserts/upgrade", hasDropdown: true, dropdownId: "inserts" },
   { name: "Solid Carbide", href: "#", hasDropdown: true, dropdownId: "solidCarbide" },
   { name: "Tool Holder", href: "#", hasDropdown: true, dropdownId: "toolHolder" },
   { name: "HSS Tap", href: "#", hasDropdown: true, dropdownId: "hssTap" },
   { name: "Dealership", href: "/dealership" },
-  { name: "About", href: "#" },
+  { name: "About", href: "/about" },
 ];
 
 export const insertsItems: DropdownItem[] = [

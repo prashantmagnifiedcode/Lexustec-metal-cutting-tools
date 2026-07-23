@@ -25,7 +25,7 @@ export default function ClientLayoutWrapper({
   return (
     <>
       <Header />
-      <FloatingEnquiryButton />
+      {/* <FloatingEnquiryButton /> */}
       <FloatingWhatsApp />
       {/* Apply top padding ONLY on non-dashboard pages to account for the fixed Header */}
       <main className="flex-1 flex flex-col pt-24">{children}</main>

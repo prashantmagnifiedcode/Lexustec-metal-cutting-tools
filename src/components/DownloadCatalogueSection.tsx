@@ -106,9 +106,9 @@ export default function DownloadCatalogueSection({ isOpen, onClose }: DownloadCa
 
         <div className="p-6 lg:p-8">
           {/* Header Row */}
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex flex-col gap-1.5">
-              <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.15em] text-emerald-500">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-zinc-200/50 dark:border-zinc-800/50">
+            <div className="flex flex-col gap-2">
+              <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500">
                 <span className="w-5 h-[2px] bg-emerald-500 rounded-full" />
                 Technical Library
               </span>
@@ -123,8 +123,9 @@ export default function DownloadCatalogueSection({ isOpen, onClose }: DownloadCa
               <button
                 type="button"
                 onClick={onClose}
-                className="flex items-center justify-center w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:text-emerald-500 transition-colors"
+                className="self-start sm:self-center flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800/50 text-zinc-500 hover:text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-all font-bold text-xs"
               >
+                <span>Close</span>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
                 </svg>
