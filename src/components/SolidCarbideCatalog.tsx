@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, Suspense } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
 
@@ -56,6 +56,62 @@ const getToolDimensions = (size: number, series: "Standard" | "Long" | "Extra Lo
   };
 };
 
+interface SolidCarbideRow {
+  dia: number;
+  fluteLength: number;
+  shank: number;
+  oal: number;
+  price55Endmill?: number;
+  price65Endmill?: number;
+  price55Ball?: number;
+  price65Ball?: number;
+}
+
+// Real Solid Carbide Endmill & Ball Nose Catalog & Pricing Dataset (from PDF specification sheet)
+const solidCarbideData: SolidCarbideRow[] = [
+  { dia: 1, fluteLength: 4, shank: 4, oal: 50, price55Endmill: 1020, price65Endmill: 1821, price55Ball: 1122, price65Ball: 2003 },
+  { dia: 1.5, fluteLength: 4, shank: 4, oal: 50, price55Endmill: 1020, price65Endmill: 1821, price55Ball: 1122, price65Ball: 2003 },
+  { dia: 2, fluteLength: 6, shank: 4, oal: 50, price55Endmill: 1020, price65Endmill: 1821, price55Ball: 1122, price65Ball: 2003 },
+  { dia: 2.5, fluteLength: 8, shank: 4, oal: 50, price55Endmill: 1020, price65Endmill: 1821, price55Ball: 1122, price65Ball: 2003 },
+  { dia: 3, fluteLength: 8, shank: 3, oal: 50, price55Endmill: 1020, price65Endmill: 1821, price55Ball: 1122, price65Ball: 2003 },
+  { dia: 3, fluteLength: 12, shank: 4, oal: 75, price55Endmill: 1796, price65Endmill: 2354, price55Ball: 1975, price65Ball: 2589 },
+  { dia: 3, fluteLength: 15, shank: 4, oal: 100, price55Endmill: 2296, price65Endmill: 2992, price55Ball: 2525, price65Ball: 3291 },
+  { dia: 3.5, fluteLength: 10, shank: 4, oal: 50, price55Endmill: 1185, price65Endmill: 1980, price55Ball: 1303, price65Ball: 2178 },
+  { dia: 4, fluteLength: 11, shank: 4, oal: 50, price55Endmill: 1020, price65Endmill: 1821, price55Ball: 1122, price65Ball: 2003 },
+  { dia: 4, fluteLength: 15, shank: 4, oal: 75, price55Endmill: 1796, price65Endmill: 2420, price55Ball: 1975, price65Ball: 2662 },
+  { dia: 4, fluteLength: 20, shank: 4, oal: 100, price55Endmill: 2296, price65Endmill: 2992, price55Ball: 2525, price65Ball: 3291 },
+  { dia: 5, fluteLength: 13, shank: 6, oal: 50, price55Endmill: 1892, price65Endmill: 3269, price55Ball: 2081, price65Ball: 3595 },
+  { dia: 5, fluteLength: 20, shank: 6, oal: 75, price55Endmill: 3408, price65Endmill: 4382, price55Ball: 3748, price65Ball: 4820 },
+  { dia: 5, fluteLength: 25, shank: 6, oal: 100, price55Endmill: 4396, price65Endmill: 5658, price55Ball: 4396, price65Ball: 6223 },
+  { dia: 5, fluteLength: 45, shank: 6, oal: 150, price55Endmill: 6812, price65Endmill: 9622, price55Ball: 7493, price65Ball: 10584 },
+  { dia: 6, fluteLength: 15, shank: 6, oal: 50, price55Endmill: 1892, price65Endmill: 3269, price55Ball: 2081, price65Ball: 3595 },
+  { dia: 6, fluteLength: 24, shank: 6, oal: 75, price55Endmill: 3408, price65Endmill: 4382, price55Ball: 3748, price65Ball: 420 },
+  { dia: 6, fluteLength: 30, shank: 6, oal: 100, price55Endmill: 4396, price65Endmill: 5658, price55Ball: 4835, price65Ball: 6223 },
+  { dia: 6, fluteLength: 50, shank: 6, oal: 150, price55Endmill: 6812, price65Endmill: 9622, price55Ball: 7439, price65Ball: 10584 },
+  { dia: 6, fluteLength: 70, shank: 6, oal: 200, price55Ball: 11952, price65Ball: 13147 },
+  { dia: 8, fluteLength: 20, shank: 8, oal: 60, price55Endmill: 3656, price65Endmill: 5786, price55Ball: 4021, price65Ball: 6364 },
+  { dia: 8, fluteLength: 30, shank: 8, oal: 75, price55Endmill: 5636, price65Endmill: 7057, price55Ball: 6199, price65Ball: 7762 },
+  { dia: 8, fluteLength: 30, shank: 8, oal: 100, price55Endmill: 7368, price65Endmill: 8857, price55Ball: 8104, price65Ball: 9742 },
+  { dia: 8, fluteLength: 45, shank: 8, oal: 150, price55Endmill: 11100, price65Endmill: 14432, price55Ball: 12210, price65Ball: 15875 },
+  { dia: 8, fluteLength: 70, shank: 8, oal: 200, price55Ball: 16544, price65Ball: 18198 },
+  { dia: 10, fluteLength: 25, shank: 10, oal: 75, price55Endmill: 7052, price65Endmill: 9834, price55Ball: 7757, price65Ball: 10817 },
+  { dia: 10, fluteLength: 40, shank: 10, oal: 100, price55Endmill: 10568, price65Endmill: 12711, price55Ball: 11624, price65Ball: 13982 },
+  { dia: 10, fluteLength: 50, shank: 10, oal: 150, price55Endmill: 15656, price65Endmill: 18814, price55Ball: 17221, price65Ball: 20695 },
+  { dia: 10, fluteLength: 70, shank: 10, oal: 200, price55Ball: 23540, price65Ball: 25894 },
+  { dia: 12, fluteLength: 30, shank: 12, oal: 75, price55Endmill: 10052, price65Endmill: 13468, price55Ball: 11057, price65Ball: 14814 },
+  { dia: 12, fluteLength: 45, shank: 12, oal: 100, price55Endmill: 14836, price65Endmill: 17432, price55Ball: 16319, price65Ball: 19175 },
+  { dia: 12, fluteLength: 45, shank: 12, oal: 150, price55Endmill: 22116, price65Endmill: 25119, price55Ball: 24327, price65Ball: 27630 },
+  { dia: 12, fluteLength: 70, shank: 12, oal: 200, price55Ball: 31596, price65Ball: 34755 },
+  { dia: 14, fluteLength: 45, shank: 14, oal: 100, price55Endmill: 19376, price65Endmill: 22611, price55Ball: 21313, price65Ball: 24872 },
+  { dia: 14, fluteLength: 50, shank: 14, oal: 150, price55Endmill: 29060, price65Endmill: 40088, price55Ball: 31966, price65Ball: 44096 },
+  { dia: 14, fluteLength: 70, shank: 14, oal: 200, price55Ball: 47084, price65Ball: 51792 },
+  { dia: 16, fluteLength: 40, shank: 16, oal: 100, price55Endmill: 24244, price65Endmill: 28327, price55Ball: 26668, price65Ball: 31159 },
+  { dia: 16, fluteLength: 50, shank: 16, oal: 150, price55Endmill: 37468, price65Endmill: 47690, price55Ball: 41214, price65Ball: 52459 },
+  { dia: 16, fluteLength: 70, shank: 16, oal: 200, price55Ball: 52445, price65Ball: 57689 },
+  { dia: 20, fluteLength: 45, shank: 20, oal: 100, price55Endmill: 38464, price65Endmill: 41650, price55Ball: 42310, price65Ball: 45815 },
+  { dia: 20, fluteLength: 45, shank: 20, oal: 150, price55Endmill: 57248, price65Endmill: 64138, price55Ball: 62972, price65Ball: 70551 },
+];
+
 // Workpiece material data and cutting speed recommendations
 const workpieceMaterials = [
   { id: "P", name: "Steel & Steel Alloys (<30 HRC)", color: "bg-blue-600 text-white", border: "border-blue-500", text: "text-blue-500", Vc45: 140, Vc55: 180, Vc65: 220, fz: 0.04 },
@@ -68,20 +124,18 @@ const workpieceMaterials = [
 function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const configCardRef = useRef<HTMLDivElement>(null);
 
   // URL state synchronization
-  const initialSeries = (searchParams.get("series") as "Standard" | "Long" | "Extra Long") || "Standard";
-  const initialHardness = (searchParams.get("hardness") as "45 HRC" | "55 HRC" | "65 HRC") || "55 HRC";
-  const initialFlutes = (searchParams.get("flutes") as "2F" | "3F" | "4F") || "4F";
-  const initialSize = searchParams.get("size") ? Number(searchParams.get("size")) : 6;
+  const initialSeries = (searchParams.get("series") as "ALL" | "Standard" | "Long" | "Extra Long") || "ALL";
+  const initialHardness = (searchParams.get("hardness") as "ALL" | "55 HRC" | "65 HRC") || "ALL";
+  const initialFlutes = (searchParams.get("flutes") as "ALL" | "2F" | "4F") || "ALL";
+  const initialSize = (searchParams.get("size") ? (searchParams.get("size") === "ALL" ? "ALL" : Number(searchParams.get("size"))) : "ALL") as number | "ALL";
 
   // React State variables
-  const [selectedSeries, setSelectedSeries] = useState<"Standard" | "Long" | "Extra Long">(initialSeries);
-  const [selectedHardness, setSelectedHardness] = useState<"45 HRC" | "55 HRC" | "65 HRC">(initialHardness);
-  const [selectedFlutes, setSelectedFlutes] = useState<"2F" | "3F" | "4F">(initialFlutes);
-  const [selectedSize, setSelectedSize] = useState<number>(initialSize);
-  const [selectedProduct, setSelectedProduct] = useState<ToolConfig | null>(null);
+  const [selectedSeries, setSelectedSeries] = useState<"ALL" | "Standard" | "Long" | "Extra Long">(initialSeries);
+  const [selectedHardness, setSelectedHardness] = useState<"ALL" | "55 HRC" | "65 HRC">(initialHardness);
+  const [selectedFlutes, setSelectedFlutes] = useState<"ALL" | "2F" | "4F">(initialFlutes);
+  const [selectedSize, setSelectedSize] = useState<number | "ALL">(initialSize);
 
   // Interactive View: "photo" or "blueprint"
   const [activeView, setActiveView] = useState<"photo" | "blueprint">("photo");
@@ -156,29 +210,36 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
     }
   };
 
+  // Derived active settings for fallback when filter is set to ALL
+  const activeSeries = selectedSeries === "ALL" ? "Standard" : selectedSeries;
+  const activeHardness = selectedHardness === "ALL" ? "55 HRC" : selectedHardness;
+  const activeFlutes = selectedFlutes === "ALL" ? "4F" : selectedFlutes;
+  const activeSize = selectedSize === "ALL" ? 6 : selectedSize;
+
+  const currentTheme = hardnessTheme[activeHardness];
+
   // Compile active tool details based on selected filters
   const generateCurrentTool = (): ToolConfig => {
-    const images = getProductImage(selectedSeries);
+    const images = getProductImage(activeSeries);
     const prefix = toolType === "endmill" ? "EM" : "BN";
-    const seriesShort = selectedSeries === "Standard" ? "STD" : selectedSeries === "Long" ? "LNG" : "XLG";
-    const hardnessVal = selectedHardness.split(" ")[0];
-    const sizeFormatted = selectedSize.toString().padStart(2, '0');
+    const seriesShort = activeSeries === "Standard" ? "STD" : activeSeries === "Long" ? "LNG" : "XLG";
+    const hardnessVal = activeHardness.split(" ")[0];
+    const sizeFormatted = activeSize.toString().padStart(2, '0');
     
     return {
-      id: `${prefix}-${seriesShort}-${sizeFormatted}-${selectedFlutes}-${hardnessVal}`,
-      name: `${selectedSeries} Series Solid Carbide ${toolType === "endmill" ? "End Mill" : "Ball Nose"} - Ø${selectedSize}.0mm`,
+      id: `${prefix}-${seriesShort}-${sizeFormatted}-${activeFlutes}-${hardnessVal}`,
+      name: `${activeSeries} Series Solid Carbide ${toolType === "endmill" ? "End Mill" : "Ball Nose"} - Ø${activeSize}.0mm`,
       type: toolType,
-      series: selectedSeries,
-      size: selectedSize,
-      flutes: selectedFlutes,
-      hardness: selectedHardness,
+      series: activeSeries,
+      size: activeSize,
+      flutes: activeFlutes,
+      hardness: activeHardness,
       imagePaths: images,
     };
   };
 
   const currentTool = generateCurrentTool();
-  const currentTheme = hardnessTheme[selectedHardness];
-  const specs = getToolDimensions(selectedSize, selectedSeries);
+  const specs = getToolDimensions(activeSize, activeSeries);
 
   // Math calculator logic for machining parameters
   const getMachiningParameters = () => {
@@ -404,123 +465,82 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
             );
           })}
           {/* Black Overlay masks for readability */}
-          <div className="absolute inset-0 bg-black/55 mix-blend-multiply z-10" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/25 to-black/75 z-20 pointer-events-none" />
+          <div className="absolute inset-0 bg-black/55 mix-blend-multiply z-1" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/25 to-black/75 z-2 pointer-events-none" />
           {/* Dot grid pattern */}
-          <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(#3b82f6_1.5px,transparent_1.5px)] [background-size:16px_16px] z-30 pointer-events-none" />
+          <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(#3b82f6_1.5px,transparent_1.5px)] [background-size:16px_16px] z-2 pointer-events-none" />
         </div>
 
-        {/* Centered Content Container */}
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 w-full relative z-40">
+        {/* Centered Minimal Professional Content Container */}
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 w-full relative z-10">
           
-          {/* Left Column: Text Details & Stats */}
-          <div className="flex-1 max-w-3xl flex flex-col gap-5 text-white">
+          {/* Left Column: Text Details & Professional Badges */}
+          <div className="flex-1 max-w-2xl flex flex-col gap-5 text-white">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[9px] font-black uppercase tracking-[0.25em] text-blue-400 bg-blue-500/10 border border-blue-500/20 rounded-full px-3 py-1 inline-block select-none">
-                {toolType === "endmill" ? "End Milling" : "Ball Nose Profiling"} — Solid Carbide
+              <span className="text-[9px] font-black uppercase tracking-[0.25em] text-blue-400 bg-blue-500/10 border border-blue-500/20 rounded-full px-3.5 py-1 inline-flex items-center gap-1.5 select-none">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+                {toolType === "endmill" ? "Solid Carbide End Mills" : "Solid Carbide Ball Noses"}
               </span>
-              <span className="text-[8px] font-bold text-zinc-400 border border-zinc-800 rounded-full px-2 py-0.5 inline-block uppercase tracking-wider">
-                🟢 Live Configurator
+              <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 inline-flex items-center gap-1.5 uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                Precision Milling Series
               </span>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white drop-shadow-md">
-                Solid Carbide {toolType === "endmill" ? "End Mills" : "Ball Noses"}
+            <div className="flex flex-col gap-2.5">
+              <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight text-white leading-none">
+                {toolType === "endmill" ? "Solid Carbide" : "Ball Nose"}{" "}
+                <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-white bg-clip-text text-transparent">
+                  {toolType === "endmill" ? "End Mills" : "Profilers"}
+                </span>
               </h1>
-              <p className="text-xs md:text-sm text-zinc-300 font-semibold leading-relaxed max-w-xl">
-                Industrial-grade ultra-fine micro-grain solid carbide milling cutters. Engineered for high-performance profiling, slotting, roughing, and mirror-finish operations across hardened steels up to 65 HRC.
+              <p className="text-xs md:text-sm text-zinc-300 font-medium leading-relaxed max-w-xl">
+                Industrial-grade ultra-fine micro-grain solid carbide milling cutters engineered for high-speed profiling, deep slotting, and finishing up to 65 HRC.
               </p>
             </div>
 
-            {/* Technical stats blocks */}
-            <div className="grid grid-cols-3 gap-3 max-w-lg mt-1.5">
-              <div className="bg-white/5 border border-white/5 rounded-xl p-3 flex flex-col justify-center">
-                <span className="text-[8px] text-zinc-500 font-extrabold uppercase tracking-wide">Substrate</span>
-                <span className="text-zinc-100 font-black text-sm md:text-base">Micrograin</span>
-              </div>
-              <div className="bg-white/5 border border-white/5 rounded-xl p-3 flex flex-col justify-center">
-                <span className="text-[8px] text-zinc-500 font-extrabold uppercase tracking-wide">Coating</span>
-                <span className="text-zinc-100 font-black text-sm md:text-base">TiAlN Nano</span>
-              </div>
-              <div className="bg-white/5 border border-white/5 rounded-xl p-3 flex flex-col justify-center">
-                <span className="text-[8px] text-zinc-500 font-extrabold uppercase tracking-wide">Tolerance</span>
-                <span className="text-zinc-100 font-black text-sm md:text-base">h6 Class</span>
-              </div>
-            </div>
-
-            {/* Action button triggers */}
-            <div className="flex flex-wrap items-center gap-3 mt-2">
+            {/* Quick Action Triggers */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <a
                 href="#tool-configurator"
-                className="bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs px-5 py-3.5 rounded-xl transition-all duration-300 active:scale-95 flex items-center justify-center gap-1.5 shadow-md shadow-blue-600/20 hover:shadow-blue-600/30"
+                className="bg-[#0B65C6] hover:bg-blue-600 text-white font-extrabold text-xs px-6 py-3.5 rounded-2xl transition-all duration-300 active:scale-95 flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25"
               >
-                Open Configurator
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                <span>Browse Catalogue & Specs</span>
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                 </svg>
               </a>
               <a
                 href={`/contact?subject=Bulk RFQ for Solid Carbide ${toolType === "endmill" ? "End Mills" : "Ball Noses"}`}
-                className="bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10 font-extrabold text-xs px-5 py-3.5 rounded-xl transition-all duration-300 active:scale-95"
+                className="bg-white/10 hover:bg-white/15 text-white border border-white/15 font-extrabold text-xs px-6 py-3.5 rounded-2xl transition-all duration-300 active:scale-95 backdrop-blur-md"
               >
-                Request Bulk SLA Quote
+                Request Custom SLA Quote
               </a>
             </div>
           </div>
 
-          {/* Right Column: Floating ISO Quality + Animated Tool Silhouette */}
-          <div className="hidden lg:flex flex-col items-center gap-5">
-            {/* Quality Standards floating badge */}
-            <div className="flex items-center gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-xl hover:bg-white/10 transition-colors shadow-lg w-full">
-              <div className="w-11 h-11 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
-                <svg className="w-5.5 h-5.5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+          {/* Right Column: Clean, Minimal Professional Specification Cards (Diagram Free) */}
+          <div className="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[280px]">
+        
+
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-4.5 backdrop-blur-xl flex items-center gap-4 hover:bg-white/10 transition-all shadow-xl">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold">
+                <span className="font-mono text-xs font-black">h6</span>
               </div>
               <div>
-                <span className="block text-[10px] font-bold uppercase text-zinc-400 tracking-wider">LexusTec Engineering</span>
-                <span className="block text-xs font-black text-white">ISO 9001 Certified Quality</span>
+                <span className="block text-[9px] font-extrabold uppercase text-zinc-400 tracking-wider">Shank Tolerance</span>
+                <span className="block text-xs font-black text-white mt-0.5">h6 Precision Class</span>
               </div>
             </div>
 
-            {/* Animated Endmill Silhouette SVG */}
-            <div className="relative w-48 h-48 flex items-center justify-center">
-              <div className="absolute w-36 h-36 rounded-full bg-blue-500/10 blur-[40px] animate-pulse" />
-              <svg viewBox="0 0 120 120" className="w-40 h-40 relative z-10 drop-shadow-2xl" fill="none">
-                {/* Shank */}
-                <rect x="15" y="48" width="50" height="24" rx="2" fill="url(#hero-shank-grad)" stroke="#475569" strokeWidth="0.8" />
-                {/* Flute body */}
-                <rect x="65" y="44" width="38" height="32" rx={toolType === "ball-nose" ? "16" : "2"} fill="url(#hero-flute-grad)" stroke="#3b82f6" strokeWidth="0.6" strokeOpacity="0.5" />
-                {/* Helix lines */}
-                <path d="M70 44 C75 55, 75 65, 80 76" stroke="#60a5fa" strokeWidth="0.8" strokeOpacity="0.4" fill="none" />
-                <path d="M78 44 C83 55, 83 65, 88 76" stroke="#60a5fa" strokeWidth="0.8" strokeOpacity="0.4" fill="none" />
-                <path d="M86 44 C91 55, 91 65, 96 76" stroke="#60a5fa" strokeWidth="0.8" strokeOpacity="0.4" fill="none" />
-                {/* Dimension arrows (decorative) */}
-                <line x1="15" y1="85" x2="103" y2="85" stroke="#38bdf8" strokeWidth="0.6" markerEnd="url(#hero-arrow)" markerStart="url(#hero-arrow-s)" />
-                <text x="59" y="93" textAnchor="middle" fill="#38bdf8" fontSize="6" fontWeight="bold" fontFamily="monospace">L</text>
-                <line x1="65" y1="35" x2="103" y2="35" stroke="#38bdf8" strokeWidth="0.6" markerEnd="url(#hero-arrow)" markerStart="url(#hero-arrow-s)" />
-                <text x="84" y="32" textAnchor="middle" fill="#38bdf8" fontSize="6" fontWeight="bold" fontFamily="monospace">l</text>
-                <defs>
-                  <linearGradient id="hero-shank-grad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#6b7280" />
-                    <stop offset="50%" stopColor="#d1d5db" />
-                    <stop offset="100%" stopColor="#374151" />
-                  </linearGradient>
-                  <linearGradient id="hero-flute-grad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#4b5563" />
-                    <stop offset="30%" stopColor="#9ca3af" />
-                    <stop offset="70%" stopColor="#6b7280" />
-                    <stop offset="100%" stopColor="#1f2937" />
-                  </linearGradient>
-                  <marker id="hero-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto">
-                    <path d="M0 0 L10 5 L0 10z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="hero-arrow-s" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
-                    <path d="M10 0 L0 5 L10 10z" fill="#38bdf8" />
-                  </marker>
-                </defs>
-              </svg>
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-4.5 backdrop-blur-xl flex items-center gap-4 hover:bg-white/10 transition-all shadow-xl">
+              <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold">
+                <span className="font-mono text-xs font-black">Nano</span>
+              </div>
+              <div>
+                <span className="block text-[9px] font-extrabold uppercase text-zinc-400 tracking-wider">Coating Substrate</span>
+                <span className="block text-xs font-black text-white mt-0.5">AlTiN / TiAlN Multi-Layer</span>
+              </div>
             </div>
           </div>
 
@@ -530,457 +550,464 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
       {/* ── MAIN CONFIGURATOR WORKSPACE ── */}
       <div className="max-w-7xl mx-auto px-6 sm:px-12 md:px-24 -mt-20 md:-mt-28 relative z-20">
         
-        {/* Glassmorphic Configurator Panel */}
-        <div ref={configCardRef} id="tool-configurator" className="bg-zinc-100/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800/80 rounded-[2rem] p-6 md:p-8 flex flex-col gap-8">
+        {/* ── PREMIUM ADVANCED FILTER CARD (MATCHES INSERTS PAGE DESIGN EXACTLY) ── */}
+        <div className="w-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/50 dark:border-zinc-700/50 rounded-3xl p-6 md:p-8 shadow-2xl flex flex-col xl:flex-row gap-6 md:gap-8 relative z-20 mb-8 select-none">
           
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
-            
-            {/* LEFT FILTER SECTION */}
-            <div className="md:col-span-7 flex flex-col justify-between gap-6">
-              
-              {/* Filter 1: Series Selector (Cards) */}
-              <div>
-                <h3 className="text-xs font-extrabold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest mb-3.5 flex items-center gap-1.5">
-                  <span className="w-1.5 h-3 bg-primary rounded-full" />
-                  Select Tool Series
-                </h3>
-                <div className="grid grid-cols-3 gap-3">
-                  {(["Standard", "Long", "Extra Long"] as const).map((ser) => (
-                    <button
-                      key={ser}
-                      onClick={() => setSelectedSeries(ser)}
-                      className={`group flex flex-col items-center justify-center p-4 rounded-2xl border text-center transition-all cursor-pointer select-none ${
-                        selectedSeries === ser
-                          ? "bg-primary text-white border-primary font-bold scale-[1.02]"
-                          : "bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-750 text-charcoal dark:text-zinc-300 border-zinc-200/80 dark:border-zinc-800"
-                      }`}
-                    >
-                      <span className="text-sm font-black tracking-tight">{ser}</span>
-                      <span className={`text-[9px] mt-1 transition-opacity ${selectedSeries === ser ? "text-white/80" : "text-zinc-400 dark:text-zinc-500"}`}>
-                        {ser === "Standard" ? "General Profiling" : ser === "Long" ? "Deep Reach" : "Extra Deep Pocket"}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
+          {/* Column 1: Tool Series Selector */}
+          <div className="flex-1 border-b xl:border-b-0 xl:border-r border-zinc-200/50 dark:border-zinc-700/50 pb-6 xl:pb-0 xl:pr-8">
+            <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
+              Tool Series Classification
+            </span>
+            <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
+              {selectedSeries === "ALL" ? "All Tool Series" : `${selectedSeries} Series`}
+            </h4>
+            <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-4 h-3">
+              {selectedSeries === "ALL" ? "Showing all tool series formats" : selectedSeries === "Standard" ? "General Profiling & Milling" : selectedSeries === "Long" ? "Deep Reach Machining" : "Extra Deep Pocket Clearance"}
+            </p>
 
-              {/* Filter 2: Hardness & Flutes Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {/* Tool Hardness */}
-                <div>
-                  <h3 className="text-xs font-extrabold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest mb-3.5 flex items-center gap-1.5">
-                    <span className="w-1.5 h-3 bg-primary rounded-full" />
-                    Target Hardness (HRC)
-                  </h3>
-                  <div className="flex gap-2">
-                    {(["45 HRC", "55 HRC", "65 HRC"] as const).map((hrc) => {
-                      const active = selectedHardness === hrc;
-                      return (
-                        <button
-                          key={hrc}
-                          onClick={() => setSelectedHardness(hrc)}
-                          className={`flex-1 py-3 px-3 rounded-2xl border text-xs font-extrabold tracking-tight transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 select-none ${
-                            active
-                              ? `bg-white dark:bg-zinc-900 border-${hrc === "45 HRC" ? "emerald-500" : hrc === "55 HRC" ? "accent" : "rose-500"} text-${hrc === "45 HRC" ? "emerald-500" : hrc === "55 HRC" ? "accent" : "rose-500"} scale-[1.02] border-2`
-                              : "bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-750 text-charcoal dark:text-zinc-400 border-zinc-200/80 dark:border-zinc-800"
-                          }`}
-                        >
-                          <span>{hrc} Rated</span>
-                          <span className={`text-[8px] font-medium opacity-75 ${active ? "" : "text-zinc-400"}`}>
-                            {hrc === "45 HRC" ? "Medium Steels" : hrc === "55 HRC" ? "Alloy/Alum" : "Hard Steels"}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Flute count */}
-                <div>
-                  <h3 className="text-xs font-extrabold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest mb-3.5 flex items-center gap-1.5">
-                    <span className="w-1.5 h-3 bg-primary rounded-full" />
-                    Number of Flutes
-                  </h3>
-                  <div className="flex gap-2">
-                    {([2, 3, 4] as const).map((fl) => {
-                      const fluteStr = `${fl}F` as "2F" | "3F" | "4F";
-                      const active = selectedFlutes === fluteStr;
-                      return (
-                        <button
-                          key={fluteStr}
-                          onClick={() => setSelectedFlutes(fluteStr)}
-                          className={`flex-1 py-2.5 px-3 rounded-2xl border text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-2 group select-none ${
-                            active
-                              ? "bg-charcoal dark:bg-white text-white dark:text-zinc-900 border-charcoal dark:border-white scale-[1.02]"
-                              : "bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-750 text-charcoal dark:text-zinc-400 border-zinc-200/80 dark:border-zinc-800"
-                          }`}
-                        >
-                          {renderFluteIcon(fl)}
-                          <span>{fluteStr}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-
-              {/* Filter 3: Size Selection Grid */}
-              <div>
-                <h3 className="text-xs font-extrabold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest mb-3 flex items-center gap-1.5">
-                  <span className="w-1.5 h-3 bg-primary rounded-full" />
-                  Cutting Diameter (Ø)
-                </h3>
-                <div className="grid grid-cols-4 sm:grid-cols-7 gap-2.5 mt-3.5">
-                  {sizes.map((sz) => (
-                    <button
-                      key={sz}
-                      onClick={() => setSelectedSize(sz)}
-                      className={`py-3 rounded-2xl border text-xs font-black transition-all cursor-pointer flex flex-col items-center justify-center select-none ${
-                        selectedSize === sz
-                          ? "bg-primary border-primary text-white scale-[1.04]"
-                          : "bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-750 text-charcoal dark:text-zinc-400 border-zinc-200/80 dark:border-zinc-800"
-                      }`}
-                    >
-                      <span className={`text-[8px] font-bold ${selectedSize === sz ? "text-white/80" : "text-zinc-400"}`}>DIA</span>
-                      <span className="text-sm mt-0.5">{sz}mm</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
+            <div className="flex items-center gap-2 flex-wrap">
+              {(["ALL", "Standard", "Long", "Extra Long"] as const).map((ser) => (
+                <button
+                  key={ser}
+                  onClick={() => setSelectedSeries(ser)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    selectedSeries === ser
+                      ? "bg-[#0B65C6] text-white shadow-md shadow-[#0B65C6]/30 scale-105"
+                      : "bg-zinc-100 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200/60 dark:border-zinc-700/50"
+                  }`}
+                >
+                  {ser}
+                </button>
+              ))}
             </div>
-
-            {/* RIGHT PRODUCT DISPLAY SECTION (INSPECTION BAY) */}
-            <div className="md:col-span-5 flex flex-col h-full">
-              <div className={`flex-1 rounded-[2rem] border bg-white dark:bg-zinc-900 p-5 flex flex-col justify-between items-center transition-all duration-500 relative overflow-hidden min-h-[380px] border-zinc-200/80 dark:border-zinc-800`}>
-                
-                {/* Colored accent bar at top */}
-                <div
-                  className="absolute top-0 left-0 right-0 h-[3px] z-20"
-                  style={{ background: `linear-gradient(90deg, transparent, ${currentTheme.hex}, transparent)` }}
-                />
-
-                {/* Subtle grid overlay */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000005_1px,transparent_1px),linear-gradient(to_bottom,#00000005_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
-
-                {/* Top bar: badges + view toggle */}
-                <div className="w-full flex items-center justify-between z-30 select-none">
-                  <div className="flex gap-1.5">
-                    <span className={`text-[8px] font-black uppercase px-2 py-1 rounded-md border ${currentTheme.bg} ${currentTheme.text} border-${selectedHardness === "45 HRC" ? "emerald-500/20" : selectedHardness === "55 HRC" ? "amber-500/20" : "rose-500/20"}`}>
-                      {selectedHardness}
-                    </span>
-                    <span className="text-[8px] font-black uppercase px-2 py-1 rounded-md border bg-zinc-50 dark:bg-zinc-800 text-charcoal dark:text-zinc-300 border-zinc-200/80 dark:border-zinc-700">
-                      {selectedFlutes}
-                    </span>
-                    <span className="text-[8px] font-black uppercase px-2 py-1 rounded-md border bg-zinc-50 dark:bg-zinc-800 text-charcoal dark:text-zinc-300 border-zinc-200/80 dark:border-zinc-700">
-                      Ø{selectedSize}mm
-                    </span>
-                  </div>
-                  <div className="flex bg-zinc-50 dark:bg-zinc-800 rounded-lg p-0.5 border border-zinc-200/80 dark:border-zinc-700">
-                    <button
-                      onClick={() => setActiveView("photo")}
-                      className={`flex items-center gap-1 px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-wider transition-colors cursor-pointer ${
-                        activeView === "photo"
-                          ? "bg-primary text-white"
-                          : "text-zinc-500 hover:text-charcoal dark:hover:text-zinc-200"
-                      }`}
-                    >
-                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                      </svg>
-                      PHOTO
-                    </button>
-                    <button
-                      onClick={() => setActiveView("blueprint")}
-                      className={`flex items-center gap-1 px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-wider transition-colors cursor-pointer ${
-                        activeView === "blueprint"
-                          ? "bg-primary text-white"
-                          : "text-zinc-500 hover:text-charcoal dark:hover:text-zinc-200"
-                      }`}
-                    >
-                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 01.553-.894L9 2m0 18l6-3m-6 3V2m6 15l5.447 2.724A1 1 0 0022 18.828V8.056a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 2" />
-                      </svg>
-                      BLUEPRINT
-                    </button>
-                  </div>
-                </div>
-
-                {/* VISUAL VIEWER WINDOW */}
-                <div className="flex-1 w-full flex flex-col items-center justify-center mt-3 relative select-none">
-                  {/* Decorative glow backing */}
-                  <div
-                    className="absolute w-32 h-32 rounded-full blur-[50px] opacity-[0.08] pointer-events-none"
-                    style={{ backgroundColor: currentTheme.hex }}
-                  />
-
-                  {activeView === "photo" ? (
-                    /* ── PHOTO VIEW ── */
-                    <div className="w-full flex flex-col items-center justify-center">
-                      <div
-                        className="relative w-full max-w-[240px] h-[190px] flex items-center justify-center overflow-hidden rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 cursor-zoom-in"
-                        onMouseMove={handleMouseMove}
-                        onMouseEnter={() => setIsZooming(true)}
-                        onMouseLeave={() => setIsZooming(false)}
-                      >
-                        <Image
-                          src={currentTool.imagePaths[activePhotoIndex] || currentTool.imagePaths[0]}
-                          alt={currentTool.name}
-                          width={180}
-                          height={180}
-                          unoptimized
-                          className="object-contain transition-transform duration-250 ease-out"
-                          style={{
-                            transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
-                            transform: isZooming ? "scale(1.8)" : "scale(1)",
-                          }}
-                        />
-                      </div>
-                      
-                      {/* Photo Thumbnails if multiple images exist (Long series) */}
-                      {currentTool.imagePaths.length > 1 && (
-                        <div className="flex justify-center gap-2 mt-3 z-20">
-                          {currentTool.imagePaths.map((path, idx) => (
-                            <button
-                              key={idx}
-                              onClick={() => setActivePhotoIndex(idx)}
-                              className={`w-9 h-9 rounded-lg overflow-hidden border-2 transition-all p-0.5 bg-white dark:bg-zinc-900 cursor-pointer ${
-                                activePhotoIndex === idx
-                                  ? "border-primary scale-105"
-                                  : "border-zinc-200 dark:border-zinc-700 hover:border-zinc-400 dark:hover:border-zinc-500 opacity-60 hover:opacity-100"
-                              }`}
-                            >
-                              <Image
-                                src={path}
-                                alt="Thumbnail"
-                                width={36}
-                                height={36}
-                                unoptimized
-                                className="object-contain w-full h-full"
-                              />
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    /* ── DYNAMIC SVG BLUEPRINT VIEW ── */
-                    <div className="w-full flex justify-center items-center h-[200px] relative">
-                      <svg width="100%" height="200" viewBox="0 0 440 220" className="text-zinc-500 dark:text-zinc-300">
-                        <defs>
-                          {/* Engineering Drawing Grid */}
-                          <pattern id="blueprint-grid" width="18" height="18" patternUnits="userSpaceOnUse">
-                            <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(0,0,0,0.06)" strokeWidth="0.5" className="dark:stroke-[rgba(255,255,255,0.04)]" />
-                          </pattern>
-                          <marker id="arrow-start" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                            <path d="M 10 0 L 0 5 L 10 10 z" fill="#1294D2" />
-                          </marker>
-                          <marker id="arrow-end" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1294D2" />
-                          </marker>
-                          
-                          {/* Carbide Tool Texture Gradient */}
-                          <linearGradient id="carbide-body" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#4b5563" />
-                            <stop offset="25%" stopColor="#6b7280" />
-                            <stop offset="50%" stopColor="#d1d5db" />
-                            <stop offset="75%" stopColor="#4b5563" />
-                            <stop offset="100%" stopColor="#1f2937" />
-                          </linearGradient>
-                          <clipPath id="tool-clip">
-                            <path d={activeToolPath} />
-                          </clipPath>
-                        </defs>
-                        
-                        {/* Grid Backing */}
-                        <rect width="100%" height="100%" fill="url(#blueprint-grid)" className="rounded-xl" />
-
-                        {/* Outer Glow for coating */}
-                        {hoveredDimension === "coating" && (
-                          <path
-                            d={activeToolPath}
-                            fill="none"
-                            stroke={currentTheme.hex}
-                            strokeWidth="6"
-                            className="opacity-40 blur-[4px] transition-all duration-300"
-                          />
-                        )}
-
-                        {/* Tool Draw */}
-                        <path
-                          d={activeToolPath}
-                          fill="url(#carbide-body)"
-                          stroke={getDimStyle("body").stroke}
-                          strokeWidth={hoveredDimension === "tolerance" || hoveredDimension === "coating" ? 2.2 : 1.2}
-                          className="transition-all duration-300"
-                        />
-
-                        {/* Dynamic Helix Lines */}
-                        {renderHelixLines()}
-
-                        {/* Dimension Lines (Interactive) */}
-                        
-                        {/* 1. Overall Length (L) */}
-                        <g
-                          onMouseEnter={() => setHoveredDimension("L")}
-                          onMouseLeave={() => setHoveredDimension(null)}
-                          className="cursor-pointer group"
-                        >
-                          <line
-                            x1={xStart + 5}
-                            y1={175}
-                            x2={xEnd - 5}
-                            y2={175}
-                            markerStart="url(#arrow-start)"
-                            markerEnd="url(#arrow-end)"
-                            style={getDimStyle("L")}
-                            className="transition-all duration-300"
-                          />
-                          <line x1={xStart} y1={yBottom + 5} x2={xStart} y2={185} stroke="#1294D2" strokeWidth={0.8} strokeDasharray="3,3" className="opacity-40" />
-                          <line x1={xEnd} y1={yBottom + 5} x2={xEnd} y2={185} stroke="#1294D2" strokeWidth={0.8} strokeDasharray="3,3" className="opacity-40" />
-                          <text x={(xStart + xEnd) / 2} y={193} textAnchor="middle" style={getDimStyle("L")} className="text-[10px] font-black fill-current tracking-wide font-mono transition-all duration-300">
-                            L = {specs.L}
-                          </text>
-                        </g>
-
-                        {/* 2. Flute Length (l) */}
-                        <g
-                          onMouseEnter={() => setHoveredDimension("l")}
-                          onMouseLeave={() => setHoveredDimension(null)}
-                          className="cursor-pointer group"
-                        >
-                          <line
-                            x1={xFluteStart + 5}
-                            y1={45}
-                            x2={xEnd - 5}
-                            y2={45}
-                            markerStart="url(#arrow-start)"
-                            markerEnd="url(#arrow-end)"
-                            style={getDimStyle("l")}
-                            className="transition-all duration-300"
-                          />
-                          <line x1={xFluteStart} y1={yTop - 5} x2={xFluteStart} y2={35} stroke="#1294D2" strokeWidth={0.8} strokeDasharray="3,3" className="opacity-40" />
-                          <line x1={xEnd} y1={yTop - 5} x2={xEnd} y2={35} stroke="#1294D2" strokeWidth={0.8} strokeDasharray="3,3" className="opacity-40" />
-                          <text x={(xFluteStart + xEnd) / 2} y={35} textAnchor="middle" style={getDimStyle("l")} className="text-[10px] font-black fill-current tracking-wide font-mono transition-all duration-300">
-                            l = {specs.l}
-                          </text>
-                        </g>
-
-                        {/* 3. Cutting Diameter (D) */}
-                        <g
-                          onMouseEnter={() => setHoveredDimension("D")}
-                          onMouseLeave={() => setHoveredDimension(null)}
-                          className="cursor-pointer group"
-                        >
-                          <line
-                            x1={xEnd + 25}
-                            y1={yTop + 5}
-                            x2={xEnd + 25}
-                            y2={yBottom - 5}
-                            markerStart="url(#arrow-start)"
-                            markerEnd="url(#arrow-end)"
-                            style={getDimStyle("D")}
-                            className="transition-all duration-300"
-                          />
-                          <line x1={xEnd + 5} y1={yTop} x2={xEnd + 30} y2={yTop} stroke="#1294D2" strokeWidth={0.8} strokeDasharray="3,3" className="opacity-40" />
-                          <line x1={xEnd + 5} y1={yBottom} x2={xEnd + 30} y2={yBottom} stroke="#1294D2" strokeWidth={0.8} strokeDasharray="3,3" className="opacity-40" />
-                          <text x={xEnd + 34} y={yCenter + 3} textAnchor="start" style={getDimStyle("D")} className="text-[10px] font-black fill-current tracking-wide font-mono transition-all duration-300">
-                            D = {specs.D}
-                          </text>
-                        </g>
-
-                        {/* 4. Shank Diameter (d) */}
-                        <g
-                          onMouseEnter={() => setHoveredDimension("d")}
-                          onMouseLeave={() => setHoveredDimension(null)}
-                          className="cursor-pointer group"
-                        >
-                          <line
-                            x1={xStart - 25}
-                            y1={yTop + 5}
-                            x2={xStart - 25}
-                            y2={yBottom - 5}
-                            markerStart="url(#arrow-start)"
-                            markerEnd="url(#arrow-end)"
-                            style={getDimStyle("d")}
-                            className="transition-all duration-300"
-                          />
-                          <line x1={xStart - 5} y1={yTop} x2={xStart - 30} y2={yTop} stroke="#1294D2" strokeWidth={0.8} strokeDasharray="3,3" className="opacity-40" />
-                          <line x1={xStart - 5} y1={yBottom} x2={xStart - 30} y2={yBottom} stroke="#1294D2" strokeWidth={0.8} strokeDasharray="3,3" className="opacity-40" />
-                          <text x={xStart - 34} y={yCenter + 3} textAnchor="end" style={getDimStyle("d")} className="text-[10px] font-black fill-current tracking-wide font-mono transition-all duration-300">
-                            d = {specs.d}
-                          </text>
-                        </g>
-
-                        {/* 5. Helix Angle */}
-                        <g
-                          onMouseEnter={() => setHoveredDimension("helix")}
-                          onMouseLeave={() => setHoveredDimension(null)}
-                          className="cursor-pointer group"
-                        >
-                          <path
-                            d={`M ${xFluteStart + 20} ${yTop} A 18 18 0 0 1 ${xFluteStart + 36} ${yTop + 12}`}
-                            fill="none"
-                            style={getDimStyle("helix")}
-                            className="transition-all duration-300"
-                          />
-                          <text x={xFluteStart + 42} y={yTop + 10} textAnchor="start" style={getDimStyle("helix")} className="text-[9px] font-black fill-current tracking-wide font-mono transition-all duration-300">
-                            {specs.helix} Helix
-                          </text>
-                        </g>
-                      </svg>
-                    </div>
-                  )}
-                </div>
-
-                {/* Product Info & CTA Section */}
-                <div className="w-full mt-4 text-center z-10 select-none">
-                  {/* SKU mono label */}
-                  <span className="text-[9px] font-bold text-zinc-400 tracking-widest font-mono block mb-1">
-                    SKU: {currentTool.id}
-                  </span>
-                  <h2 className="text-base md:text-lg font-black tracking-tight text-charcoal dark:text-white leading-tight">
-                    {currentTool.name}
-                  </h2>
-                  <div className="flex items-center justify-center gap-2 mt-2 flex-wrap">
-                    <span className="text-[9px] font-bold text-zinc-500 bg-zinc-50 dark:bg-zinc-800 px-3 py-1 rounded-full border border-zinc-200/80 dark:border-zinc-700">
-                      {selectedSeries} Series
-                    </span>
-                    <span className="text-[9px] font-bold text-zinc-500 bg-zinc-50 dark:bg-zinc-800 px-3 py-1 rounded-full border border-zinc-200/80 dark:border-zinc-700">
-                      {selectedFlutes}
-                    </span>
-                    <span className="text-[9px] font-bold text-zinc-500 bg-zinc-50 dark:bg-zinc-800 px-3 py-1 rounded-full border border-zinc-200/80 dark:border-zinc-700">
-                      {specs.tolerance} Tolerance
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 mt-5">
-                    <button
-                      onClick={() => setSelectedProduct(currentTool)}
-                      className="bg-charcoal hover:bg-zinc-800 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-white font-extrabold text-xs py-3 rounded-2xl transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-[0.98]"
-                    >
-                      <i className="ri-file-list-3-line text-sm" />
-                      Tech Specs
-                    </button>
-                    
-                    <a
-                      href={`/contact?subject=RFQ for Solid Carbide ${toolType === "endmill" ? "End Mill" : "Ball Nose"} - ${currentTool.id}&message=Please quote me for ${currentTool.name} (SKU: ${currentTool.id}). Qty: `}
-                      className="bg-primary hover:bg-primary/90 text-white font-extrabold text-xs py-3 rounded-2xl transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-[0.98]"
-                    >
-                      <i className="ri-add-line text-sm" />
-                      Request RFQ
-                    </a>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
           </div>
 
+          {/* Column 2: Hardness & Flutes Row */}
+          <div className="flex-1 border-b xl:border-b-0 xl:border-r border-zinc-200/50 dark:border-zinc-700/50 pb-6 xl:pb-0 xl:px-8">
+            <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
+              Target Hardness & Flute Spec
+            </span>
+            <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
+              {selectedHardness === "ALL" ? "All Hardness" : selectedHardness} • {selectedFlutes === "ALL" ? "All Flutes" : selectedFlutes}
+            </h4>
+            <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-4 h-3">
+              Hardness rating and flute configuration
+            </p>
+
+            <div className="flex items-center gap-2 flex-wrap">
+              {(["ALL", "55 HRC", "65 HRC"] as const).map((hrc) => (
+                <button
+                  key={hrc}
+                  onClick={() => setSelectedHardness(hrc)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                    selectedHardness === hrc
+                      ? "bg-amber-500 text-white shadow-md scale-105"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700"
+                  }`}
+                >
+                  {hrc}
+                </button>
+              ))}
+
+              <div className="w-px h-6 bg-zinc-200 dark:bg-zinc-700 mx-1" />
+
+              {(["ALL", "2F", "4F"] as const).map((fl) => (
+                <button
+                  key={fl}
+                  onClick={() => setSelectedFlutes(fl)}
+                  className={`px-3 py-2 rounded-xl text-xs font-black transition-all flex items-center justify-center cursor-pointer ${
+                    selectedFlutes === fl
+                      ? "bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-md scale-105"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700"
+                  }`}
+                >
+                  {fl}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 3: Cutting Diameter Matrix (Ø) */}
+          <div className="flex-1 xl:pl-8 flex flex-col justify-between">
+            <div>
+              <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
+                Cutting Diameter Matrix (Ø)
+              </span>
+              <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
+                {selectedSize === "ALL" ? "All Diameters" : `Ø${selectedSize} mm`}
+              </h4>
+              <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-3">
+                Select tool size or enter custom Ø below
+              </p>
+
+              {/* Preset Matrix Buttons */}
+              <div className="flex items-center gap-1.5 flex-wrap mb-3">
+                <button
+                  onClick={() => setSelectedSize("ALL")}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-black transition-all flex items-center justify-center cursor-pointer ${
+                    selectedSize === "ALL"
+                      ? "bg-[#0B65C6] text-white scale-105 shadow-md shadow-[#0B65C6]/30 font-extrabold"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 hover:border-blue-400"
+                  }`}
+                >
+                  ALL
+                </button>
+                {sizes.map((sz) => (
+                  <button
+                    key={sz}
+                    onClick={() => setSelectedSize(sz)}
+                    className={`h-8 px-2 rounded-lg text-xs font-mono font-black transition-all flex items-center justify-center cursor-pointer ${
+                      selectedSize === sz
+                        ? "bg-[#0B65C6] text-white scale-110 shadow-md shadow-[#0B65C6]/30 font-extrabold"
+                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 hover:border-blue-400"
+                    }`}
+                  >
+                    {sz}
+                  </button>
+                ))}
+              </div>
+
+              {/* Manual Diameter Input Field (Visible below options) */}
+              <div className="pt-2.5 border-t border-zinc-200/60 dark:border-zinc-800 flex items-center gap-2.5">
+                <span className="text-[10px] font-extrabold text-zinc-500 dark:text-zinc-400 shrink-0">Or Enter Custom Ø:</span>
+                <div className="relative flex-1 max-w-[160px]">
+                  <input
+                    type="number"
+                    step="0.5"
+                    min="1"
+                    max="20"
+                    placeholder="e.g. 3.5 or 6"
+                    value={selectedSize === "ALL" ? "" : selectedSize}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      if (val === "") {
+                        setSelectedSize("ALL");
+                      } else {
+                        const num = parseFloat(val);
+                        if (!isNaN(num)) setSelectedSize(num);
+                      }
+                    }}
+                    className="w-full pl-3 pr-8 py-1.5 text-xs font-sans font-extrabold bg-zinc-100 dark:bg-zinc-800/80 text-charcoal dark:text-white border border-zinc-300 dark:border-zinc-700 rounded-xl focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-zinc-400 placeholder:text-[10px]"
+                  />
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-sans font-extrabold text-zinc-400 pointer-events-none">mm</span>
+                </div>
+                {selectedSize !== "ALL" && (
+                  <button
+                    onClick={() => setSelectedSize("ALL")}
+                    className="text-[10px] font-extrabold text-rose-500 hover:underline cursor-pointer"
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* ── ENGINEERING DATA & CNC CONSOLE ── */}
+        {/* ── FLOATING SEARCH & EXPLORE BRIDGE SECTION (MATCHES REFERENCE DESIGN) ── */}
+        <div className="relative -mt-7 mb-10 flex flex-col items-center justify-center z-30 select-none">
+          {/* Floating Search Pill Button */}
+          <button
+            onClick={() => {
+              const tableElem = document.getElementById("specifications-table");
+              if (tableElem) {
+                tableElem.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }}
+            className="group inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#0B65C6] via-[#1294D2] to-[#0091FF] hover:from-[#0954A5] hover:to-[#0B65C6] text-white font-black text-xs uppercase tracking-[0.2em] px-9 py-3.5 rounded-full shadow-xl shadow-[#0B65C6]/35 border-2 border-white dark:border-zinc-900 transition-all duration-300 active:scale-95 hover:scale-105 cursor-pointer"
+          >
+            <i className="ri-search-2-line text-sm transition-transform group-hover:scale-110" />
+            <span>SEARCH CATALOG</span>
+            <i className="ri-arrow-down-line text-sm transition-transform group-hover:translate-y-0.5" />
+          </button>
+
+          {/* Double Chevron "Explore More" Indicator */}
+          <div className="flex items-center gap-2 mt-3 text-[10px] font-black uppercase text-zinc-500 dark:text-zinc-400 tracking-widest animate-bounce">
+            <i className="ri-arrow-down-double-line text-primary text-xs" />
+            <span>Explore Specifications</span>
+            <i className="ri-arrow-down-double-line text-primary text-xs" />
+          </div>
+
+          {/* Quick Info Ribbon Bar with Direct Contact Navigation */}
+          <div className="mt-4 max-w-5xl w-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-2.5 px-5 shadow-lg flex items-center justify-between flex-wrap gap-3">
+            <a
+              href="/contact?subject=Ready Stock Availability Inquiry"
+              className="text-[10px] font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <i className="ri-flashlight-line text-amber-500 text-xs" />
+              Ready Stock Dispatch
+            </a>
+            <span className="text-zinc-300 dark:text-zinc-700 font-light">•</span>
+            <a
+              href="/contact?subject=Request Official 2026 Price List PDF"
+              className="text-[10px] font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <i className="ri-file-list-3-line text-primary text-xs" />
+              Official 2026 Price List
+            </a>
+            <span className="text-zinc-300 dark:text-zinc-700 font-light">•</span>
+            <a
+              href="/contact?subject=Purchase Order Submission via Email or WhatsApp"
+              className="text-[10px] font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-emerald-500 transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <i className="ri-whatsapp-line text-emerald-500 text-xs" />
+              PO via Email / WhatsApp
+            </a>
+            <span className="text-zinc-300 dark:text-zinc-700 font-light">•</span>
+            <a
+              href="/contact?subject=Bulk Purchase Order Quote (Min Order ₹50k)"
+              className="text-[10px] font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <i className="ri-truck-line text-blue-500 text-xs" />
+              Min Order: ₹50,000
+            </a>
+            <span className="text-zinc-300 dark:text-zinc-700 font-light">•</span>
+            <a
+              href="/contact?subject=General Inquiry & Order Request"
+              className="inline-flex items-center gap-1 text-[10px] font-black uppercase text-white bg-primary hover:bg-primary/90 px-3 py-1 rounded-lg transition-all duration-200 hover:scale-105 active:scale-95 shadow-sm cursor-pointer"
+            >
+              <i className="ri-mail-send-line text-xs" />
+              Contact Page
+              <i className="ri-arrow-right-s-line text-xs" />
+            </a>
+          </div>
+        </div>
+
+        {/* ── PREMIUM FULL SPECIFICATIONS TABLE ── */}
+        <div id="specifications-table" className="mt-6 rounded-2xl overflow-hidden border border-zinc-200/60 dark:border-zinc-800/60 bg-white dark:bg-charcoal/30">
+          
+          {/* Mini Hero Header with Sleek Metallic Background */}
+          <div className="relative overflow-hidden h-[110px] md:h-[135px] flex items-end select-none bg-gradient-to-r from-zinc-950 via-charcoal to-zinc-900 border-b border-zinc-800">
+            {/* Background pattern & accent glow */}
+            <div className="absolute inset-0 z-0">
+              <div className="absolute inset-0 bg-[radial-gradient(#1294D2_1px,transparent_1px)] [background-size:16px_16px] opacity-10" />
+              <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+            </div>
+
+            {/* Content overlay */}
+            <div className="relative z-20 w-full px-6 md:px-8 pb-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2.5 mb-1.5">
+                  <div className="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center border border-primary/30">
+                    <i className="ri-list-settings-line text-primary text-xs" />
+                  </div>
+                  <span className="text-[9px] font-black uppercase tracking-[0.25em] text-primary">Full Product Specifications</span>
+                </div>
+                <h3 className="text-lg md:text-xl font-black text-white tracking-tight leading-tight">
+                  {selectedSeries === "ALL" ? "All Series" : `${selectedSeries} Series`} — {toolType === "endmill" ? "Solid Carbide End Mills" : "Solid Carbide Ball Noses"}
+                </h3>
+                <p className="text-[10px] text-zinc-400 font-medium mt-0.5">
+                  {solidCarbideData.length} catalog items • {selectedHardness === "ALL" ? "55 HRC & 65 HRC Grades" : selectedHardness} • {selectedFlutes === "ALL" ? "2F & 4F Flutes" : selectedFlutes}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="text-[9px] font-black uppercase bg-white/10 text-white border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md flex items-center gap-1.5">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                  </span>
+                  {solidCarbideData.length} Items Available
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Top accent gradient bar */}
+          <div className="h-[3px] w-full bg-gradient-to-r from-primary via-primary/60 to-accent" />
+
+          {/* Premium Table */}
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse select-none">
+              <thead>
+                <tr className="bg-charcoal dark:bg-zinc-900">
+                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400 w-10 text-center">
+                    <span className="flex items-center justify-center gap-1"><i className="ri-hashtag text-primary/60 text-[9px]" />S.No</span>
+                  </th>
+                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
+                    <span className="flex items-center gap-1.5"><i className="ri-focus-3-line text-primary/60 text-[9px]" />Dia (mm)</span>
+                  </th>
+                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
+                    <span className="flex items-center gap-1.5"><i className="ri-bar-chart-2-line text-primary/60 text-[9px]" />Flutes</span>
+                  </th>
+                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
+                    <span className="flex items-center gap-1.5"><i className="ri-ruler-line text-primary/60 text-[9px]" />Shank Dia</span>
+                  </th>
+                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
+                    <span className="flex items-center gap-1.5"><i className="ri-expand-width-line text-primary/60 text-[9px]" />Overall Length</span>
+                  </th>
+
+                  {/* Hardness Price Columns based on Filter */}
+                  {(selectedHardness === "ALL" || selectedHardness === "55 HRC") && (
+                    <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
+                      <span className="flex items-center gap-1.5"><i className="ri-money-rupee-circle-line text-emerald-500 text-[9px]" />Price 55 HRC</span>
+                    </th>
+                  )}
+                  {(selectedHardness === "ALL" || selectedHardness === "65 HRC") && (
+                    <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
+                      <span className="flex items-center gap-1.5"><i className="ri-money-rupee-circle-line text-emerald-500 text-[9px]" />Price 65 HRC</span>
+                    </th>
+                  )}
+
+                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400 text-right">Quote</th>
+                </tr>
+              </thead>
+              <tbody>
+                {solidCarbideData
+                  .filter((item) => {
+                    if (selectedSize !== "ALL" && item.dia !== selectedSize) return false;
+                    if (selectedSeries === "Standard" && item.oal > 60) return false;
+                    if (selectedSeries === "Long" && (item.oal < 75 || item.oal > 100)) return false;
+                    if (selectedSeries === "Extra Long" && item.oal < 150) return false;
+
+                    const p55 = toolType === "endmill" ? item.price55Endmill : item.price55Ball;
+                    const p65 = toolType === "endmill" ? item.price65Endmill : item.price65Ball;
+                    if (!p55 && !p65) return false;
+
+                    return true;
+                  })
+                  .map((item, rowIdx) => {
+                    const p55 = toolType === "endmill" ? item.price55Endmill : item.price55Ball;
+                    const p65 = toolType === "endmill" ? item.price65Endmill : item.price65Ball;
+
+                    const rowSKU = `${toolType === "endmill" ? "EM" : "BN"}-${item.dia}-${item.oal}-${activeFlutes}`;
+
+                    return (
+                      <tr
+                        key={`${item.dia}-${item.fluteLength}-${item.oal}-${rowIdx}`}
+                        className={`transition-all duration-200 group border-b border-zinc-100 dark:border-zinc-800/40 last:border-b-0 ${
+                          rowIdx % 2 === 0 ? 'bg-white dark:bg-transparent' : 'bg-zinc-50/70 dark:bg-white/[0.02]'
+                        } hover:bg-primary/[0.03] dark:hover:bg-primary/[0.04]`}
+                      >
+                        <td className="py-3.5 px-5 text-center">
+                          <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg text-[10px] font-black bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+                            {String(rowIdx + 1).padStart(2, '0')}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-5">
+                          <span className="text-[13px] font-black tracking-tight text-charcoal dark:text-white">Ø{item.dia} mm</span>
+                        </td>
+                        <td className="py-3.5 px-5">
+                          <span className="text-[11px] font-extrabold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md">{activeFlutes}</span>
+                        </td>
+                        <td className="py-3.5 px-5">
+                          <span className="text-[12px] font-bold text-zinc-500 dark:text-zinc-400">Ø{item.shank}.0 mm</span>
+                        </td>
+                        <td className="py-3.5 px-5">
+                          <span className="text-[13px] font-extrabold text-charcoal dark:text-white">{item.oal} mm</span>
+                        </td>
+
+                        {(selectedHardness === "ALL" || selectedHardness === "55 HRC") && (
+                          <td className="py-3.5 px-5">
+                            {p55 ? (
+                              <span className="text-base font-sans font-black text-black dark:text-white tracking-tight">
+                                ₹{p55.toLocaleString()}
+                              </span>
+                            ) : (
+                              <span className="text-sm text-zinc-400 font-sans">—</span>
+                            )}
+                          </td>
+                        )}
+                        {(selectedHardness === "ALL" || selectedHardness === "65 HRC") && (
+                          <td className="py-3.5 px-5">
+                            {p65 ? (
+                              <span className="text-base font-sans font-black text-black dark:text-white tracking-tight">
+                                ₹{p65.toLocaleString()}
+                              </span>
+                            ) : (
+                              <span className="text-sm text-zinc-400 font-sans">—</span>
+                            )}
+                          </td>
+                        )}
+
+                        <td className="py-3.5 px-5 text-right">
+                          <div className="flex items-center justify-end">
+                            <a
+                              href={`/contact?subject=RFQ request for ${rowSKU}&message=Requesting price quote for solid carbide cutter SKU: ${rowSKU}. Qty: `}
+                              className="inline-flex items-center gap-1 bg-gradient-to-r from-primary to-primary/85 hover:from-primary/90 hover:to-primary text-white font-black text-[10px] px-3.5 py-1.5 rounded-xl cursor-pointer transition-all duration-200 active:scale-95 hover:-translate-y-0.5 uppercase tracking-wider"
+                            >
+                              <i className="ri-mail-send-line text-[10px]" />
+                              Quote
+                            </a>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+              </tbody>
+            </table>
+          </div>
+          
+          {/* Premium Table footer */}
+          <div className="px-5 py-3 bg-zinc-50/80 dark:bg-zinc-900/40 border-t border-zinc-200/50 dark:border-zinc-800/50 flex items-center justify-between select-none">
+            <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-widest flex items-center gap-1.5">
+              <i className="ri-shield-check-line text-primary/50 text-[10px]" />
+              {solidCarbideData.length} catalog items • {selectedSeries} • {selectedFlutes} • {selectedHardness}
+            </span>
+            <a
+              href={`/contact?subject=Bulk RFQ for ${selectedSeries} Series ${toolType === "endmill" ? "End Mills" : "Ball Noses"}&message=Requesting bulk pricing for all ${sizes.length} sizes in ${selectedSeries} series, ${selectedHardness} rated, ${selectedFlutes}. `}
+              className="text-[9px] font-black text-primary hover:text-primary/80 hover:underline flex items-center gap-1 cursor-pointer transition-colors"
+            >
+              <i className="ri-add-circle-line text-[10px]" />
+              Request Bulk RFQ for All Sizes
+            </a>
+          </div>
+        </div>
+
+        {/* ── OFFICIAL COMMERCIAL TERMS & ORDERING INFORMATION ── */}
+        <div className="mt-6 p-5 rounded-2xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800 shadow-xl">
+          <div className="flex items-center justify-between gap-3 mb-3 select-none pb-2 border-b border-zinc-100 dark:border-zinc-800/80">
+            <div className="flex items-center gap-2">
+              <div className="w-6 h-6 rounded-lg bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
+                <i className="ri-file-shield-2-line text-amber-500 text-xs" />
+              </div>
+              <span className="text-xs font-black text-charcoal dark:text-white uppercase tracking-wider">
+                Official Commercial Terms & Price List Conditions (2026)
+              </span>
+            </div>
+            <span className="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
+              Verified Stock Sheet
+            </span>
+          </div>
+          
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 select-none">
+            <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
+              <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Minimum Order</span>
+              <span className="text-sm font-sans font-black text-charcoal dark:text-white block">₹50,000</span>
+              <span className="text-[9px] font-bold text-amber-600 dark:text-amber-400 block mt-0.5">Ready Stock</span>
+            </div>
+            
+            <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
+              <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Purchase Order</span>
+              <span className="text-xs font-black text-charcoal dark:text-white block">Accepted via</span>
+              <span className="text-[10px] font-bold text-primary block mt-0.5">Email or WhatsApp</span>
+            </div>
+
+            <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
+              <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Freight & GST</span>
+              <span className="text-xs font-black text-amber-600 dark:text-amber-400 block">Freight: Extra</span>
+              <span className="text-[10px] font-extrabold text-rose-500 block mt-0.5">GST: Extra</span>
+            </div>
+
+            <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
+              <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Price List</span>
+              <span className="text-xs font-black text-charcoal dark:text-white block">Edition 2026</span>
+              <span className="text-[9px] font-bold text-zinc-400 block mt-0.5">Official Sheet</span>
+            </div>
+
+            <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
+              <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Effective From</span>
+              <span className="text-xs font-sans font-black text-charcoal dark:text-white block">01-03-2026</span>
+              <span className="text-[9px] font-bold text-zinc-400 block mt-0.5">Active Rate</span>
+            </div>
+
+            <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
+              <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Valid Upto</span>
+              <span className="text-xs font-sans font-black text-emerald-600 dark:text-emerald-400 block">31-01-2026</span>
+              <span className="text-[9px] font-bold text-emerald-600/70 block mt-0.5">Guaranteed Price</span>
+            </div>
+          </div>
+        </div>
+   {/* ── ENGINEERING DATA & CNC CONSOLE ── */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
           
           {/* Column 1: Geometric Dimensions */}
@@ -1194,417 +1221,9 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
 
         </div>
 
-        {/* ── PREMIUM FULL SPECIFICATIONS TABLE ── */}
-        <div className="mt-10 rounded-2xl overflow-hidden border border-zinc-200/60 dark:border-zinc-800/60 bg-white dark:bg-charcoal/30">
-          
-          {/* Mini Hero Header with Scrolling Background */}
-          <div className="relative overflow-hidden h-[130px] md:h-[150px] flex items-end select-none">
-            {/* Background image slides */}
-            <div className="absolute inset-0 z-0">
-              {heroSlides.map((slide, idx) => {
-                const isActive = idx === currentHeroSlide;
-                return (
-                  <div
-                    key={`table-hero-${slide}`}
-                    className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-                      isActive ? "opacity-40" : "opacity-0"
-                    }`}
-                  >
-                    <Image
-                      src={slide}
-                      alt="Catalog background"
-                      fill
-                      className="object-cover object-center"
-                      sizes="100vw"
-                    />
-                  </div>
-                );
-              })}
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/80 to-charcoal/40 z-10" />
-              <div className="absolute inset-0 opacity-[0.04] bg-[radial-gradient(#1294D2_1px,transparent_1px)] [background-size:14px_14px] z-20" />
-            </div>
+    
 
-            {/* Content overlay */}
-            <div className="relative z-30 w-full px-6 md:px-8 pb-4 flex flex-col sm:flex-row items-end sm:items-end justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2.5 mb-1.5">
-                  <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">
-                    <i className="ri-list-settings-line text-primary text-sm" />
-                  </div>
-                  <span className="text-[8px] font-black uppercase tracking-[0.25em] text-primary">Full Product Catalog</span>
-                </div>
-                <h3 className="text-lg md:text-xl font-black text-white tracking-tight leading-tight">
-                  {selectedSeries} Series — {toolType === "endmill" ? "End Mills" : "Ball Noses"}
-                </h3>
-                <p className="text-[10px] text-zinc-400 font-medium mt-0.5">
-                  All {sizes.length} sizes • {selectedHardness} rated • {selectedFlutes} flutes • Click any row to configure
-                </p>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="text-[9px] font-black uppercase bg-white/10 text-white border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md flex items-center gap-1.5">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/60 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary" />
-                  </span>
-                  {sizes.length} Configs
-                </span>
-                <span className={`text-[9px] font-black uppercase px-3 py-1.5 rounded-full backdrop-blur-md ${currentTheme.bg} ${currentTheme.text} ${currentTheme.border} border`}>
-                  {selectedHardness}
-                </span>
-              </div>
-            </div>
-
-            {/* Slide indicators */}
-            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-30 flex gap-1.5">
-              {heroSlides.map((_, idx) => (
-                <div
-                  key={`dot-${idx}`}
-                  className={`w-1.5 h-1.5 rounded-full transition-all ${
-                    idx === currentHeroSlide ? "bg-primary w-4" : "bg-white/25"
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Top accent gradient bar */}
-          <div className="h-[3px] w-full bg-gradient-to-r from-primary via-primary/60 to-accent" />
-
-          {/* Premium Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse select-none">
-              <thead>
-                <tr className="bg-charcoal dark:bg-zinc-900">
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400 w-10 text-center">
-                    <span className="flex items-center justify-center gap-1"><i className="ri-hashtag text-primary/60 text-[9px]" />No.</span>
-                  </th>
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                    <span className="flex items-center gap-1.5"><i className="ri-barcode-line text-primary/60 text-[9px]" />SKU Code</span>
-                  </th>
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                    <span className="flex items-center gap-1.5"><i className="ri-focus-3-line text-primary/60 text-[9px]" />Cutting Ø</span>
-                  </th>
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                    <span className="flex items-center gap-1.5"><i className="ri-ruler-line text-primary/60 text-[9px]" />Shank Ø</span>
-                  </th>
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                    <span className="flex items-center gap-1.5"><i className="ri-bar-chart-grouped-line text-primary/60 text-[9px]" />Flute Length</span>
-                  </th>
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                    <span className="flex items-center gap-1.5"><i className="ri-expand-width-line text-primary/60 text-[9px]" />Overall (L)</span>
-                  </th>
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                    <span className="flex items-center gap-1.5"><i className="ri-compass-3-line text-primary/60 text-[9px]" />Helix</span>
-                  </th>
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400 text-right">Inquiry</th>
-                </tr>
-              </thead>
-              <tbody>
-                {sizes.map((sz, rowIdx) => {
-                  const sizeDim = getToolDimensions(sz, selectedSeries);
-                  const isCurrent = selectedSize === sz;
-                  
-                  const rowSKU = `${toolType === "endmill" ? "EM" : "BN"}-${
-                    selectedSeries === "Standard" ? "STD" : selectedSeries === "Long" ? "LNG" : "XLG"
-                  }-${sz.toString().padStart(2, "0")}-${selectedFlutes}-${selectedHardness.split(" ")[0]}`;
-                  
-                  return (
-                    <tr
-                      key={sz}
-                      onClick={() => handleRowClick(sz)}
-                      className={`cursor-pointer transition-all duration-200 group border-b border-zinc-100 dark:border-zinc-800/40 last:border-b-0 ${
-                        isCurrent
-                          ? "bg-primary/[0.06] dark:bg-primary/[0.08] border-l-[3px] border-l-primary"
-                          : `${rowIdx % 2 === 0 ? 'bg-white dark:bg-transparent' : 'bg-zinc-50/70 dark:bg-white/[0.02]'} hover:bg-primary/[0.03] dark:hover:bg-primary/[0.04] border-l-[3px] border-l-transparent hover:border-l-primary/40`
-                      }`}
-                    >
-                      <td className="py-3.5 px-5 text-center">
-                        <span className={`inline-flex items-center justify-center w-6 h-6 rounded-lg text-[10px] font-black transition-colors ${
-                          isCurrent 
-                            ? "bg-primary text-white" 
-                            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 group-hover:bg-primary/10 group-hover:text-primary"
-                        }`}>
-                          {String(rowIdx + 1).padStart(2, '0')}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-5">
-                        <div className="flex items-center gap-2">
-                          <span className={`text-[11px] font-mono tracking-tight ${isCurrent ? "text-primary font-black" : "text-charcoal dark:text-zinc-300 font-bold"}`}>
-                            {rowSKU}
-                          </span>
-                          {isCurrent && (
-                            <span className="relative flex h-2 w-2">
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/60 opacity-75" />
-                              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                      <td className="py-3.5 px-5">
-                        <span className={`text-[13px] font-black tracking-tight ${isCurrent ? "text-primary" : "text-charcoal dark:text-white"}`}>{sizeDim.D}</span>
-                      </td>
-                      <td className="py-3.5 px-5">
-                        <span className="text-[12px] font-bold text-zinc-500 dark:text-zinc-400">{sizeDim.d}</span>
-                      </td>
-                      <td className="py-3.5 px-5">
-                        <span className="text-[13px] font-extrabold text-charcoal dark:text-white">{sizeDim.l}</span>
-                      </td>
-                      <td className="py-3.5 px-5">
-                        <span className="text-[13px] font-extrabold text-charcoal dark:text-white">{sizeDim.L}</span>
-                      </td>
-                      <td className="py-3.5 px-5">
-                        <span className="text-[12px] font-bold text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/60 px-2 py-0.5 rounded-md">{sizeDim.helix}</span>
-                      </td>
-                      <td className="py-3.5 px-5 text-right" onClick={(e) => e.stopPropagation()}>
-                        <div className="flex items-center justify-end gap-2">
-                          <button
-                            onClick={() => handleRowClick(sz)}
-                            className={`inline-flex items-center gap-1 font-black text-[10px] px-3 py-1.5 rounded-xl border cursor-pointer transition-all duration-200 active:scale-95 ${
-                              isCurrent
-                                ? "bg-primary/10 text-primary border-primary/20"
-                                : "bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 border-zinc-200/50 dark:border-zinc-700/50"
-                            }`}
-                          >
-                            {isCurrent ? (
-                              <>
-                                <i className="ri-checkbox-circle-fill text-[11px]" />
-                                <span>Active</span>
-                              </>
-                            ) : (
-                              <>
-                                <i className="ri-cursor-line text-[10px]" />
-                                <span>Select</span>
-                              </>
-                            )}
-                          </button>
-                          
-                          <a
-                            href={`/contact?subject=RFQ request for ${rowSKU}&message=Requesting price quote for solid carbide cutter SKU: ${rowSKU}. Qty: `}
-                            className="inline-flex items-center gap-1 bg-gradient-to-r from-primary to-primary/85 hover:from-primary/90 hover:to-primary text-white font-black text-[10px] px-3.5 py-1.5 rounded-xl cursor-pointer transition-all duration-200 active:scale-95 hover:-translate-y-0.5 uppercase tracking-wider"
-                          >
-                            <i className="ri-mail-send-line text-[10px]" />
-                            Quote
-                          </a>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          
-          {/* Premium Table footer */}
-          <div className="px-5 py-3 bg-zinc-50/80 dark:bg-zinc-900/40 border-t border-zinc-200/50 dark:border-zinc-800/50 flex items-center justify-between select-none">
-            <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-widest flex items-center gap-1.5">
-              <i className="ri-shield-check-line text-primary/50 text-[10px]" />
-              {sizes.length} products • {selectedSeries} • {selectedFlutes} • {selectedHardness}
-            </span>
-            <a
-              href={`/contact?subject=Bulk RFQ for ${selectedSeries} Series ${toolType === "endmill" ? "End Mills" : "Ball Noses"}&message=Requesting bulk pricing for all ${sizes.length} sizes in ${selectedSeries} series, ${selectedHardness} rated, ${selectedFlutes}. `}
-              className="text-[9px] font-black text-primary hover:text-primary/80 hover:underline flex items-center gap-1 cursor-pointer transition-colors"
-            >
-              <i className="ri-add-circle-line text-[10px]" />
-              Request Bulk RFQ for All Sizes
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-      {/* ── SLIDE-OUT SPEC SHEET / DYNAMIC DRAWER ── */}
-      {selectedProduct && (
-        <div className="fixed inset-0 z-[100] flex justify-end select-none">
-          {/* Blur backdrop overlay */}
-          <div
-            onClick={() => setSelectedProduct(null)}
-            className="absolute inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
-          />
-
-          {/* Side Drawer Content */}
-          <div className="relative w-full max-w-[480px] h-full bg-white dark:bg-zinc-950 shadow-2xl border-l border-zinc-200/50 dark:border-zinc-800/50 flex flex-col z-10 transition-transform duration-300 animate-in slide-in-from-right overflow-y-auto">
-            
-            {/* HERO HEADER */}
-            <div className="relative bg-gradient-to-br from-[#0c1d3a] via-[#09152b] to-[#040b17] px-6 pt-6 pb-7 text-white flex flex-col gap-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="w-1.5 h-6 bg-blue-500 rounded-full animate-pulse" />
-                  <span className="text-[9px] font-extrabold text-blue-400 uppercase tracking-[0.2em]">
-                    Engineering Spec Sheet
-                  </span>
-                </div>
-                <button
-                  onClick={() => setSelectedProduct(null)}
-                  className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-all cursor-pointer border border-white/5"
-                >
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-
-              <div>
-                <h2 className="text-xl font-black tracking-tight leading-none text-white">
-                  {selectedProduct.name}
-                </h2>
-                <span className="text-xs text-blue-400 font-bold mt-1.5 block font-mono">
-                  SKU Reference: {selectedProduct.id}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 mt-1">
-                <span className={`text-[8.5px] font-black px-2.5 py-1 rounded-md border ${currentTheme.bg} ${currentTheme.text} ${currentTheme.border}`}>
-                  {selectedProduct.hardness}
-                </span>
-                <span className="text-[8.5px] font-black px-2.5 py-1 rounded-md border bg-zinc-800 text-zinc-300 border-zinc-700/50">
-                  {selectedProduct.flutes} FLUTES
-                </span>
-                <span className="text-[8.5px] font-black px-2.5 py-1 rounded-md border bg-zinc-800 text-zinc-300 border-zinc-700/50">
-                  Ø{selectedProduct.size}.0mm DIA
-                </span>
-              </div>
-
-              {/* Glowing bottom theme bar */}
-              <div
-                className="absolute bottom-0 left-0 right-0 h-[3px]"
-                style={{ backgroundColor: currentTheme.hex }}
-              />
-            </div>
-
-            {/* SCROLLABLE FORM & SPECS */}
-            <div className="flex-1 flex flex-col gap-6 px-6 py-6 overflow-y-auto">
-              
-              {/* Product render visual wrapper */}
-              <div className="bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/30 dark:border-zinc-850 p-6 rounded-2xl flex items-center justify-center relative select-none">
-                <div
-                  className="absolute w-28 h-28 rounded-full blur-[25px] opacity-10 pointer-events-none"
-                  style={{ backgroundColor: currentTheme.hex }}
-                />
-                
-                {selectedProduct.imagePaths.length > 1 ? (
-                  <div className="flex gap-4">
-                    {selectedProduct.imagePaths.map((p, i) => (
-                      <Image
-                        key={i}
-                        src={p}
-                        alt="Product render"
-                        width={90}
-                        height={130}
-                        unoptimized
-                        className="object-contain"
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <Image
-                    src={selectedProduct.imagePaths[0]}
-                    alt="Product render"
-                    width={150}
-                    height={150}
-                    unoptimized
-                    className="object-contain"
-                  />
-                )}
-              </div>
-
-              {/* Geometry Specs Card */}
-              <div className="border border-zinc-200/40 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
-                <div className="bg-zinc-105 dark:bg-zinc-900/50 px-4 py-3 border-b border-zinc-200/30 dark:border-zinc-800 flex items-center gap-2">
-                  <span className="text-[10px] font-extrabold uppercase text-zinc-500 tracking-wider">Geometric Details</span>
-                </div>
-                <div className="divide-y divide-zinc-100 dark:divide-zinc-900">
-                  {[
-                    { l: "Tool Type", v: toolType === "endmill" ? "Solid Carbide End Mill" : "Solid Carbide Ball Nose" },
-                    { l: "Series Format", v: selectedProduct.series },
-                    { l: "Helix Angle", v: specs.helix },
-                    { l: "Tolerance Specification", v: specs.tolerance },
-                    { l: "Shank Style", v: "Plain Cylindrical DIN 6535-HA" },
-                    { l: "Length of Cut (l)", v: specs.l },
-                    { l: "Overall Length (L)", v: specs.L },
-                  ].map((x, idx) => (
-                    <div key={idx} className="flex justify-between px-4 py-2.5 text-[11px] font-semibold">
-                      <span className="text-zinc-500 dark:text-zinc-400">{x.l}</span>
-                      <span className="text-zinc-800 dark:text-zinc-100 font-extrabold">{x.v}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* DYNAMIC SPECS CALCULATOR CARD */}
-              <div className="border border-zinc-200/45 dark:border-zinc-850 rounded-2xl overflow-hidden shadow-sm">
-                <div className="bg-zinc-105 dark:bg-zinc-900/50 px-4 py-3 border-b border-zinc-200/30 dark:border-zinc-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                  <span className="text-[10px] font-extrabold uppercase text-zinc-500 tracking-wider flex items-center gap-1">
-                    <svg className="w-3.5 h-3.5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                    Cutting Speed Calculator
-                  </span>
-                </div>
-
-                <div className="p-4 bg-zinc-50/50 dark:bg-zinc-900/20 flex flex-col gap-3">
-                  {calculatorResults.incompatible ? (
-                    <div className="p-4 text-center text-xs text-rose-500 font-bold bg-rose-500/10 border border-rose-500/20 rounded-xl">
-                      Incompatible Tool: 45 HRC tools cannot machine hard/hardened materials. Please select a 55 HRC or 65 HRC rated tool.
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-2 gap-3">
-                      {/* Vc */}
-                      <div className="bg-white dark:bg-zinc-900 p-3 rounded-xl border border-zinc-200/40 dark:border-zinc-800 flex flex-col">
-                        <span className="text-[9px] font-bold text-zinc-400 uppercase">Cutting Speed (Vc)</span>
-                        <span className="text-base font-black text-emerald-500 mt-1">{calculatorResults.vc} m/min</span>
-                      </div>
-                      {/* Fz */}
-                      <div className="bg-white dark:bg-zinc-900 p-3 rounded-xl border border-zinc-200/40 dark:border-zinc-800 flex flex-col">
-                        <span className="text-[9px] font-bold text-zinc-400 uppercase">Feed per Tooth (fz)</span>
-                        <span className="text-base font-black text-amber-500 mt-1">{calculatorResults.fz} mm/t</span>
-                      </div>
-                      {/* Calculated Spindle Speed RPM */}
-                      <div className="bg-white dark:bg-zinc-900 p-3 rounded-xl border border-zinc-200/40 dark:border-zinc-800 flex flex-col">
-                        <span className="text-[9px] font-bold text-zinc-400 uppercase">Spindle Speed (n)</span>
-                        <span className="text-base font-black text-blue-500 mt-1">{calculatorResults.rpm.toLocaleString()} RPM</span>
-                      </div>
-                      {/* Calculated Feed Rate */}
-                      <div className="bg-white dark:bg-zinc-900 p-3 rounded-xl border border-zinc-200/40 dark:border-zinc-800 flex flex-col">
-                        <span className="text-[9px] font-bold text-zinc-400 uppercase">Table Feed Rate (Vf)</span>
-                        <span className="text-base font-black text-purple-500 mt-1">{calculatorResults.feedRate.toLocaleString()} mm/min</span>
-                      </div>
-                    </div>
-                  )}
-
-                  <span className="text-[8.5px] text-zinc-400/80 font-bold leading-snug mt-1 block">
-                    * Parameters calculated dynamically using standard engineering formulas: <br />
-                    Spindle Speed $n = (V_c \times 1000) / (\pi \times D)$ • Table Feed Rate $V_f = n \times f_z \times z$.
-                  </span>
-                </div>
-              </div>
-
-            </div>
-
-            {/* DRAWER CTA ACTIONS */}
-            <div className="sticky bottom-0 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-zinc-200/60 dark:border-zinc-850 px-6 py-4 flex flex-col gap-2.5 z-20">
-              <a
-                href={`/contact?subject=RFQ request for ${selectedProduct.name}&message=Hello LexusTec,%0D%0A%0D%0AI would like to receive pricing and availability information for the following tool:%0D%0A-%20Item:%20${selectedProduct.name}%0D%0A-%20SKU:%20${selectedProduct.id}%0D%0A-%20Hardness:%20${selectedProduct.hardness}%0D%0A-%20Flutes:%20${selectedProduct.flutes}%0D%0A-%20Series:%20${selectedProduct.series}%0D%0A%0D%0APlease%20quote%20me%20for%20Qty:%20`}
-                onClick={() => setSelectedProduct(null)}
-                className="w-full bg-gradient-to-r from-blue-600 to-cyan-550 hover:from-blue-700 hover:to-cyan-650 text-white font-extrabold text-xs py-3.5 rounded-xl transition-all text-center flex items-center justify-center gap-2 shadow-lg shadow-blue-500/10 active:scale-[0.98]"
-              >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
-                Send Request for Quote
-              </a>
-              <button
-                type="button"
-                onClick={() => setSelectedProduct(null)}
-                className="w-full bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800/60 dark:hover:bg-zinc-700/60 text-zinc-500 dark:text-zinc-400 font-extrabold text-[11px] py-3 rounded-xl transition-all text-center cursor-pointer"
-              >
-                Close Drawer
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
-
+    </div>
     </div>
   );
 }

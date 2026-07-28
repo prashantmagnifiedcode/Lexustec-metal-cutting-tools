@@ -48,7 +48,7 @@ export default function Header() {
 
       {/* Main Full-Width Header Navigation */}
       <header
-        className={`fixed left-0 right-0 z-40 w-full transition-all duration-300 border-b top-[39px] ${
+        className={`fixed left-0 right-0 z-50 w-full transition-all duration-300 border-b top-[39px] ${
           isScrolled
             ? "bg-[#0B65C6]/95 backdrop-blur-xl border-b border-blue-400/30 shadow-md"
             : "bg-[#0B65C6] border-b border-blue-400/20"
