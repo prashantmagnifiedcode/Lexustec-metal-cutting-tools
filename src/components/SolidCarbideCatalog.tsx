@@ -250,16 +250,10 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
     if (!material) return { rpm: 0, feedRate: 0, vc: 0, fz: 0, incompatible: false };
 
     let Vc = material.Vc55;
-    if (selectedHardness === "45 HRC") Vc = material.Vc45;
     if (selectedHardness === "65 HRC") Vc = material.Vc65;
 
-    // Hardened steel not compatible with 45 HRC tools
-    if (material.id === "H" && selectedHardness === "45 HRC") {
-      return { rpm: 0, feedRate: 0, vc: 0, fz: 0, incompatible: true };
-    }
-
-    const D = selectedSize;
-    const z = Number(selectedFlutes.replace("F", ""));
+    const D = selectedSize === "ALL" ? 10 : selectedSize;
+    const z = selectedFlutes === "ALL" ? 4 : Number(selectedFlutes.replace("F", ""));
     const fz = material.fz;
 
     const rpm = Math.round((Vc * 1000) / (Math.PI * D));
