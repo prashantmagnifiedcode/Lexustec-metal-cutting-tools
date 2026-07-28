@@ -158,8 +158,8 @@ export function SolidCarbideToolsBanner() {
             {/* Central Product Hero Showcase Image */}
             <div className="relative z-20 flex items-center justify-center py-1 transform hover:scale-[1.04] transition-transform duration-500">
               <img
-                src={`${IMAGE_BASE_URL}/end_mill_card.png`}
-                alt="Lexustec Solid Carbide End Mill"
+                src={`${IMAGE_BASE_URL}/solid_carbid_drills.png`}
+                alt="Lexustec Solid Carbide Drill"
                 className="max-h-[210px] sm:max-h-[245px] lg:max-h-[270px] w-auto object-contain scale-110 sm:scale-100 filter drop-shadow-[0_12px_24px_rgba(11,101,198,0.28)] relative z-20"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;

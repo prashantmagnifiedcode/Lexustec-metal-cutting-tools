@@ -51,7 +51,7 @@ const categoryCards = [
     titleSuffix: "INSERTS",
     description: "Full profile 60° & 55° threading inserts for ISO, UN & Whitworth.",
     href: "/products/inserts/threading",
-    image: `${IMAGE_BASE_URL}/threading_insert_card.jpeg`,
+    image: `${IMAGE_BASE_URL}/threading_inserts_16IR.png`,
   },
   {
     id: "04",
