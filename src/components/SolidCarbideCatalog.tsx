@@ -152,6 +152,9 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
   // Active material for machining parameters console
   const [activeMaterial, setActiveMaterial] = useState<string>("P");
 
+  // Ref for smooth scroll to filter card
+  const configCardRef = React.useRef<HTMLDivElement>(null);
+
   // Sync state with URL query parameters for SEO and sharing
   useEffect(() => {
     const params = new URLSearchParams();
@@ -303,7 +306,7 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
   const toolLengthPixels = 185 + ((lVal - 50) / 150) * 115;
   const fluteLengthPixels = (flVal / lVal) * toolLengthPixels;
   
-  const toolHeight = 32 + (selectedSize * 1.8);
+  const toolHeight = 32 + (activeSize * 1.8);
   const radius = toolHeight / 2;
   const xStart = xCenter - (toolLengthPixels / 2);
   const xEnd = xCenter + (toolLengthPixels / 2);
@@ -548,7 +551,7 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
       <div className="max-w-7xl mx-auto px-6 sm:px-12 md:px-24 -mt-20 md:-mt-28 relative z-20">
         
         {/* ── PREMIUM ADVANCED FILTER CARD (SMART & ULTRA USER-FRIENDLY) ── */}
-        <div className="w-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/50 dark:border-zinc-700/50 rounded-3xl p-6 md:p-8 shadow-2xl relative z-20 mb-8 select-none flex flex-col gap-6">
+        <div ref={configCardRef} className="w-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/50 dark:border-zinc-700/50 rounded-3xl p-6 md:p-8 shadow-2xl relative z-20 mb-8 select-none flex flex-col gap-6">
           
           {/* Top Row: 3 Smart Columns */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-start">
