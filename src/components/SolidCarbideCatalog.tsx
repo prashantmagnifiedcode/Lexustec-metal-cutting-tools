@@ -137,6 +137,9 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
   const [selectedFlutes, setSelectedFlutes] = useState<"ALL" | "2F" | "4F">(initialFlutes);
   const [selectedSize, setSelectedSize] = useState<number | "ALL">(initialSize);
 
+  // Price Display Mode: "BOTH" (List & 62% Net), "NET" (62% Discounted), "LIST" (List Price MRP)
+  const [priceMode, setPriceMode] = useState<"BOTH" | "NET" | "LIST">("BOTH");
+
   // Interactive View: "photo" or "blueprint"
   const [activeView, setActiveView] = useState<"photo" | "blueprint">("photo");
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
@@ -550,158 +553,207 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
       {/* ── MAIN CONFIGURATOR WORKSPACE ── */}
       <div className="max-w-7xl mx-auto px-6 sm:px-12 md:px-24 -mt-20 md:-mt-28 relative z-20">
         
-        {/* ── PREMIUM ADVANCED FILTER CARD (MATCHES INSERTS PAGE DESIGN EXACTLY) ── */}
-        <div className="w-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/50 dark:border-zinc-700/50 rounded-3xl p-6 md:p-8 shadow-2xl flex flex-col xl:flex-row gap-6 md:gap-8 relative z-20 mb-8 select-none">
+        {/* ── PREMIUM ADVANCED FILTER CARD (SMART & ULTRA USER-FRIENDLY) ── */}
+        <div className="w-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/50 dark:border-zinc-700/50 rounded-3xl p-6 md:p-8 shadow-2xl relative z-20 mb-8 select-none flex flex-col gap-6">
           
-          {/* Column 1: Tool Series Selector */}
-          <div className="flex-1 border-b xl:border-b-0 xl:border-r border-zinc-200/50 dark:border-zinc-700/50 pb-6 xl:pb-0 xl:pr-8">
-            <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
-              Tool Series Classification
-            </span>
-            <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
-              {selectedSeries === "ALL" ? "All Tool Series" : `${selectedSeries} Series`}
-            </h4>
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-4 h-3">
-              {selectedSeries === "ALL" ? "Showing all tool series formats" : selectedSeries === "Standard" ? "General Profiling & Milling" : selectedSeries === "Long" ? "Deep Reach Machining" : "Extra Deep Pocket Clearance"}
-            </p>
+          {/* Top Row: 3 Smart Columns */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-start">
+            
+            {/* Column 1: Tool Series Classification */}
+            <div className="md:border-r border-zinc-200/60 dark:border-zinc-800 md:pr-6 flex flex-col justify-between h-full">
+              <div>
+                <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
+                  Tool Series Classification
+                </span>
+                <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
+                  {selectedSeries === "ALL" ? "All Tool Series" : `${selectedSeries} Series`}
+                </h4>
+                <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-4 h-3">
+                  {selectedSeries === "ALL" ? "Showing all tool series formats" : selectedSeries === "Standard" ? "General Profiling & Milling" : selectedSeries === "Long" ? "Deep Reach Machining" : "Extra Deep Pocket Clearance"}
+                </p>
+              </div>
 
-            <div className="flex items-center gap-2 flex-wrap">
-              {(["ALL", "Standard", "Long", "Extra Long"] as const).map((ser) => (
-                <button
-                  key={ser}
-                  onClick={() => setSelectedSeries(ser)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
-                    selectedSeries === ser
-                      ? "bg-[#0B65C6] text-white shadow-md shadow-[#0B65C6]/30 scale-105"
-                      : "bg-zinc-100 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200/60 dark:border-zinc-700/50"
-                  }`}
-                >
-                  {ser}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Column 2: Hardness & Flutes Row */}
-          <div className="flex-1 border-b xl:border-b-0 xl:border-r border-zinc-200/50 dark:border-zinc-700/50 pb-6 xl:pb-0 xl:px-8">
-            <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
-              Target Hardness & Flute Spec
-            </span>
-            <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
-              {selectedHardness === "ALL" ? "All Hardness" : selectedHardness} • {selectedFlutes === "ALL" ? "All Flutes" : selectedFlutes}
-            </h4>
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-4 h-3">
-              Hardness rating and flute configuration
-            </p>
-
-            <div className="flex items-center gap-2 flex-wrap">
-              {(["ALL", "55 HRC", "65 HRC"] as const).map((hrc) => (
-                <button
-                  key={hrc}
-                  onClick={() => setSelectedHardness(hrc)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
-                    selectedHardness === hrc
-                      ? "bg-amber-500 text-white shadow-md scale-105"
-                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700"
-                  }`}
-                >
-                  {hrc}
-                </button>
-              ))}
-
-              <div className="w-px h-6 bg-zinc-200 dark:bg-zinc-700 mx-1" />
-
-              {(["ALL", "2F", "4F"] as const).map((fl) => (
-                <button
-                  key={fl}
-                  onClick={() => setSelectedFlutes(fl)}
-                  className={`px-3 py-2 rounded-xl text-xs font-black transition-all flex items-center justify-center cursor-pointer ${
-                    selectedFlutes === fl
-                      ? "bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-md scale-105"
-                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700"
-                  }`}
-                >
-                  {fl}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Column 3: Cutting Diameter Matrix (Ø) */}
-          <div className="flex-1 xl:pl-8 flex flex-col justify-between">
-            <div>
-              <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
-                Cutting Diameter Matrix (Ø)
-              </span>
-              <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
-                {selectedSize === "ALL" ? "All Diameters" : `Ø${selectedSize} mm`}
-              </h4>
-              <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-3">
-                Select tool size or enter custom Ø below
-              </p>
-
-              {/* Preset Matrix Buttons */}
-              <div className="flex items-center gap-1.5 flex-wrap mb-3">
-                <button
-                  onClick={() => setSelectedSize("ALL")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-black transition-all flex items-center justify-center cursor-pointer ${
-                    selectedSize === "ALL"
-                      ? "bg-[#0B65C6] text-white scale-105 shadow-md shadow-[#0B65C6]/30 font-extrabold"
-                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 hover:border-blue-400"
-                  }`}
-                >
-                  ALL
-                </button>
-                {sizes.map((sz) => (
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {(["ALL", "Standard", "Long", "Extra Long"] as const).map((ser) => (
                   <button
-                    key={sz}
-                    onClick={() => setSelectedSize(sz)}
-                    className={`h-8 px-2 rounded-lg text-xs font-mono font-black transition-all flex items-center justify-center cursor-pointer ${
-                      selectedSize === sz
-                        ? "bg-[#0B65C6] text-white scale-110 shadow-md shadow-[#0B65C6]/30 font-extrabold"
-                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 hover:border-blue-400"
+                    key={ser}
+                    onClick={() => setSelectedSeries(ser)}
+                    className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                      selectedSeries === ser
+                        ? "bg-[#0B65C6] text-white shadow-md shadow-[#0B65C6]/30 scale-105"
+                        : "bg-zinc-100 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200/60 dark:border-zinc-700/50"
                     }`}
                   >
-                    {sz}
+                    {ser}
                   </button>
                 ))}
               </div>
+            </div>
 
-              {/* Manual Diameter Input Field (Visible below options) */}
-              <div className="pt-2.5 border-t border-zinc-200/60 dark:border-zinc-800 flex items-center gap-2.5">
-                <span className="text-[10px] font-extrabold text-zinc-500 dark:text-zinc-400 shrink-0">Or Enter Custom Ø:</span>
-                <div className="relative flex-1 max-w-[160px]">
-                  <input
-                    type="number"
-                    step="0.5"
-                    min="1"
-                    max="20"
-                    placeholder="e.g. 3.5 or 6"
-                    value={selectedSize === "ALL" ? "" : selectedSize}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val === "") {
-                        setSelectedSize("ALL");
-                      } else {
-                        const num = parseFloat(val);
-                        if (!isNaN(num)) setSelectedSize(num);
-                      }
-                    }}
-                    className="w-full pl-3 pr-8 py-1.5 text-xs font-sans font-extrabold bg-zinc-100 dark:bg-zinc-800/80 text-charcoal dark:text-white border border-zinc-300 dark:border-zinc-700 rounded-xl focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-zinc-400 placeholder:text-[10px]"
-                  />
-                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-sans font-extrabold text-zinc-400 pointer-events-none">mm</span>
+            {/* Column 2: Hardness & Flutes Specification */}
+            <div className="md:border-r border-zinc-200/60 dark:border-zinc-800 md:pr-6 flex flex-col justify-between h-full">
+              <div>
+                <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
+                  Hardness Rating & Flutes
+                </span>
+                <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
+                  {selectedHardness === "ALL" ? "All Hardness" : selectedHardness} • {selectedFlutes === "ALL" ? "All Flutes" : selectedFlutes}
+                </h4>
+                <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-4 h-3">
+                  Hardness rating and flute configuration
+                </p>
+              </div>
+
+              <div className="space-y-2">
+                {/* Hardness Row */}
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[9px] font-black uppercase text-zinc-400 w-14 shrink-0">Grade:</span>
+                  {(["ALL", "55 HRC", "65 HRC"] as const).map((hrc) => (
+                    <button
+                      key={hrc}
+                      onClick={() => setSelectedHardness(hrc)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                        selectedHardness === hrc
+                          ? "bg-amber-500 text-white shadow-md scale-105"
+                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700"
+                      }`}
+                    >
+                      {hrc}
+                    </button>
+                  ))}
                 </div>
-                {selectedSize !== "ALL" && (
-                  <button
-                    onClick={() => setSelectedSize("ALL")}
-                    className="text-[10px] font-extrabold text-rose-500 hover:underline cursor-pointer"
-                  >
-                    Reset
-                  </button>
-                )}
+
+                {/* Flutes Row */}
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[9px] font-black uppercase text-zinc-400 w-14 shrink-0">Flutes:</span>
+                  {(["ALL", "2F", "4F"] as const).map((fl) => (
+                    <button
+                      key={fl}
+                      onClick={() => setSelectedFlutes(fl)}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center justify-center cursor-pointer ${
+                        selectedFlutes === fl
+                          ? "bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-md scale-105"
+                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700"
+                      }`}
+                    >
+                      {fl}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
+
+            {/* Column 3: Cutting Diameter Matrix (Ø) */}
+            <div className="flex flex-col justify-between h-full">
+              <div>
+                <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
+                  Cutting Diameter Matrix (Ø)
+                </span>
+                <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
+                  {selectedSize === "ALL" ? "All Diameters" : `Ø${selectedSize} mm`}
+                </h4>
+                <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-3 h-3">
+                  Select preset size or enter custom Ø below
+                </p>
+              </div>
+
+              {/* Preset Matrix Buttons & Input Field */}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-1 flex-wrap">
+                  <button
+                    onClick={() => setSelectedSize("ALL")}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-sans font-black transition-all flex items-center justify-center cursor-pointer ${
+                      selectedSize === "ALL"
+                        ? "bg-[#0B65C6] text-white scale-105 shadow-md shadow-[#0B65C6]/30 font-extrabold"
+                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 hover:border-blue-400"
+                    }`}
+                  >
+                    ALL
+                  </button>
+                  {sizes.map((sz) => (
+                    <button
+                      key={sz}
+                      onClick={() => setSelectedSize(sz)}
+                      className={`h-7 px-1.5 min-w-[28px] rounded-lg text-xs font-sans font-black transition-all flex items-center justify-center cursor-pointer ${
+                        selectedSize === sz
+                          ? "bg-[#0B65C6] text-white scale-110 shadow-md shadow-[#0B65C6]/30 font-extrabold"
+                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 hover:border-blue-400"
+                      }`}
+                    >
+                      {sz}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Manual Input inline below matrix */}
+                <div className="flex items-center gap-2 pt-1">
+                  <span className="text-[10px] font-extrabold text-zinc-500 dark:text-zinc-400 shrink-0">Custom Ø:</span>
+                  <div className="relative flex-1 max-w-[140px]">
+                    <input
+                      type="number"
+                      step="0.5"
+                      min="1"
+                      max="20"
+                      placeholder="e.g. 3.5 or 6"
+                      value={selectedSize === "ALL" ? "" : selectedSize}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val === "") {
+                          setSelectedSize("ALL");
+                        } else {
+                          const num = parseFloat(val);
+                          if (!isNaN(num)) setSelectedSize(num);
+                        }
+                      }}
+                      className="w-full pl-2.5 pr-7 py-1 text-xs font-sans font-extrabold bg-zinc-100 dark:bg-zinc-800/80 text-charcoal dark:text-white border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-zinc-400 placeholder:text-[10px]"
+                    />
+                    <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-sans font-extrabold text-zinc-400 pointer-events-none">mm</span>
+                  </div>
+                  {selectedSize !== "ALL" && (
+                    <button
+                      onClick={() => setSelectedSize("ALL")}
+                      className="text-[10px] font-extrabold text-rose-500 hover:underline cursor-pointer"
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
           </div>
+
+          {/* Full-Width Bottom Bar: Discount Banner & Price Mode Switcher */}
+          <div className="pt-4 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-4 flex-wrap">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-black uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+                <i className="ri-price-tag-3-fill text-emerald-500 text-sm" />
+                62% Special Standard Discount Applied
+              </span>
+              <span className="text-[10px] font-bold text-zinc-400 hidden sm:inline-block">
+                All prices calculated automatically from official 2026 price list
+              </span>
+            </div>
+
+            {/* Price Display Mode Controls */}
+            <div className="flex items-center gap-1.5 bg-zinc-100 dark:bg-zinc-800/90 p-1 rounded-xl border border-zinc-200 dark:border-zinc-700">
+              <span className="text-[9px] font-black uppercase text-zinc-400 px-2">Display Mode:</span>
+              {(["BOTH", "NET", "LIST"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  onClick={() => setPriceMode(mode)}
+                  className={`px-3 py-1.5 rounded-lg text-[10px] font-black transition-all cursor-pointer ${
+                    priceMode === mode
+                      ? "bg-[#0B65C6] text-white shadow-md shadow-[#0B65C6]/20 scale-105"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                  }`}
+                >
+                  {mode === "BOTH" ? "List & Net (62% OFF)" : mode === "NET" ? "Net Price (62% OFF)" : "List MRP"}
+                </button>
+              ))}
+            </div>
+          </div>
+
         </div>
 
         {/* ── FLOATING SEARCH & EXPLORE BRIDGE SECTION (MATCHES REFERENCE DESIGN) ── */}
@@ -739,11 +791,11 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
             </a>
             <span className="text-zinc-300 dark:text-zinc-700 font-light">•</span>
             <a
-              href="/contact?subject=Request Official 2026 Price List PDF"
-              className="text-[10px] font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer"
+              href="/contact?subject=Request Official 2026 Price List PDF (62% Discount Sheet)"
+              className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors flex items-center gap-1.5 cursor-pointer bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20"
             >
-              <i className="ri-file-list-3-line text-primary text-xs" />
-              Official 2026 Price List
+              <i className="ri-price-tag-3-fill text-emerald-500 text-xs" />
+              62% OFF Official Price List
             </a>
             <span className="text-zinc-300 dark:text-zinc-700 font-light">•</span>
             <a
@@ -836,15 +888,21 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
                     <span className="flex items-center gap-1.5"><i className="ri-expand-width-line text-primary/60 text-[9px]" />Overall Length</span>
                   </th>
 
-                  {/* Hardness Price Columns based on Filter */}
+                  {/* Hardness Price Columns based on Filter & Price Mode */}
                   {(selectedHardness === "ALL" || selectedHardness === "55 HRC") && (
                     <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                      <span className="flex items-center gap-1.5"><i className="ri-money-rupee-circle-line text-emerald-500 text-[9px]" />Price 55 HRC</span>
+                      <span className="flex items-center gap-1.5">
+                        <i className="ri-money-rupee-circle-line text-emerald-500 text-[9px]" />
+                        Price 55 HRC {priceMode === "BOTH" ? "(Net & List)" : priceMode === "NET" ? "(62% Net)" : "(List MRP)"}
+                      </span>
                     </th>
                   )}
                   {(selectedHardness === "ALL" || selectedHardness === "65 HRC") && (
                     <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                      <span className="flex items-center gap-1.5"><i className="ri-money-rupee-circle-line text-emerald-500 text-[9px]" />Price 65 HRC</span>
+                      <span className="flex items-center gap-1.5">
+                        <i className="ri-money-rupee-circle-line text-emerald-500 text-[9px]" />
+                        Price 65 HRC {priceMode === "BOTH" ? "(Net & List)" : priceMode === "NET" ? "(62% Net)" : "(List MRP)"}
+                      </span>
                     </th>
                   )}
 
@@ -899,9 +957,29 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
                         {(selectedHardness === "ALL" || selectedHardness === "55 HRC") && (
                           <td className="py-3.5 px-5">
                             {p55 ? (
-                              <span className="text-base font-sans font-black text-black dark:text-white tracking-tight">
-                                ₹{p55.toLocaleString()}
-                              </span>
+                              <div className="flex flex-col">
+                                {(priceMode === "BOTH" || priceMode === "NET") && (
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="text-base font-sans font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
+                                      ₹{Math.round(p55 * 0.38).toLocaleString()}
+                                    </span>
+                                    {priceMode === "NET" && (
+                                      <span className="text-[9px] font-black text-emerald-600 bg-emerald-500/10 px-1 py-0.5 rounded">
+                                        62% OFF
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
+                                {(priceMode === "BOTH" || priceMode === "LIST") && (
+                                  <span className={`font-sans tracking-tight ${
+                                    priceMode === "BOTH" 
+                                      ? "text-[11px] font-bold text-zinc-400 dark:text-zinc-500 line-through" 
+                                      : "text-base font-black text-black dark:text-white"
+                                  }`}>
+                                    {priceMode === "BOTH" ? `List: ₹${p55.toLocaleString()}` : `₹${p55.toLocaleString()}`}
+                                  </span>
+                                )}
+                              </div>
                             ) : (
                               <span className="text-sm text-zinc-400 font-sans">—</span>
                             )}
@@ -910,9 +988,29 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
                         {(selectedHardness === "ALL" || selectedHardness === "65 HRC") && (
                           <td className="py-3.5 px-5">
                             {p65 ? (
-                              <span className="text-base font-sans font-black text-black dark:text-white tracking-tight">
-                                ₹{p65.toLocaleString()}
-                              </span>
+                              <div className="flex flex-col">
+                                {(priceMode === "BOTH" || priceMode === "NET") && (
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="text-base font-sans font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
+                                      ₹{Math.round(p65 * 0.38).toLocaleString()}
+                                    </span>
+                                    {priceMode === "NET" && (
+                                      <span className="text-[9px] font-black text-emerald-600 bg-emerald-500/10 px-1 py-0.5 rounded">
+                                        62% OFF
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
+                                {(priceMode === "BOTH" || priceMode === "LIST") && (
+                                  <span className={`font-sans tracking-tight ${
+                                    priceMode === "BOTH" 
+                                      ? "text-[11px] font-bold text-zinc-400 dark:text-zinc-500 line-through" 
+                                      : "text-base font-black text-black dark:text-white"
+                                  }`}>
+                                    {priceMode === "BOTH" ? `List: ₹${p65.toLocaleString()}` : `₹${p65.toLocaleString()}`}
+                                  </span>
+                                )}
+                              </div>
                             ) : (
                               <span className="text-sm text-zinc-400 font-sans">—</span>
                             )}
