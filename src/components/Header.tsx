@@ -62,7 +62,7 @@ export default function Header() {
             </div>
 
             {/* Central Navigation Links */}
-            <div className="hidden md:flex flex-1 justify-center">
+            <div className="hidden lg:flex flex-1 justify-center">
               <DesktopNav
                 pathname={pathname}
                 activeDropdown={activeDropdown}
@@ -71,7 +71,7 @@ export default function Header() {
             </div>
 
             {/* Right Action Buttons */}
-            <div className="hidden md:flex items-center gap-4 shrink-0">
+            <div className="hidden lg:flex items-center gap-4 shrink-0">
               {user ? (
                 <div className="flex items-center justify-center w-[36px] h-[36px] rounded-full bg-white/20 text-white border border-white/30 font-black text-sm uppercase relative group cursor-pointer shadow-sm">
                   {user?.name?.[0] || user?.email?.[0] || "U"}
@@ -116,7 +116,7 @@ export default function Header() {
             </div>
 
             {/* Mobile Hamburger toggle */}
-            <div className="flex md:hidden">
+            <div className="flex lg:hidden">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="text-white p-2 rounded-xl hover:bg-white/10 focus:outline-none transition-all duration-200 active:scale-95 cursor-pointer"

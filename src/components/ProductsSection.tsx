@@ -12,7 +12,7 @@ import { insertsItems, solidCarbideItems, toolHolderItems, hssTapItems } from ".
 const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/Lexustec_Metal_Cutting_Tools/Product%20Image";
 
 const gridImages = [
-  IMAGE_BASE_URL + "/turing_insert_card.png",
+  IMAGE_BASE_URL + "/Turning_inserts.png",
   IMAGE_BASE_URL + "/Grooving_parting_insert.png",
   IMAGE_BASE_URL + "/threading_insert_card.jpeg",
   IMAGE_BASE_URL + "/Lexustec_Drilling_Inserts.png",

@@ -481,10 +481,6 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
                 {toolType === "endmill" ? "Solid Carbide End Mills" : "Solid Carbide Ball Noses"}
               </span>
-              <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 inline-flex items-center gap-1.5 uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                Precision Milling Series
-              </span>
             </div>
 
             <div className="flex flex-col gap-2.5">
@@ -519,30 +515,7 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
             </div>
           </div>
 
-          {/* Right Column: Clean, Minimal Professional Specification Cards (Diagram Free) */}
-          <div className="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[280px]">
-        
-
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-4.5 backdrop-blur-xl flex items-center gap-4 hover:bg-white/10 transition-all shadow-xl">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold">
-                <span className="font-mono text-xs font-black">h6</span>
-              </div>
-              <div>
-                <span className="block text-[9px] font-extrabold uppercase text-zinc-400 tracking-wider">Shank Tolerance</span>
-                <span className="block text-xs font-black text-white mt-0.5">h6 Precision Class</span>
-              </div>
-            </div>
-
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-4.5 backdrop-blur-xl flex items-center gap-4 hover:bg-white/10 transition-all shadow-xl">
-              <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold">
-                <span className="font-mono text-xs font-black">Nano</span>
-              </div>
-              <div>
-                <span className="block text-[9px] font-extrabold uppercase text-zinc-400 tracking-wider">Coating Substrate</span>
-                <span className="block text-xs font-black text-white mt-0.5">AlTiN / TiAlN Multi-Layer</span>
-              </div>
-            </div>
-          </div>
+          {/* Right Column Removed as Requested */}
 
         </div>
       </div>
@@ -550,22 +523,22 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
       {/* ── MAIN CONFIGURATOR WORKSPACE ── */}
       <div className="max-w-7xl mx-auto px-6 sm:px-12 md:px-24 -mt-20 md:-mt-28 relative z-20">
         
-        {/* ── PREMIUM ADVANCED FILTER CARD (SMART & ULTRA USER-FRIENDLY) ── */}
-        <div ref={configCardRef} className="w-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/50 dark:border-zinc-700/50 rounded-3xl p-6 md:p-8 shadow-2xl relative z-20 mb-8 select-none flex flex-col gap-6">
+        {/* ── COMPACT USER-FRIENDLY FILTER CARD (SINGLE BLUE ACCENT + 2026 PRICE LIST CARD) ── */}
+        <div ref={configCardRef} className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-lg relative z-20 mb-6 select-none flex flex-col gap-4 text-slate-800 dark:text-zinc-100 font-sans">
           
-          {/* Top Row: 3 Smart Columns */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-start">
+          {/* 3 Compact Aligned Smart Columns */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 items-start">
             
             {/* Column 1: Tool Series Classification */}
-            <div className="md:border-r border-zinc-200/60 dark:border-zinc-800 md:pr-6 flex flex-col justify-between h-full">
+            <div className="md:border-r border-slate-200/80 dark:border-zinc-800 md:pr-5 flex flex-col justify-between h-full">
               <div>
-                <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
-                  Tool Series Classification
+                <span className="text-[9px] font-black text-slate-400 dark:text-zinc-500 uppercase tracking-wider block mb-0.5">
+                  TOOL SERIES CLASSIFICATION
                 </span>
-                <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
+                <h4 className="text-sm font-black text-slate-900 dark:text-white mb-0.5">
                   {selectedSeries === "ALL" ? "All Tool Series" : `${selectedSeries} Series`}
                 </h4>
-                <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-4 h-3">
+                <p className="text-[10px] text-slate-500 dark:text-zinc-400 mb-2.5">
                   {selectedSeries === "ALL" ? "Showing all tool series formats" : selectedSeries === "Standard" ? "General Profiling & Milling" : selectedSeries === "Long" ? "Deep Reach Machining" : "Extra Deep Pocket Clearance"}
                 </p>
               </div>
@@ -575,10 +548,10 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
                   <button
                     key={ser}
                     onClick={() => setSelectedSeries(ser)}
-                    className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${
                       selectedSeries === ser
-                        ? "bg-[#0B65C6] text-white shadow-md shadow-[#0B65C6]/30 scale-105"
-                        : "bg-zinc-100 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200/60 dark:border-zinc-700/50"
+                        ? "bg-[#0B65C6] text-white shadow-sm"
+                        : "bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700 border border-slate-200/80 dark:border-zinc-700"
                     }`}
                   >
                     {ser}
@@ -588,31 +561,31 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
             </div>
 
             {/* Column 2: Hardness & Flutes Specification */}
-            <div className="md:border-r border-zinc-200/60 dark:border-zinc-800 md:pr-6 flex flex-col justify-between h-full">
+            <div className="md:border-r border-slate-200/80 dark:border-zinc-800 md:pr-5 flex flex-col justify-between h-full">
               <div>
-                <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
-                  Hardness Rating & Flutes
+                <span className="text-[9px] font-black text-slate-400 dark:text-zinc-500 uppercase tracking-wider block mb-0.5">
+                  HARDNESS RATING & FLUTES
                 </span>
-                <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
+                <h4 className="text-sm font-black text-slate-900 dark:text-white mb-0.5">
                   {selectedHardness === "ALL" ? "All Hardness" : selectedHardness} • {selectedFlutes === "ALL" ? "All Flutes" : selectedFlutes}
                 </h4>
-                <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-4 h-3">
+                <p className="text-[10px] text-slate-500 dark:text-zinc-400 mb-2.5">
                   Hardness rating and flute configuration
                 </p>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 {/* Hardness Row */}
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[9px] font-black uppercase text-zinc-400 w-14 shrink-0">Grade:</span>
+                  <span className="text-[9px] font-black uppercase text-slate-400 w-12 shrink-0">Grade:</span>
                   {(["ALL", "55 HRC", "65 HRC"] as const).map((hrc) => (
                     <button
                       key={hrc}
                       onClick={() => setSelectedHardness(hrc)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${
                         selectedHardness === hrc
-                          ? "bg-amber-500 text-white shadow-md scale-105"
-                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700"
+                          ? "bg-[#0B65C6] text-white shadow-sm"
+                          : "bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700"
                       }`}
                     >
                       {hrc}
@@ -622,15 +595,15 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
 
                 {/* Flutes Row */}
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[9px] font-black uppercase text-zinc-400 w-14 shrink-0">Flutes:</span>
+                  <span className="text-[9px] font-black uppercase text-slate-400 w-12 shrink-0">Flutes:</span>
                   {(["ALL", "2F", "4F"] as const).map((fl) => (
                     <button
                       key={fl}
                       onClick={() => setSelectedFlutes(fl)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center justify-center cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${
                         selectedFlutes === fl
-                          ? "bg-slate-900 dark:bg-white text-white dark:text-zinc-900 shadow-md scale-105"
-                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700"
+                          ? "bg-[#0B65C6] text-white shadow-sm"
+                          : "bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700"
                       }`}
                     >
                       {fl}
@@ -643,26 +616,26 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
             {/* Column 3: Cutting Diameter Matrix (Ø) */}
             <div className="flex flex-col justify-between h-full">
               <div>
-                <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-1">
-                  Cutting Diameter Matrix (Ø)
+                <span className="text-[9px] font-black text-slate-400 dark:text-zinc-500 uppercase tracking-wider block mb-0.5">
+                  CUTTING DIAMETER MATRIX (Ø)
                 </span>
-                <h4 className="text-xl font-black text-charcoal dark:text-white mb-1">
+                <h4 className="text-sm font-black text-slate-900 dark:text-white mb-0.5">
                   {selectedSize === "ALL" ? "All Diameters" : `Ø${selectedSize} mm`}
                 </h4>
-                <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mb-3 h-3">
+                <p className="text-[10px] text-slate-500 dark:text-zinc-400 mb-2">
                   Select preset size or enter custom Ø below
                 </p>
               </div>
 
               {/* Preset Matrix Buttons & Input Field */}
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <div className="flex items-center gap-1 flex-wrap">
                   <button
                     onClick={() => setSelectedSize("ALL")}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-sans font-black transition-all flex items-center justify-center cursor-pointer ${
+                    className={`px-2 py-0.5 rounded-md text-xs font-black transition-all cursor-pointer ${
                       selectedSize === "ALL"
-                        ? "bg-[#0B65C6] text-white scale-105 shadow-md shadow-[#0B65C6]/30 font-extrabold"
-                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 hover:border-blue-400"
+                        ? "bg-[#0B65C6] text-white shadow-sm"
+                        : "bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 hover:border-blue-400"
                     }`}
                   >
                     ALL
@@ -671,10 +644,10 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
                     <button
                       key={sz}
                       onClick={() => setSelectedSize(sz)}
-                      className={`h-7 px-1.5 min-w-[28px] rounded-lg text-xs font-sans font-black transition-all flex items-center justify-center cursor-pointer ${
+                      className={`h-6 px-1.5 min-w-[26px] rounded-md text-xs font-mono font-black transition-all cursor-pointer ${
                         selectedSize === sz
-                          ? "bg-[#0B65C6] text-white scale-110 shadow-md shadow-[#0B65C6]/30 font-extrabold"
-                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 hover:border-blue-400"
+                          ? "bg-[#0B65C6] text-white shadow-sm"
+                          : "bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 hover:border-blue-400"
                       }`}
                     >
                       {sz}
@@ -683,9 +656,9 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
                 </div>
 
                 {/* Manual Input inline below matrix */}
-                <div className="flex items-center gap-2 pt-1">
-                  <span className="text-[10px] font-extrabold text-zinc-500 dark:text-zinc-400 shrink-0">Custom Ø:</span>
-                  <div className="relative flex-1 max-w-[140px]">
+                <div className="flex items-center gap-2 pt-0.5">
+                  <span className="text-[10px] font-black text-slate-500 dark:text-zinc-400 shrink-0">Custom Ø:</span>
+                  <div className="relative flex-1 max-w-[130px]">
                     <input
                       type="number"
                       step="0.5"
@@ -702,14 +675,14 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
                           if (!isNaN(num)) setSelectedSize(num);
                         }
                       }}
-                      className="w-full pl-2.5 pr-7 py-1 text-xs font-sans font-extrabold bg-zinc-100 dark:bg-zinc-800/80 text-charcoal dark:text-white border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-zinc-400 placeholder:text-[10px]"
+                      className="w-full pl-2 pr-6 py-0.5 text-xs font-mono font-black bg-slate-100 dark:bg-zinc-800 text-slate-900 dark:text-white border border-slate-300 dark:border-zinc-700 rounded-md focus:outline-none focus:border-[#0B65C6]"
                     />
-                    <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-sans font-extrabold text-zinc-400 pointer-events-none">mm</span>
+                    <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400 pointer-events-none">mm</span>
                   </div>
                   {selectedSize !== "ALL" && (
                     <button
                       onClick={() => setSelectedSize("ALL")}
-                      className="text-[10px] font-extrabold text-rose-500 hover:underline cursor-pointer"
+                      className="text-[10px] font-black text-[#0B65C6] hover:underline cursor-pointer"
                     >
                       Reset
                     </button>
@@ -717,32 +690,40 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
                 </div>
               </div>
             </div>
-
           </div>
 
-          {/* Full-Width Bottom Bar: Discount Banner & Price Mode Switcher */}
-          <div className="pt-4 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-4 flex-wrap">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm">
-                <i className="ri-price-tag-3-fill text-emerald-500 text-sm" />
-                62% Special Standard Discount Applied
-              </span>
-              <span className="text-[10px] font-bold text-zinc-400 hidden sm:inline-block">
-                All prices calculated automatically from official 2026 price list
-              </span>
+          {/* Full-Width Bottom Bar: 2026 Price List Card & Display Mode Switcher */}
+          <div className="pt-3 border-t border-slate-200/80 dark:border-zinc-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            
+            {/* 2026 PRICE LIST (62% OFF) Card (Exact Match with Reference Image) */}
+            <div className="bg-[#0B65C6] rounded-2xl p-2.5 px-3.5 text-white flex items-center gap-3 shadow-md shadow-[#0B65C6]/20 select-none shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0 border border-white/20">
+                <i className="ri-file-text-fill text-lg text-white" />
+              </div>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs sm:text-sm font-black tracking-tight text-white uppercase">2026 PRICE LIST</span>
+                  <span className="bg-[#FF8A00] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+                    62% OFF
+                  </span>
+                </div>
+                <span className="text-[10px] font-bold text-blue-100/90 leading-tight">
+                  9-Column Engineering Matrix
+                </span>
+              </div>
             </div>
 
-            {/* Price Display Mode Controls */}
-            <div className="flex items-center gap-1.5 bg-zinc-100 dark:bg-zinc-800/90 p-1 rounded-xl border border-zinc-200 dark:border-zinc-700">
-              <span className="text-[9px] font-black uppercase text-zinc-400 px-2">Display Mode:</span>
+            {/* Display Mode Control Switcher */}
+            <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 bg-slate-100 dark:bg-zinc-800 p-1 sm:p-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 overflow-x-auto">
+              <span className="text-[9px] font-black uppercase text-slate-400 px-1 sm:px-2 shrink-0">Display Mode:</span>
               {(["BOTH", "NET", "LIST"] as const).map((mode) => (
                 <button
                   key={mode}
                   onClick={() => setPriceMode(mode)}
-                  className={`px-3 py-1.5 rounded-lg text-[10px] font-black transition-all cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] font-black transition-all cursor-pointer shrink-0 ${
                     priceMode === mode
-                      ? "bg-[#0B65C6] text-white shadow-md shadow-[#0B65C6]/20 scale-105"
-                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                      ? "bg-[#0B65C6] text-white shadow-sm"
+                      : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
                   }`}
                 >
                   {mode === "BOTH" ? "List & Net (62% OFF)" : mode === "NET" ? "Net Price (62% OFF)" : "List MRP"}
@@ -753,157 +734,124 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
 
         </div>
 
-        {/* ── FLOATING SEARCH & EXPLORE BRIDGE SECTION (MATCHES REFERENCE DESIGN) ── */}
-        <div className="relative -mt-7 mb-10 flex flex-col items-center justify-center z-30 select-none">
-          {/* Floating Search Pill Button */}
-          <button
-            onClick={() => {
-              const tableElem = document.getElementById("specifications-table");
-              if (tableElem) {
-                tableElem.scrollIntoView({ behavior: "smooth", block: "start" });
-              }
-            }}
-            className="group inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#0B65C6] via-[#1294D2] to-[#0091FF] hover:from-[#0954A5] hover:to-[#0B65C6] text-white font-black text-xs uppercase tracking-[0.2em] px-9 py-3.5 rounded-full shadow-xl shadow-[#0B65C6]/35 border-2 border-white dark:border-zinc-900 transition-all duration-300 active:scale-95 hover:scale-105 cursor-pointer"
-          >
-            <i className="ri-search-2-line text-sm transition-transform group-hover:scale-110" />
-            <span>SEARCH CATALOG</span>
-            <i className="ri-arrow-down-line text-sm transition-transform group-hover:translate-y-0.5" />
-          </button>
-
-          {/* Double Chevron "Explore More" Indicator */}
-          <div className="flex items-center gap-2 mt-3 text-[10px] font-black uppercase text-zinc-500 dark:text-zinc-400 tracking-widest animate-bounce">
-            <i className="ri-arrow-down-double-line text-primary text-xs" />
-            <span>Explore Specifications</span>
-            <i className="ri-arrow-down-double-line text-primary text-xs" />
-          </div>
-
-          {/* Quick Info Ribbon Bar with Direct Contact Navigation */}
-          <div className="mt-4 max-w-5xl w-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-2.5 px-5 shadow-lg flex items-center justify-between flex-wrap gap-3">
+        {/* ── QUICK INFO RIBBON BAR (100% RESPONSIVE MOBILE GRID & DESKTOP PILL) ── */}
+        <div className="relative mt-2 mb-6 flex flex-col items-center justify-center z-30 select-none">
+          {/* Quick Info Ribbon Bar */}
+          <div className="max-w-5xl w-full bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl sm:rounded-full p-3 px-4 sm:px-6 shadow-md grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-between gap-3 text-slate-800 dark:text-zinc-200">
             <a
               href="/contact?subject=Ready Stock Availability Inquiry"
-              className="text-[10px] font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="text-xs font-black text-slate-700 dark:text-zinc-300 hover:text-[#0B65C6] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <i className="ri-flashlight-line text-amber-500 text-xs" />
-              Ready Stock Dispatch
+              <i className="ri-flashlight-fill text-amber-500 text-sm shrink-0" />
+              <span className="truncate">Ready Stock</span>
             </a>
-            <span className="text-zinc-300 dark:text-zinc-700 font-light">•</span>
+            
+            <span className="text-slate-300 dark:text-zinc-700 hidden lg:inline">•</span>
+
             <a
               href="/contact?subject=Request Official 2026 Price List PDF (62% Discount Sheet)"
-              className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors flex items-center gap-1.5 cursor-pointer bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20"
+              className="text-xs font-black text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors flex items-center gap-1.5 cursor-pointer bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20 col-span-2 sm:col-span-1 justify-center sm:justify-start"
             >
-              <i className="ri-price-tag-3-fill text-emerald-500 text-xs" />
-              62% OFF Official Price List
+              <i className="ri-price-tag-3-fill text-emerald-500 text-xs shrink-0" />
+              <span>62% OFF Official Price List</span>
             </a>
-            <span className="text-zinc-300 dark:text-zinc-700 font-light">•</span>
+
+            <span className="text-slate-300 dark:text-zinc-700 hidden lg:inline">•</span>
+
             <a
               href="/contact?subject=Purchase Order Submission via Email or WhatsApp"
-              className="text-[10px] font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-emerald-500 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="text-xs font-black text-slate-700 dark:text-zinc-300 hover:text-emerald-500 transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <i className="ri-whatsapp-line text-emerald-500 text-xs" />
-              PO via Email / WhatsApp
+              <i className="ri-whatsapp-fill text-emerald-500 text-sm shrink-0" />
+              <span className="truncate">PO via Email / WhatsApp</span>
             </a>
-            <span className="text-zinc-300 dark:text-zinc-700 font-light">•</span>
+
+            <span className="text-slate-300 dark:text-zinc-700 hidden lg:inline">•</span>
+
             <a
               href="/contact?subject=Bulk Purchase Order Quote (Min Order ₹50k)"
-              className="text-[10px] font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="text-xs font-black text-slate-700 dark:text-zinc-300 hover:text-[#0B65C6] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <i className="ri-truck-line text-blue-500 text-xs" />
-              Min Order: ₹50,000
+              <i className="ri-truck-fill text-[#0088FF] text-sm shrink-0" />
+              <span className="truncate">Min Order: ₹50,000</span>
             </a>
-            <span className="text-zinc-300 dark:text-zinc-700 font-light">•</span>
+
+            <span className="text-slate-300 dark:text-zinc-700 hidden lg:inline">•</span>
+
             <a
               href="/contact?subject=General Inquiry & Order Request"
-              className="inline-flex items-center gap-1 text-[10px] font-black uppercase text-white bg-primary hover:bg-primary/90 px-3 py-1 rounded-lg transition-all duration-200 hover:scale-105 active:scale-95 shadow-sm cursor-pointer"
+              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1 text-[11px] font-black uppercase text-white bg-[#0B65C6] hover:bg-blue-600 px-4 py-1.5 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 shadow-sm cursor-pointer"
             >
-              <i className="ri-mail-send-line text-xs" />
-              Contact Page
+              <i className="ri-mail-send-fill text-xs" />
+              <span>CONTACT PAGE</span>
               <i className="ri-arrow-right-s-line text-xs" />
             </a>
           </div>
         </div>
 
-        {/* ── PREMIUM FULL SPECIFICATIONS TABLE ── */}
-        <div id="specifications-table" className="mt-6 rounded-2xl overflow-hidden border border-zinc-200/60 dark:border-zinc-800/60 bg-white dark:bg-charcoal/30">
+        {/* ── PREMIUM FULL SPECIFICATIONS TABLE (Full Width Edge-to-Edge on Mobile) ── */}
+        <div id="specifications-table" className="-mx-6 sm:mx-0 mt-6 rounded-none sm:rounded-3xl overflow-hidden border-y sm:border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-2xl">
           
-          {/* Mini Hero Header with Sleek Metallic Background */}
-          <div className="relative overflow-hidden h-[110px] md:h-[135px] flex items-end select-none bg-gradient-to-r from-zinc-950 via-charcoal to-zinc-900 border-b border-zinc-800">
-            {/* Background pattern & accent glow */}
-            <div className="absolute inset-0 z-0">
-              <div className="absolute inset-0 bg-[radial-gradient(#1294D2_1px,transparent_1px)] [background-size:16px_16px] opacity-10" />
-              <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+          {/* Official Royal Blue Header Banner (Matching HSS Taps) */}
+          <div className="bg-gradient-to-r from-[#094892] via-[#0B65C6] to-[#094892] px-4 sm:px-8 py-5 border-b border-blue-400/20 text-white flex flex-col md:flex-row md:items-center justify-between gap-3 select-none shadow-md">
+            <div>
+              <span className="text-[9px] font-black uppercase text-cyan-200 tracking-widest block mb-1">
+                OFFICIAL ENGINEERING PRICE CATALOGUE
+              </span>
+              <h3 className="text-lg sm:text-2xl font-black tracking-tight text-white leading-tight">
+                Solid Carbide {toolType === "endmill" ? "End Mills" : "Ball Noses"} Pricing Matrix
+              </h3>
             </div>
-
-            {/* Content overlay */}
-            <div className="relative z-20 w-full px-6 md:px-8 pb-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2.5 mb-1.5">
-                  <div className="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center border border-primary/30">
-                    <i className="ri-list-settings-line text-primary text-xs" />
-                  </div>
-                  <span className="text-[9px] font-black uppercase tracking-[0.25em] text-primary">Full Product Specifications</span>
-                </div>
-                <h3 className="text-lg md:text-xl font-black text-white tracking-tight leading-tight">
-                  {selectedSeries === "ALL" ? "All Series" : `${selectedSeries} Series`} — {toolType === "endmill" ? "Solid Carbide End Mills" : "Solid Carbide Ball Noses"}
-                </h3>
-                <p className="text-[10px] text-zinc-400 font-medium mt-0.5">
-                  {solidCarbideData.length} catalog items • {selectedHardness === "ALL" ? "55 HRC & 65 HRC Grades" : selectedHardness} • {selectedFlutes === "ALL" ? "2F & 4F Flutes" : selectedFlutes}
-                </p>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="text-[9px] font-black uppercase bg-white/10 text-white border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md flex items-center gap-1.5">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-                  </span>
-                  {solidCarbideData.length} Items Available
-                </span>
-              </div>
+            <div className="flex items-center gap-2 text-xs font-bold text-blue-100 shrink-0">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              Showing {solidCarbideData.length} Cutter Specifications
             </div>
           </div>
 
-          {/* Top accent gradient bar */}
-          <div className="h-[3px] w-full bg-gradient-to-r from-primary via-primary/60 to-accent" />
-
-          {/* Premium Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse select-none">
+          {/* Table Container */}
+          <div className="overflow-x-auto w-full">
+            <table className="w-full text-left border-collapse select-none min-w-[850px]">
+              
+              {/* Multi-Level Engineering Table Header (Exact Match with HSS Taps) */}
               <thead>
-                <tr className="bg-charcoal dark:bg-zinc-900">
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400 w-10 text-center">
-                    <span className="flex items-center justify-center gap-1"><i className="ri-hashtag text-primary/60 text-[9px]" />S.No</span>
+                {/* Level 1 Group Header */}
+                <tr className="bg-[#083A76] text-white text-[10px] font-black uppercase tracking-widest border-b border-blue-400/20">
+                  <th colSpan={5} className="py-3 px-4 text-center border-r border-blue-400/20 bg-[#073062] whitespace-nowrap">
+                    PRODUCT SPECIFICATIONS
                   </th>
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                    <span className="flex items-center gap-1.5"><i className="ri-focus-3-line text-primary/60 text-[9px]" />Dia (mm)</span>
-                  </th>
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                    <span className="flex items-center gap-1.5"><i className="ri-bar-chart-2-line text-primary/60 text-[9px]" />Flutes</span>
-                  </th>
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                    <span className="flex items-center gap-1.5"><i className="ri-ruler-line text-primary/60 text-[9px]" />Shank Dia</span>
-                  </th>
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                    <span className="flex items-center gap-1.5"><i className="ri-expand-width-line text-primary/60 text-[9px]" />Overall Length</span>
-                  </th>
-
-                  {/* Hardness Price Columns based on Filter & Price Mode */}
                   {(selectedHardness === "ALL" || selectedHardness === "55 HRC") && (
-                    <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                      <span className="flex items-center gap-1.5">
-                        <i className="ri-money-rupee-circle-line text-emerald-500 text-[9px]" />
-                        Price 55 HRC {priceMode === "BOTH" ? "(Net & List)" : priceMode === "NET" ? "(62% Net)" : "(List MRP)"}
-                      </span>
+                    <th className="py-3 px-4 text-center bg-[#3D2C02] border-r border-amber-500/20 text-amber-300 font-black whitespace-nowrap">
+                      55 HRC GRADE (NET & LIST)
                     </th>
                   )}
                   {(selectedHardness === "ALL" || selectedHardness === "65 HRC") && (
-                    <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400">
-                      <span className="flex items-center gap-1.5">
-                        <i className="ri-money-rupee-circle-line text-emerald-500 text-[9px]" />
-                        Price 65 HRC {priceMode === "BOTH" ? "(Net & List)" : priceMode === "NET" ? "(62% Net)" : "(List MRP)"}
-                      </span>
+                    <th className="py-3 px-4 text-center bg-[#074D9A] border-r border-blue-400/20 text-cyan-200 font-black whitespace-nowrap">
+                      65 HRC GRADE (NANO COATED)
+                    </th>
+                  )}
+                  <th className="py-3 px-4 text-center bg-[#073062] whitespace-nowrap">RFQ</th>
+                </tr>
+
+                {/* Level 2 Sub-Header Columns */}
+                <tr className="bg-[#07366E] text-blue-100 text-[9px] font-black uppercase tracking-wider border-b border-blue-400/20">
+                  <th className="py-3.5 px-4 w-10 text-center whitespace-nowrap">S.No</th>
+                  <th className="py-3.5 px-4 whitespace-nowrap">Dia (mm)</th>
+                  <th className="py-3.5 px-4 whitespace-nowrap">Flutes</th>
+                  <th className="py-3.5 px-4 whitespace-nowrap">Shank Dia</th>
+                  <th className="py-3.5 px-4 border-r border-blue-400/20 whitespace-nowrap">Overall Length</th>
+
+                  {(selectedHardness === "ALL" || selectedHardness === "55 HRC") && (
+                    <th className="py-3.5 px-4 text-amber-300 bg-[#064284] border-r border-amber-500/20 whitespace-nowrap">
+                      Price 55 HRC {priceMode === "BOTH" ? "(Net & List)" : priceMode === "NET" ? "(62% Net)" : "(List MRP)"}
+                    </th>
+                  )}
+                  {(selectedHardness === "ALL" || selectedHardness === "65 HRC") && (
+                    <th className="py-3.5 px-4 text-rose-300 bg-[#074D9A] border-r border-blue-400/20 whitespace-nowrap">
+                      Price 65 HRC {priceMode === "BOTH" ? "(Net & List)" : priceMode === "NET" ? "(62% Net)" : "(List MRP)"}
                     </th>
                   )}
 
-                  <th className="py-4 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-300 dark:text-zinc-400 text-right">Quote</th>
+                  <th className="py-3.5 px-4 text-center bg-[#073062] whitespace-nowrap">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -1067,38 +1015,38 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 select-none">
             <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
               <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Minimum Order</span>
-              <span className="text-sm font-sans font-black text-charcoal dark:text-white block">₹50,000</span>
-              <span className="text-[9px] font-bold text-amber-600 dark:text-amber-400 block mt-0.5">Ready Stock</span>
+              <span className="text-sm font-sans font-black text-slate-900 dark:text-white block">₹50,000</span>
+              <span className="text-[9px] font-bold text-slate-500 dark:text-zinc-400 block mt-0.5">Ready Stock</span>
             </div>
             
             <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
               <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Purchase Order</span>
-              <span className="text-xs font-black text-charcoal dark:text-white block">Accepted via</span>
-              <span className="text-[10px] font-bold text-primary block mt-0.5">Email or WhatsApp</span>
+              <span className="text-xs font-black text-slate-900 dark:text-white block">Accepted via</span>
+              <span className="text-[9px] font-bold text-slate-500 dark:text-zinc-400 block mt-0.5">Email / WhatsApp</span>
             </div>
 
             <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
               <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Freight & GST</span>
-              <span className="text-xs font-black text-amber-600 dark:text-amber-400 block">Freight: Extra</span>
-              <span className="text-[10px] font-extrabold text-rose-500 block mt-0.5">GST: Extra</span>
+              <span className="text-xs font-black text-slate-900 dark:text-white block">Freight: Extra</span>
+              <span className="text-[9px] font-bold text-slate-500 dark:text-zinc-400 block mt-0.5">GST: Extra</span>
             </div>
 
             <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
               <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Price List</span>
-              <span className="text-xs font-black text-charcoal dark:text-white block">Edition 2026</span>
-              <span className="text-[9px] font-bold text-zinc-400 block mt-0.5">Official Sheet</span>
+              <span className="text-xs font-black text-slate-900 dark:text-white block">Edition 2026</span>
+              <span className="text-[9px] font-bold text-slate-500 dark:text-zinc-400 block mt-0.5">Official Sheet</span>
             </div>
 
             <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
               <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Effective From</span>
-              <span className="text-xs font-sans font-black text-charcoal dark:text-white block">01-03-2026</span>
-              <span className="text-[9px] font-bold text-zinc-400 block mt-0.5">Active Rate</span>
+              <span className="text-xs font-sans font-black text-slate-900 dark:text-white block">01-03-2026</span>
+              <span className="text-[9px] font-bold text-slate-500 dark:text-zinc-400 block mt-0.5">Active Rate</span>
             </div>
 
             <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
               <span className="text-[9px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-0.5">Valid Upto</span>
-              <span className="text-xs font-sans font-black text-emerald-600 dark:text-emerald-400 block">31-01-2026</span>
-              <span className="text-[9px] font-bold text-emerald-600/70 block mt-0.5">Guaranteed Price</span>
+              <span className="text-xs font-sans font-black text-slate-900 dark:text-white block">31-01-2026</span>
+              <span className="text-[9px] font-bold text-slate-500 dark:text-zinc-400 block mt-0.5">Guaranteed Price</span>
             </div>
           </div>
         </div>
@@ -1315,10 +1263,10 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
           </div>
 
         </div>
+        </div>
 
     
 
-    </div>
     </div>
   );
 }

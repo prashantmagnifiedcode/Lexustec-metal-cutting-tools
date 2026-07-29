@@ -57,7 +57,7 @@ export default function MobileDrawer({
 
       {/* Mobile Menu Backdrop */}
       <div
-        className={`md:hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] transition-opacity duration-500 ${
+        className={`lg:hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] transition-opacity duration-500 ${
           isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
         }`}
         onClick={() => setIsMobileMenuOpen(false)}
@@ -65,7 +65,7 @@ export default function MobileDrawer({
 
       {/* Floating Side Drawer Container */}
       <div
-        className={`md:hidden fixed top-3 left-3 bottom-3 w-[280px] sm:w-[300px] z-[70] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`lg:hidden fixed top-3 left-3 bottom-3 w-[280px] sm:w-[300px] z-[70] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-[120%]"
         }`}
       >

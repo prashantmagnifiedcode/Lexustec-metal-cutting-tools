@@ -168,16 +168,6 @@ export function SolidCarbideToolsBanner() {
               />
             </div>
 
-            {/* Floating 3D White Category Badge */}
-            <div className="absolute top-0 right-1 sm:right-3 bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl p-1.5 sm:p-2.5 shadow-xl z-30 flex flex-col items-center text-center">
-              <span className="text-xl sm:text-3xl font-black text-[#0B65C6] dark:text-blue-400 leading-none">
-                5
-              </span>
-              <span className="text-[7px] sm:text-[8px] font-black uppercase tracking-wider text-slate-800 dark:text-zinc-200 mt-0.5 leading-tight max-w-[55px] sm:max-w-[65px]">
-                PRODUCT CATEGORIES
-              </span>
-            </div>
-
           </div>
 
         </div>

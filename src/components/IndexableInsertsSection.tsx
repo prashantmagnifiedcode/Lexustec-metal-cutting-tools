@@ -35,7 +35,7 @@ const categoryCards = [
     titleSuffix: "INSERTS",
     description: "CNMG, DNMG, WNMG inserts for steel, stainless & cast iron.",
     href: "/products/inserts/turning",
-    image: `${IMAGE_BASE_URL}/turing_insert_card.png`,
+    image: `${IMAGE_BASE_URL}/Turning_inserts.png`,
   },
   {
     id: "02",
@@ -176,16 +176,6 @@ export function IndexableInsertsBanner() {
               />
             </div>
 
-            {/* Floating 3D White Category Badge */}
-            <div className="absolute top-0 right-1 sm:right-3 bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl p-1.5 sm:p-2.5 shadow-xl z-30 flex flex-col items-center text-center">
-              <span className="text-xl sm:text-3xl font-black text-[#0B65C6] dark:text-blue-400 leading-none">
-                6
-              </span>
-              <span className="text-[7px] sm:text-[8px] font-black uppercase tracking-wider text-slate-800 dark:text-zinc-200 mt-0.5 leading-tight max-w-[55px] sm:max-w-[65px]">
-                PRODUCT CATEGORIES
-              </span>
-            </div>
-
           </div>
 
         </div>
@@ -202,7 +192,7 @@ export function IndexableInsertsGrid() {
         <Link
           key={card.id}
           href={card.href}
-          className="group relative flex bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-[18px] sm:rounded-[22px] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#0B65C6] transition-all duration-300 transform hover:-translate-y-1 min-h-[130px] sm:min-h-[155px]"
+          className="group relative flex bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-[18px] sm:rounded-[22px] overflow-hidden hover:border-[#0B65C6] transition-all duration-300 transform hover:-translate-y-1 min-h-[130px] sm:min-h-[155px]"
         >
           
           {/* Left Dark Background Section */}
@@ -215,14 +205,14 @@ export function IndexableInsertsGrid() {
             />
 
             {/* Bottom Right Blue Corner Accent Ribbon */}
-            <div className="absolute bottom-0 right-0 w-6 sm:w-7 h-6 sm:h-7 bg-[#0B65C6] z-20 pointer-events-none transform translate-x-2 translate-y-2 rotate-45 shadow-md" />
+            <div className="absolute bottom-0 right-0 w-6 sm:w-7 h-6 sm:h-7 bg-[#0B65C6] z-20 pointer-events-none transform translate-x-2 translate-y-2 rotate-45" />
 
             {/* PRODUCT INSERT CATEGORY IMAGE */}
             <div className="relative w-full h-full flex items-center justify-center z-10 overflow-hidden">
               <img
                 src={card.image}
                 alt={`${card.titlePrefix} ${card.titleSuffix}`}
-                className="absolute inset-0 m-auto w-full h-full object-contain max-h-[125px] sm:max-h-[160px] scale-115 sm:scale-125 group-hover:scale-135 sm:group-hover:scale-140 transition-transform duration-500 filter drop-shadow-[0_8px_22px_rgba(0,0,0,0.75)]"
+                className="absolute inset-0 m-auto w-full h-full object-contain max-h-[125px] sm:max-h-[160px] scale-115 sm:scale-125 group-hover:scale-135 sm:group-hover:scale-140 transition-transform duration-500"
                 onError={(e) => {
                   const target = e.target as HTMLElement;
                   target.style.display = "none";
