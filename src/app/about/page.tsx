@@ -12,184 +12,125 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="flex flex-col min-h-screen font-sans bg-zinc-50 dark:bg-[#0a0a0a] overflow-hidden selection:bg-primary/30">
+    <div className="flex flex-col min-h-screen font-sans bg-zinc-50 dark:bg-[#0a111d] overflow-hidden selection:bg-primary/30">
       
-      {/* ── 1. IMMERSIVE HERO SECTION ── */}
-      <section className="relative w-full min-h-[90vh] flex items-center justify-center pt-32 pb-20 px-6">
-        {/* Background Image & Overlays */}
-        <div className="absolute inset-0 z-0">
+      {/* ── 1. MINIMAL VISUAL HERO SECTION ── */}
+      <section className="relative w-full min-h-screen flex items-center px-6 md:px-12 lg:px-24">
+        <div className="absolute inset-0 z-0 bg-[#070b14]">
           <Image
-            src={`${IMAGE_BASE_URL}/lexustec_product_section.png`}
+            src={`${IMAGE_BASE_URL}/Lexustec_insert.png`}
             alt="LexusTec Precision CNC Machining"
             fill
-            className="object-cover object-center opacity-90 dark:opacity-60 mix-blend-luminosity"
+            className="object-cover object-center"
             priority
           />
-          {/* Heavy Gradient Overlays for Depth */}
-          <div className="absolute inset-0 bg-gradient-to-b from-zinc-50/80 via-transparent to-zinc-50 dark:from-[#0a0a0a]/90 dark:via-[#0a0a0a]/60 dark:to-[#0a0a0a]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-accent/10 dark:from-primary/20 dark:to-accent/20 mix-blend-overlay" />
+          {/* Very subtle dark gradient on the far left just to ensure text crispness, no spreading colors */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-zinc-50 to-transparent dark:from-[#0a111d]" />
         </div>
 
-        {/* Ambient Blur Orbs */}
-        <div className="absolute top-1/4 left-1/4 w-[40vw] h-[40vw] bg-primary/20 dark:bg-primary/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
-        <div className="absolute bottom-1/4 right-1/4 w-[50vw] h-[50vw] bg-accent/20 dark:bg-accent/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen" />
+        <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col items-start text-left pt-12 md:pt-20">
+          <div className="w-full md:w-3/4 lg:w-[55%] flex flex-col items-start">
+            <h1 className="text-5xl md:text-6xl lg:text-[5rem] font-black tracking-tighter text-white leading-[1.05] mb-6 animate-fade-in drop-shadow-2xl" style={{ animationDelay: '100ms' }}>
+              The force <br /> behind <br />
+              <span className="text-primary drop-shadow-xl block mt-2">
+                modern industry.
+              </span>
+            </h1>
+            
+            <p className="text-lg md:text-xl text-zinc-300 max-w-md font-light tracking-wide mb-12 animate-fade-in drop-shadow-lg" style={{ animationDelay: '200ms' }}>
+              Elite CNC tooling. Engineered for zero compromises.
+            </p>
+          </div>
+        </div>
 
-        <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center">
-
-          <h1 className="text-5xl md:text-6xl font-black tracking-tighter text-zinc-900 dark:text-white leading-[1.05] mb-8 drop-shadow-sm flex flex-col items-center">
-            <Image 
-              src="/lexustec_blue_text_transparent.png" 
-              alt="LexusTec" 
-              width={600} 
-              height={200} 
-              className="w-auto h-24 md:h-32 lg:h-40 mb-4 md:mb-6 object-contain" 
-            />
-            <span className="block">
-              that <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">drives industry.</span>
-            </span>
-          </h1>
-          
-          <p className="text-lg md:text-xl text-zinc-700 dark:text-zinc-300 max-w-2xl leading-relaxed mb-12 font-medium">
-            We provide elite machine shops with the highest grade indexable inserts, solid carbide cutters, and CNC tooling to maximize efficiency and reduce costs.
-          </p>
-          
-          <Link 
-            href="/catalogue"
-            className="group relative px-10 py-5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-black text-lg rounded-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3 overflow-hidden shadow-lg shadow-primary/10"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <span className="relative z-10 group-hover:text-white transition-colors">Explore Catalogue</span>
-            <i className="ri-arrow-right-line relative z-10 group-hover:text-white transition-transform group-hover:translate-x-1"></i>
-          </Link>
+        {/* Scroll Indicator */}
+        <div className="absolute bottom-10 left-6 md:left-12 lg:left-24 flex flex-col items-start gap-2 animate-fade-in opacity-60 text-white" style={{ animationDelay: '500ms' }}>
+          <div className="w-px h-12 bg-gradient-to-b from-white to-transparent ml-2" />
+          <span className="text-xs uppercase tracking-widest font-semibold drop-shadow-md">Scroll to explore</span>
         </div>
       </section>
 
-      {/* ── 2. FLOATING STATS BAR ── */}
-      <section className="relative z-20 -mt-20 px-6 max-w-7xl mx-auto w-full">
-        <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-white/50 dark:border-zinc-700/50 rounded-[2.5rem] p-8 md:p-12 shadow-lg dark:shadow-md">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 divide-y md:divide-y-0 md:divide-x divide-zinc-200/50 dark:divide-zinc-800/50">
+      {/* ── 2. MINIMAL STATS ── */}
+      <section className="relative z-20 px-6 max-w-5xl mx-auto w-full -mt-24">
+        <div className="bg-white/70 dark:bg-[#0F172A]/70 backdrop-blur-2xl border border-white/50 dark:border-primary/20 rounded-3xl p-10 shadow-2xl shadow-primary/5">
+          <div className="flex flex-col md:flex-row justify-around items-center gap-12 md:gap-4 divide-y md:divide-y-0 md:divide-x divide-zinc-200/50 dark:divide-primary/20">
             {[
               { label: "Precision Tools", value: "15,000+" },
-              { label: "Quality Standard", value: "ISO 9001" },
-              { label: "Defect-Free Rate", value: "99.9%" },
+              { label: "Defect-Free", value: "99.9%" },
               { label: "Global Partners", value: "250+" },
             ].map((stat, i) => (
-              <div key={i} className="flex flex-col items-center justify-center text-center pt-6 first:pt-0 md:pt-0 md:px-4 group">
-                <span className="text-3xl md:text-4xl font-black text-zinc-900 dark:text-white mb-3 group-hover:scale-110 group-hover:text-primary transition-all duration-300 drop-shadow-sm">{stat.value}</span>
-                <span className="text-xs font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-300 transition-colors">{stat.label}</span>
+              <div key={i} className="flex flex-col items-center justify-center text-center w-full group pt-8 first:pt-0 md:pt-0">
+                <span className="text-4xl md:text-5xl font-black text-zinc-900 dark:text-white mb-2 group-hover:scale-105 group-hover:text-primary transition-all duration-300">{stat.value}</span>
+                <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary dark:text-primary-light/80">{stat.label}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── 3. THE STORY (SMOOTH INTERACTIVE) ── */}
-      <section className="py-32 px-6 relative">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
-          {/* Sticky Left Title */}
-          <div className="w-full lg:w-1/3 self-start lg:sticky lg:top-32">
-            <h2 className="text-3xl md:text-4xl font-black text-zinc-900 dark:text-white mb-6 leading-tight">
-              A legacy of <br className="hidden lg:block"/>
-              <span className="text-primary">uncompromising</span><br className="hidden lg:block"/> quality.
-            </h2>
-            <div className="w-20 h-2 bg-gradient-to-r from-primary to-accent rounded-full"></div>
-          </div>
-          
-          {/* Scroll Content */}
-          <div className="w-full lg:w-2/3 flex flex-col gap-12">
-            <div className="bg-white/60 dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200/50 dark:border-zinc-800/50 p-10 rounded-3xl hover:bg-white/90 dark:hover:bg-zinc-800/90 transition-colors duration-500 shadow-sm">
-              <p className="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed font-medium">
-                Founded with a relentless drive for perfection, LexusTec has evolved into an industry leader in cutting-edge manufacturing solutions. We understand that in modern manufacturing, the difference between success and failure is often measured in microns.
-              </p>
-            </div>
-            
-            <div className="bg-white/60 dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200/50 dark:border-zinc-800/50 p-10 rounded-3xl hover:bg-white/90 dark:hover:bg-zinc-800/90 transition-colors duration-500 shadow-sm">
-              <p className="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed font-medium">
-                Our mission is not merely to supply tools, but to provide the foundation for your most ambitious projects. By partnering with the world's most advanced metallurgical facilities, we ensure every insert and cutter bearing our name represents the pinnacle of material science and engineering.
-              </p>
-            </div>
-          </div>
+      {/* ── 3. IMPACTFUL QUOTE / STORY ── */}
+      <section className="py-40 px-6 relative flex items-center justify-center min-h-[60vh]">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.02] to-transparent pointer-events-none" />
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <i className="ri-double-quotes-l text-6xl text-primary/20 absolute -top-12 -left-8 md:-left-16" />
+          <h2 className="text-3xl md:text-5xl font-bold text-zinc-800 dark:text-zinc-200 leading-tight mb-8">
+            "In modern manufacturing, the difference between <span className="text-primary">success and failure</span> is measured in microns. We provide the foundation for your most ambitious projects."
+          </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
         </div>
       </section>
 
-      {/* ── 4. OUR STANDARDS (PREMIUM CARDS) ── */}
-      <section className="py-32 px-6 bg-zinc-100/50 dark:bg-zinc-950/50 border-y border-zinc-200/50 dark:border-zinc-900/50 relative overflow-hidden">
-        {/* Subtle Background Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[600px] bg-primary/5 dark:bg-primary/5 rounded-full blur-[150px] pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-black text-zinc-900 dark:text-white mb-6">Our Standards</h2>
-            <p className="text-lg text-zinc-500 dark:text-zinc-400 max-w-2xl mx-auto">Engineered without compromise.</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { 
-                title: "Premium Materials", 
-                desc: "Micro-grain carbide structures engineered for ultimate endurance and heat resistance during continuous machining.",
-                icon: "ri-diamond-line"
-              },
-              { 
-                title: "Advanced Coatings", 
-                desc: "Proprietary PVD and CVD layering techniques designed to drastically extend tool life and improve surface finishes.",
-                icon: "ri-layers-3-line"
-              },
-              { 
-                title: "Rigorous Testing", 
-                desc: "Every batch undergoes strict micron-level tolerance verification to ensure absolute consistency across all your production runs.",
-                icon: "ri-microscope-line"
-              }
-            ].map((feature, i) => (
-              <div 
-                key={i} 
-                className="group relative flex flex-col p-10 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200/60 dark:border-zinc-800/60 rounded-[2.5rem] hover:-translate-y-2 transition-all duration-500 shadow-md hover:shadow-lg overflow-hidden"
-              >
-                {/* Hover Gradient Border Effect via pseudo-element background */}
-                <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                
-                <div className="w-16 h-16 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 flex items-center justify-center mb-8 text-3xl text-primary group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-sm relative z-10">
-                  <i className={feature.icon}></i>
+      {/* ── 4. SLEEK STANDARDS GRID ── */}
+      <section className="py-32 px-6 bg-white dark:bg-[#0B1120] relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row gap-16 items-center">
+            <div className="w-full md:w-1/3">
+              <h2 className="text-4xl md:text-5xl font-black text-zinc-900 dark:text-white mb-6 leading-tight">
+                Engineered <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">without</span><br />
+                compromise.
+              </h2>
+            </div>
+            
+            <div className="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-8">
+              {[
+                { title: "Premium Materials", icon: "ri-diamond-line" },
+                { title: "Advanced Coatings", icon: "ri-layers-3-line" },
+                { title: "Micron Precision", icon: "ri-focus-3-line" },
+                { title: "Rigorous Testing", icon: "ri-microscope-line" }
+              ].map((feature, i) => (
+                <div key={i} className="group flex items-center gap-6 p-8 bg-zinc-50 dark:bg-[#0F172A] rounded-3xl border border-zinc-100 dark:border-primary/10 hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
+                  <div className="w-14 h-14 rounded-full bg-white dark:bg-[#131C2D] shadow-sm flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <i className={`${feature.icon} text-2xl`}></i>
+                  </div>
+                  <h3 className="text-xl font-bold text-zinc-900 dark:text-white">{feature.title}</h3>
                 </div>
-                <h3 className="text-xl font-black text-zinc-900 dark:text-white mb-4 relative z-10 group-hover:text-primary transition-colors">{feature.title}</h3>
-                <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium relative z-10 group-hover:text-zinc-700 dark:group-hover:text-zinc-300 transition-colors">{feature.desc}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── 5. DYNAMIC FLOATING CTA ── */}
-      <section className="py-32 px-6">
-        <div className="max-w-6xl mx-auto relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent rounded-[3rem] blur-2xl opacity-30 dark:opacity-20 pointer-events-none" />
+      {/* ── 5. ULTRA-MINIMAL CTA ── */}
+      <section className="py-40 px-6 relative overflow-hidden flex justify-center">
+        <div className="absolute inset-0 bg-primary/5 dark:bg-primary/10 rounded-t-[4rem] md:rounded-t-[8rem]" />
+        
+        <div className="absolute bottom-0 w-full h-[50vh] bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent pointer-events-none" />
+
+        <div className="max-w-3xl relative z-10 text-center">
+          <h2 className="text-5xl md:text-7xl font-black text-zinc-900 dark:text-white tracking-tighter mb-12">
+            Ready to <br />
+            <span className="text-primary">upgrade?</span>
+          </h2>
           
-          <div className="relative bg-white dark:bg-charcoal border border-zinc-200 dark:border-zinc-800 rounded-[3rem] p-12 md:p-24 flex flex-col items-center text-center shadow-lg overflow-hidden">
-            {/* Inner glowing orb */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-            
-            <h2 className="text-4xl md:text-5xl font-black text-zinc-900 dark:text-white mb-8 tracking-tighter">
-              Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">upgrade?</span>
-            </h2>
-            <p className="text-lg text-zinc-500 dark:text-zinc-400 mb-12 max-w-3xl font-medium leading-relaxed">
-              Contact our engineering team to discuss how LexusTec can improve your cycle times and reduce cost-per-part.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-6">
-              <Link 
-                href="/contact"
-                className="px-10 py-5 bg-gradient-to-r from-primary to-accent text-white font-black text-lg rounded-2xl hover:scale-105 hover:shadow-[0_0_40px_rgba(0,112,243,0.4)] transition-all duration-300 flex items-center justify-center"
-              >
-                Contact Sales
-              </Link>
-              <Link 
-                href="/catalogue"
-                className="px-10 py-5 bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-white font-black text-lg rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:scale-105 transition-all duration-300 flex items-center justify-center"
-              >
-                Browse Products
-              </Link>
-            </div>
-          </div>
+          <Link 
+            href="/contact"
+            className="inline-flex px-12 py-5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-black text-lg tracking-wide rounded-full hover:scale-105 hover:shadow-[0_0_40px_rgba(11,101,198,0.4)] transition-all duration-300 items-center justify-center group"
+          >
+            <span>Contact Engineering</span>
+            <i className="ri-arrow-right-line ml-3 group-hover:translate-x-2 transition-transform"></i>
+          </Link>
         </div>
       </section>
 

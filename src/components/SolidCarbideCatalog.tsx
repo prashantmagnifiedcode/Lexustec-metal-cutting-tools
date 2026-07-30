@@ -422,19 +422,23 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
   };
 
   // Hero background auto-scrolling slides
-  const heroSlides = [
-    "/hero_carbide.png",
-    "/hero_cnc.png",
-    "/hero_inserts.png"
-  ];
+  const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/Lexustec_Metal_Cutting_Tools/Product%20Image";
+  
+  const heroSlides = toolType === "endmill" 
+    ? [`${IMAGE_BASE_URL}/Lexustec_55HRC_65HRC_Endmill.png`]
+    : toolType === "ball-nose"
+      ? [`${IMAGE_BASE_URL}/Lexustec_55HRC_65HRC_BallNose.png`]
+      : [
+          "/hero_carbide.png",
+          "/hero_cnc.png",
+          "/hero_inserts.png"
+        ];
+
   const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
+  const [heroLoaded, setHeroLoaded] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentHeroSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    setHeroLoaded(true);
   }, []);
 
   return (
@@ -449,15 +453,15 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
             return (
               <div
                 key={slide}
-                className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-                  isActive ? "opacity-50" : "opacity-0 pointer-events-none"
+                className={`absolute inset-0 w-full h-full transform transition-all duration-[1500ms] ease-out ${
+                  isActive && heroLoaded ? "opacity-80 translate-y-0 scale-100" : "opacity-0 translate-y-12 scale-105 pointer-events-none"
                 }`}
               >
                 <Image
                   src={slide}
                   alt="Solid carbide tooling background"
                   fill
-                  className="object-cover object-center scale-105"
+                  className="object-cover object-[100%_40%] scale-105"
                   sizes="100vw"
                   priority={idx === 0}
                 />
@@ -465,8 +469,8 @@ function CatalogContent({ toolType }: SolidCarbideCatalogProps) {
             );
           })}
           {/* Black Overlay masks for readability */}
-          <div className="absolute inset-0 bg-black/55 mix-blend-multiply z-1" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/25 to-black/75 z-2 pointer-events-none" />
+          <div className="absolute inset-0 bg-black/40 mix-blend-multiply z-1" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/20 to-black/60 z-2 pointer-events-none" />
           {/* Dot grid pattern */}
           <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(#3b82f6_1.5px,transparent_1.5px)] [background-size:16px_16px] z-2 pointer-events-none" />
         </div>

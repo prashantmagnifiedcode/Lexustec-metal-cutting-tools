@@ -163,7 +163,17 @@ const HSS_TAPS_DATASET: HSSTapRecord[] = [
   { id: "tap-37", size: "M10.0", pitch: "1.50", standard: "DIN-371", uncoatedStraight: 818, uncoatedSpiralPoint: 985, uncoatedSpiralFlute: 1098, tinStraight: 950, tinSpiralPoint: 1118, tinSpiralFlute: 1230, tialnStraight: 1050, tialnSpiralPoint: 1218, tialnSpiralFlute: 1330 },
 ];
 
-const heroSlides = ["/Lexustec_Logo.png", "/Lexustec_blue_text_logo.png"];
+const IMAGE_BASE_URL = "https://res.cloudinary.com/dqsfpok4o/image/upload/Lexustec_Metal_Cutting_Tools/Product%20Image";
+
+const getHeroImage = (tab: string) => {
+  switch (tab) {
+    case "hand-tap": return `${IMAGE_BASE_URL}/Lexustec_Hand_Taps.png`;
+    case "machine-tap": return `${IMAGE_BASE_URL}/Lexustec_Machine_Taps.png`;
+    case "pipe-tap": return `${IMAGE_BASE_URL}/Lexustec_Pipe_Taps.png`;
+    case "roll-tap":
+    default: return `${IMAGE_BASE_URL}/Lexustec_Roll_Taps.png`;
+  }
+};
 
 export default function HSSTapCatalog({ initialTab = "roll-tap" }: { initialTab?: string }) {
   const router = useRouter();
@@ -171,7 +181,7 @@ export default function HSSTapCatalog({ initialTab = "roll-tap" }: { initialTab?
   // Active Tab: "roll-tap" | "hand-tap" | "machine-tap" | "pipe-tap" | "price-list"
   const [activeTab, setActiveTab] = useState<TabType>((initialTab as TabType) || "roll-tap");
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
+  const [heroLoaded, setHeroLoaded] = useState(false);
 
   // Price List Matrix filters
   const [selectedStandard, setSelectedStandard] = useState<HSSStandardType>("ALL");
@@ -186,10 +196,7 @@ export default function HSSTapCatalog({ initialTab = "roll-tap" }: { initialTab?
   }, [initialTab]);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentHeroSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5000);
-    return () => clearInterval(interval);
+    setHeroLoaded(true);
   }, []);
 
   const handleAddToBasket = (category: TabType, item: TapCategoryData) => {
@@ -250,28 +257,23 @@ export default function HSSTapCatalog({ initialTab = "roll-tap" }: { initialTab?
       {/* ── ORIGINAL FULL-WIDTH HERO SECTION (REVERTED AS DEFAULT) ── */}
       <div className="w-full relative pt-16 pb-28 md:pt-20 md:pb-36 px-6 md:px-12 lg:px-16 flex items-center select-none min-h-[420px] overflow-hidden bg-slate-950 border-b border-slate-900 dark:border-zinc-900">
         <div className="absolute inset-0 z-0">
-          {heroSlides.map((slide, idx) => {
-            const isActive = idx === currentHeroSlide;
-            return (
-              <div
-                key={slide}
-                className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-                  isActive ? "opacity-50" : "opacity-0 pointer-events-none"
-                }`}
-              >
-                <Image
-                  src={slide}
-                  alt="HSS Tap background"
-                  fill
-                  className="object-cover object-center scale-105"
-                  sizes="100vw"
-                  priority={idx === 0}
-                />
-              </div>
-            );
-          })}
-          <div className="absolute inset-0 bg-black/55 mix-blend-multiply z-10" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/25 to-black/75 z-20 pointer-events-none" />
+          <div
+            key={activeTab}
+            className={`absolute inset-0 w-full h-full transform transition-all duration-[1500ms] ease-out ${
+              heroLoaded ? "opacity-80 translate-y-0 scale-100" : "opacity-0 translate-y-12 scale-105 pointer-events-none"
+            }`}
+          >
+            <Image
+              src={getHeroImage(activeTab)}
+              alt={`${activeTab} background`}
+              fill
+              className="object-cover object-[100%_40%] scale-105"
+              sizes="100vw"
+              priority
+            />
+          </div>
+          <div className="absolute inset-0 bg-black/40 mix-blend-multiply z-10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/20 to-black/60 z-20 pointer-events-none" />
           <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(#3b82f6_1.5px,transparent_1.5px)] [background-size:16px_16px] z-30 pointer-events-none" />
         </div>
 

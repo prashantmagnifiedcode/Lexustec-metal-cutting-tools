@@ -35,7 +35,7 @@ const categoryCards = [
     titleSuffix: "ENDMILL",
     description: "High-performance solid endmills for maximum material removal.",
     href: "/products/solid-carbide/endmill",
-    image: `${IMAGE_BASE_URL}/end_mill_card.png`,
+    image: `${IMAGE_BASE_URL}/Lexustec_Endmill.png`,
   },
   {
     id: "02",
@@ -51,7 +51,7 @@ const categoryCards = [
     titleSuffix: "REAMER",
     description: "Precision hole sizing reamers for micro-tolerance finishing.",
     href: "/products/solid-carbide/custom-tools?type=reamer",
-    image: `${IMAGE_BASE_URL}/reamer_card.jpeg`,
+    image: `${IMAGE_BASE_URL}/Lexustec_Reamer.png`,
   },
   {
     id: "04",
@@ -59,7 +59,7 @@ const categoryCards = [
     titleSuffix: "MILL",
     description: "Industrial bore sizing hole mills for high-feed hole making.",
     href: "/products/solid-carbide/custom-tools?type=hole-mill",
-    image: `${IMAGE_BASE_URL}/hole_mill_card.jpeg`,
+    image: `${IMAGE_BASE_URL}/Lexustec_Hole_Mill.png`,
   },
   {
     id: "05",
@@ -67,7 +67,7 @@ const categoryCards = [
     titleSuffix: "DRILL",
     description: "Solid carbide drilling tools for high-speed hole making.",
     href: "/products/solid-carbide/drill",
-    image: `${IMAGE_BASE_URL}/drill_card.jpeg`,
+    image: `${IMAGE_BASE_URL}/Lexustec_carbide_drills.png`,
   },
 ];
 

@@ -148,12 +148,10 @@ export default function CustomToolForm() {
         
         {/* Absolute positioned background image on the right side */}
         <div className="absolute right-0 top-0 bottom-0 w-1/2 hidden md:flex items-center justify-end pr-12 lg:pr-24 pointer-events-none opacity-20 lg:opacity-40 z-0">
-          <Image 
-            src={`${IMAGE_BASE_URL}/lexustec_solid_carbide.png`} 
+          <img 
+            src={toolType === "reamer" ? `${IMAGE_BASE_URL}/Lexustec_Reamer.png` : `${IMAGE_BASE_URL}/Lexustec_Hole_Mill.png`} 
             alt="LexusTec Custom Carbide Tools" 
-            width={400}
-            height={200}
-            className="h-4/5 max-h-[140px] object-contain"
+            className="h-full max-h-[250px] lg:max-h-[350px] scale-110 lg:scale-125 object-contain filter drop-shadow-2xl translate-y-4"
           />
         </div>
         

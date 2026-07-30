@@ -15,7 +15,7 @@ const drillTypes = [
     tagline: "Maximum Penetration. Unrivalled Life.",
     description:
       "Built for demanding industrial environments. HP Drills deliver 3× faster cutting speeds, superior hole finish, and extended tool life through TiAlN multi-layer coating and optimised flute geometry.",
-    image: `${IMAGE_BASE_URL}/drill_card.jpeg`,
+    image: `${IMAGE_BASE_URL}/Lexustec_carbide_drills.png`,
     href: "/products/solid-carbide/drill/high-performance",
     accentHex: "#0068E6",
     accentLight: "#EFF6FF",
@@ -41,7 +41,7 @@ const drillTypes = [
     tagline: "Versatile. Precise. Economical.",
     description:
       "The industry benchmark for everyday precision drilling. Lexustec Jobber Drills handle a wide spectrum of materials with consistent accuracy, reliable chip evacuation, and class-leading repeatability.",
-    image: `${IMAGE_BASE_URL}/drill_card.jpeg`,
+    image: `${IMAGE_BASE_URL}/Lexustec_carbide_drills.png`,
     href: "/products/solid-carbide/drill/jobber",
     accentHex: "#0047B8",
     accentLight: "#EFF6FF",
@@ -95,7 +95,7 @@ export default function SolidCarbideDrillPage() {
         <div className="absolute inset-y-0 right-0 w-[120%] md:w-[70%] h-full pointer-events-none z-0 flex items-center justify-center">
           <div className="relative w-full h-[150%] opacity-[0.25] md:opacity-[0.35] translate-x-[15%] md:translate-x-[20%] mix-blend-luminosity">
             <Image
-              src={`${IMAGE_BASE_URL}/drilling.png`}
+              src={`${IMAGE_BASE_URL}/Lexustec_carbide_drills.png`}
               alt="Drills Background"
               fill
               unoptimized
@@ -201,13 +201,13 @@ export default function SolidCarbideDrillPage() {
               {activeType.number}
             </span>
             {/* Product Image */}
-            <div className="relative w-[220px] md:w-[280px] h-[220px] md:h-[280px] z-10">
+            <div className="relative w-[280px] md:w-[380px] lg:w-[440px] h-[280px] md:h-[380px] lg:h-[440px] z-10">
               <Image
                 src={activeType.image}
                 alt={activeType.name}
                 fill
                 unoptimized
-                className="object-contain drop-shadow-xl transition-transform duration-700 hover:scale-105"
+                className="object-contain drop-shadow-xl scale-110 transition-transform duration-700 hover:scale-125"
               />
             </div>
           </div>

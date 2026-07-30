@@ -35,15 +35,9 @@ export default function DashboardLayout({
 
   const navItems = [
     { name: "Overview", href: "/dashboard", icon: "ri-dashboard-line" },
-    { name: "My Orders", href: "/dashboard/orders", icon: "ri-shopping-bag-3-line" },
-    { name: "Invoices", href: "/dashboard/invoices", icon: "ri-file-list-3-line" },
-    { name: "Support Tickets", href: "/dashboard/support", icon: "ri-customer-service-2-line" },
   ];
 
-  const settingsItems = [
-    { name: "Company Profile", href: "/dashboard/profile", icon: "ri-building-line" },
-    { name: "Security", href: "/dashboard/security", icon: "ri-lock-password-line" },
-  ];
+  const settingsItems: Array<{name: string, href: string, icon: string}> = [];
 
   return (
     <div className="flex h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans selection:bg-primary/30">
@@ -108,37 +102,39 @@ export default function DashboardLayout({
           </div>
 
           {/* Settings Navigation */}
-          <div>
-            <p className="px-3 text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">
-              Settings
-            </p>
-            <nav className="space-y-1.5">
-              {settingsItems.map((item) => {
-                const isActive = pathname === item.href;
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group relative overflow-hidden ${
-                      isActive
-                        ? "bg-primary text-white font-bold"
-                        : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200 font-medium"
-                    }`}
-                  >
-                    {isActive && (
-                      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-full bg-white/20" />
-                    )}
-                    <i
-                      className={`${item.icon} text-lg ${
-                        isActive ? "text-white drop-shadow-md" : "text-zinc-500 group-hover:text-zinc-400"
-                      } transition-colors`}
-                    ></i>
-                    {item.name}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
+          {settingsItems.length > 0 && (
+            <div>
+              <p className="px-3 text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">
+                Settings
+              </p>
+              <nav className="space-y-1.5">
+                {settingsItems.map((item) => {
+                  const isActive = pathname === item.href;
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group relative overflow-hidden ${
+                        isActive
+                          ? "bg-primary text-white font-bold"
+                          : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200 font-medium"
+                      }`}
+                    >
+                      {isActive && (
+                        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-full bg-white/20" />
+                      )}
+                      <i
+                        className={`${item.icon} text-lg ${
+                          isActive ? "text-white drop-shadow-md" : "text-zinc-500 group-hover:text-zinc-400"
+                        } transition-colors`}
+                      ></i>
+                      {item.name}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+          )}
 
           {/* Quick Actions */}
           <div className="pt-4 mt-2 border-t border-zinc-800/50">

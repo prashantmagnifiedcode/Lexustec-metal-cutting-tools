@@ -35,7 +35,7 @@ const categoryCards = [
     titleSuffix: "TAPS",
     description: "Cold forming thread roll taps for chip-free internal thread rolling.",
     href: "/products/hss-tap/roll-tap",
-    image: `${IMAGE_BASE_URL}/threading_22er.webp`,
+    image: `${IMAGE_BASE_URL}/Lexustec_Roll_Taps.png`,
   },
   {
     id: "02",
@@ -43,7 +43,7 @@ const categoryCards = [
     titleSuffix: "TAPS",
     description: "General purpose HSS hand tap sets for manual thread cutting & repair.",
     href: "/products/hss-tap/hand-tap",
-    image: `${IMAGE_BASE_URL}/threading_11ir.webp`,
+    image: `${IMAGE_BASE_URL}/Lexustec_Hand_Taps.png`,
   },
   {
     id: "03",
@@ -51,7 +51,7 @@ const categoryCards = [
     titleSuffix: "TAPS",
     description: "High-efficiency spiral flute & spiral point taps for CNC production.",
     href: "/products/hss-tap/machine-tap",
-    image: `${IMAGE_BASE_URL}/threading_08ir.webp`,
+    image: `${IMAGE_BASE_URL}/Lexustec_Machine_Taps.png`,
   },
   {
     id: "04",
@@ -59,7 +59,7 @@ const categoryCards = [
     titleSuffix: "TAPS",
     description: "NPT, BSP, and BSPT pipe thread taps for leak-tight plumbing threads.",
     href: "/products/hss-tap/pipe-tap",
-    image: `${IMAGE_BASE_URL}/threading_22ir.webp`,
+    image: `${IMAGE_BASE_URL}/Lexustec_Pipe_Taps.png`,
   },
 ];
 
@@ -206,7 +206,7 @@ export function HSSTapsGrid() {
               <img
                 src={card.image}
                 alt={`${card.titlePrefix} ${card.titleSuffix}`}
-                className="absolute inset-0 m-auto w-full h-full object-contain max-h-[125px] sm:max-h-[160px] scale-115 sm:scale-125 group-hover:scale-135 sm:group-hover:scale-140 transition-transform duration-500 filter drop-shadow-[0_8px_22px_rgba(0,0,0,0.75)]"
+                className="absolute inset-0 m-auto w-[85%] h-[85%] object-contain scale-100 group-hover:scale-110 transition-transform duration-500 filter drop-shadow-[0_8px_22px_rgba(0,0,0,0.75)]"
                 onError={(e) => {
                   const target = e.target as HTMLElement;
                   target.style.display = "none";

@@ -1,6 +1,67 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
+
+function AnimatedStat({ value }: { value: string }) {
+  const [count, setCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+
+  const match = value.match(/(\d+)(.*)/);
+  const target = match ? parseInt(match[1], 10) : 0;
+  const suffix = match ? match[2] : "";
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible || target === 0) return;
+
+    let startTime: number | null = null;
+    const duration = 2000;
+
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = timestamp - startTime;
+      const percentage = Math.min(progress / duration, 1);
+      
+      const easeOut = 1 - Math.pow(1 - percentage, 4);
+      
+      setCount(Math.floor(target * easeOut));
+
+      if (percentage < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setCount(target);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [isVisible, target]);
+
+  if (target === 0) return <span>{value}</span>;
+
+  return (
+    <span ref={ref}>
+      {count}{suffix}
+    </span>
+  );
+}
 
 export default function TrustSection() {
   const stats = [
@@ -27,14 +88,13 @@ export default function TrustSection() {
   ];
 
   const logos = [
-    { id: "tata", content: <span className="font-sans font-black text-xl sm:text-[22px] tracking-tighter text-zinc-800 dark:text-zinc-200">TATA</span> },
-    { id: "lnt", content: <div className="w-9 sm:w-10 h-9 sm:h-10 border-[2.5px] border-zinc-800 dark:border-zinc-200 rounded-full flex items-center justify-center font-serif font-bold text-sm sm:text-[15px] text-zinc-800 dark:text-zinc-200">L&T</div> },
-    { id: "maruti", content: <span className="font-sans font-black text-base sm:text-lg tracking-tight text-zinc-800 dark:text-zinc-200">MARUTI SUZUKI</span> },
-    { id: "bosch", content: <div className="flex items-center gap-1 font-sans font-black text-lg sm:text-xl tracking-tighter text-zinc-800 dark:text-zinc-200"><i className="ri-steering-2-line text-xl sm:text-2xl"></i>BOSCH</div> },
-    { id: "mahindra", content: <span className="font-sans font-bold text-lg sm:text-xl tracking-tight text-zinc-800 dark:text-zinc-200">Mahindra</span> },
-    { id: "hero", content: <span className="font-sans font-black italic text-xl sm:text-2xl tracking-tighter text-zinc-800 dark:text-zinc-200">Hero</span> },
-    { id: "ashok", content: <span className="font-sans font-bold text-xs sm:text-[15px] tracking-tight text-zinc-800 dark:text-zinc-200">ASHOK LEYLAND</span> },
-    { id: "bhel", content: <span className="font-sans font-black italic text-lg sm:text-xl tracking-tighter text-zinc-800 dark:text-zinc-200">BHEL</span> }
+    { id: "pps", content: <div className="w-12 sm:w-14 h-12 sm:h-14 bg-[#0B65C6] rounded-full flex items-center justify-center font-serif text-white font-bold text-xl sm:text-2xl italic tracking-tighter shadow-md">PPS</div> },
+    { id: "hero", content: <span className="font-sans font-black text-2xl sm:text-3xl tracking-tighter text-[#E31837]">Hero</span> },
+    { id: "denso", content: <span className="font-sans font-black italic text-2xl sm:text-3xl tracking-tighter text-[#D8232A]">DENSO</span> },
+    { id: "jtekt", content: <span className="font-serif font-black text-2xl sm:text-3xl tracking-tighter text-black dark:text-white">JTEKT</span> },
+    { id: "eicher", content: <span className="font-sans font-black text-2xl sm:text-3xl tracking-tighter text-[#7A7A7A]">EICHER</span> },
+    { id: "groz", content: <span className="font-sans font-black text-2xl sm:text-3xl tracking-tighter text-black dark:text-white"><span className="text-[#F25A29] mr-1">◆</span>GROZ</span> },
+    { id: "motherson", content: <span className="font-sans font-bold text-xl sm:text-2xl tracking-tighter text-[#E31837]">motherson</span> }
   ];
 
   return (
@@ -59,7 +119,7 @@ export default function TrustSection() {
                 </div>
                 <div className="flex flex-col items-start">
                   <span className="text-xl sm:text-2xl md:text-[32px] font-black text-zinc-900 dark:text-white tracking-tight leading-none mb-0.5 sm:mb-1">
-                    {stat.value}
+                    <AnimatedStat value={stat.value} />
                   </span>
                   <span className="text-[10px] sm:text-[12px] md:text-[13px] font-bold text-zinc-500 dark:text-zinc-400 leading-[1.25] whitespace-pre-line">
                     {stat.label}
